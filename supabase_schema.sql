@@ -64,6 +64,27 @@ create policy "Allow all insert exam_history" on public.exam_history for insert 
 create policy "Allow all read saved_sessions" on public.saved_sessions for select using (true);
 create policy "Allow all upsert saved_sessions" on public.saved_sessions for all using (true);
 
+-- 4B. BẢNG BÁO LỖI CÂU HỎI (CỜ ĐÁNH DẤU TỪ NGƯỜI DÙNG)
+create table if not exists public.question_reports (
+  id text primary key,
+  question_id text not null,
+  exam text not null,
+  grade int not null,
+  round text,
+  question_text text,
+  categories jsonb default '[]'::jsonb,
+  note text,
+  user_ans text,
+  correct_ans text,
+  reporter text,
+  status text default 'pending', -- 'pending' hoặc 'resolved'
+  admin_note text,
+  created_at timestamptz default now(),
+  resolved_at timestamptz
+);
+alter table public.question_reports enable row level security;
+create policy "Allow all question_reports" on public.question_reports for all using (true) with check (true);
+
 -- 5. NẠP TÀI KHOẢN MẪU BAN ĐẦU
 insert into public.users (username, password, display_name, role, allowed_grades, allowed_exams, expires_at)
 values 

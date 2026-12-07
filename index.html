@@ -284,7 +284,7 @@
     /* ===== GRADES & EXAMS GRID ===== */
     .grade-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 12px;
     }
     .grade-btn {
@@ -840,12 +840,97 @@
       padding: 24px;
     }
 
+    /* ===== CỜ BÁO LỖI CÂU HỎI (QUESTION ERROR FLAG) ===== */
+    .flag-report-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1.5px solid #FCA5A5;
+      background: #FFF5F5;
+      color: #DC2626;
+      font-family: inherit;
+      font-size: 0.85em;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .flag-report-btn:hover {
+      background: #FEE2E2;
+      border-color: #EF4444;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 10px rgba(239, 68, 68, 0.16);
+    }
+    .flag-report-btn.flagged {
+      background: linear-gradient(135deg, #EF4444, #DC2626);
+      color: #FFFFFF;
+      border-color: #B91C1C;
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.25);
+    }
+    .quiz-dot {
+      position: relative;
+    }
+    .quiz-dot.flagged-dot::after {
+      content: '🚩';
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      font-size: 0.72em;
+      line-height: 1;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.2));
+    }
+    .report-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 12px;
+      border: 1.5px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #334155;
+      font-family: inherit;
+      font-size: 0.88em;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .report-chip:hover {
+      border-color: #F87171;
+      background: #FEF2F2;
+    }
+    .report-chip.selected {
+      border-color: #DC2626;
+      background: #FEF2F2;
+      color: #B91C1C;
+      box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.12);
+    }
+    .report-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      max-width: 420px;
+      background: #065F46;
+      color: white;
+      padding: 14px 20px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 0.95em;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      z-index: 100001;
+      animation: fadeIn 0.2s ease;
+      border: 1.5px solid #34D399;
+      line-height: 1.45;
+    }
+
     @media (max-width: 640px) {
-      .grade-grid { grid-template-columns: repeat(3, 1fr); }
+      .grade-grid { grid-template-columns: repeat(2, 1fr); }
       .exam-grid { grid-template-columns: repeat(2, 1fr); }
       .quiz-nav { flex-direction: column; }
       .footer-content { flex-direction: column; text-align: center; }
       .top-banner { justify-content: center; }
+      .report-toast { left: 16px; right: 16px; bottom: 16px; max-width: none; }
     }
     @media (max-width: 768px) {
     .analytics-panels { grid-template-columns: 1fr !important; }
@@ -881,6 +966,8 @@
   </div>
 
   <div id="app"></div>
+  <div id="reportModalContainer"></div>
+  <div id="toastContainer"></div>
 
 
 
@@ -911,7 +998,7 @@
   <!-- Cơ sở dữ liệu tài khoản học sinh dùng chung -->
   <script src="users_db.js?v=20261110_1001"></script>
   <!-- Dữ liệu chuẩn sạch từ PDF -->
-  <script src="timo_data.js?v=20261110_1001"></script>
+  <script src="timo_data.js?v=20261207_0956"></script>
   <script src="olympiad_topics_data.js?v=20261110_1001"></script>
   <!-- Dữ liệu chuyên đề nâng cao Lớp 4 (Gà thỏ, tuổi, số nguyên tố, IQ...) -->
   <script src="grade4_special.js?v=20261110_1001"></script>
@@ -983,15 +1070,18 @@
     };
     const CONFIG = {
       grades: [
+        { id: 0, name: 'Mầm non', emoji: '🐣' },
         { id: 1, name: 'Lớp 1', emoji: '🌱' },
         { id: 2, name: 'Lớp 2', emoji: '🌿' },
         { id: 3, name: 'Lớp 3', emoji: '🌳' },
         { id: 4, name: 'Lớp 4', emoji: '⭐' },
         { id: 5, name: 'Lớp 5', emoji: '🚀' },
+        { id: 6, name: 'Lớp 6', emoji: '🏅' },
+        { id: 7, name: 'Lớp 7', emoji: '🎖️' },
       ],
       exams: [
         { id: 'OLYMPIAD_TOPICS', name: 'Chuyên Đề Tư Duy Quốc Tế', emoji: '🦉', desc: '75 Chuyên đề & 450 bài toán Olympic quốc tế (Có bài giảng & hình vẽ vector SVG)' },
-        { id: 'TIMO', name: 'TIMO', emoji: '🏆', desc: 'Sách Olympic TIMO' },
+        { id: 'TIMO', name: 'TIMO', emoji: '🏆', desc: 'Sách & Đề thi chính thức Olympic TIMO (Mầm non - Lớp 7)' },
         { id: 'TOAN_365', name: '365 Bài Hay & Khó', emoji: '📕', desc: 'Toán nâng cao & Bồi dưỡng HSG Lớp 1 - 5' },
         { id: 'FMO', name: 'Olympic FMO', emoji: '🌟', desc: 'Olympic Toán tiếng Anh FMO' },
         { id: 'Kangaroo', name: 'Kangaroo', emoji: '🦘', desc: 'Bộ đề thi Olympic IKMC Lớp 1 - 5 (863 câu kèm 100% hình gốc)' },
@@ -1002,6 +1092,20 @@
       ],
       timePerQuiz: 60,
     };
+
+    function formatGradeLabel(g) {
+      return Number(g) === 0 ? 'Mầm non' : ('Lớp ' + g);
+    }
+
+    function escapeHtmlStr(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
 
     const state = {
       screen: 'home',
@@ -1024,7 +1128,865 @@
       magazineTab: 'ttt1', // 'ttt1' (Toán Tuổi Thơ 1 - Tiểu học) hoặc 'ttt2' (Toán Tuổi Thơ 2 - THCS)
       magazineFilter: { search: "", year: "all" },
       readingIssue: null,
+      reportDraft: null,
+      adminFixDraft: null,
+      reportFilterStatus: 'all',
+      reportFilterExam: 'all',
+      reportSearch: '',
     };
+
+    // ===== HỆ THỐNG GẮN CỜ BÁO LỖI CÂU HỎI & SỬA NHANH TỪ ADMIN (ĐỒNG BỘ ĐA THIẾT BỊ) =====
+    const QUESTION_REPORTS_KEY = 'mathquiz_question_reports';
+    const MY_FLAGGED_QIDS_KEY = 'mathquiz_my_flagged_qids';
+    const QUESTION_OVERRIDES_KEY = 'mathquiz_question_overrides';
+    const CLOUD_KV_APP_KEY = 'zmq27ulu';
+    const CLOUD_KV_BASE = 'https://keyvalue.immanuel.co/api/KeyVal';
+
+    const REPORT_CATEGORIES = [
+      { id: 'missing_image', label: '🖼️ Thiếu hình / Lỗi hình vẽ' },
+      { id: 'bad_text', label: '📝 Đề bài thiếu chữ / Lỗi hiển thị' },
+      { id: 'wrong_answer', label: '❌ Sai đáp án / Lời giải chưa chuẩn' },
+      { id: 'scoring_issue', label: '⚖️ Lỗi chấm điểm (Trả lời đúng bị chấm sai)' },
+      { id: 'other', label: '💬 Góp ý khác' }
+    ];
+
+    function encodeBase64UrlUtf8(obj) {
+      const jsonStr = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(jsonStr);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeBase64UrlUtf8(b64) {
+      if (!b64 || typeof b64 !== 'string') return null;
+      let clean = b64.trim().replace(/^"|"$/g, '').replace(/-/g, '+').replace(/_/g, '/');
+      while (clean.length % 4 !== 0) clean += '=';
+      const bin = atob(clean);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    async function cloudKvGet(key) {
+      try {
+        const res = await fetch(`${CLOUD_KV_BASE}/GetValue/${CLOUD_KV_APP_KEY}/${encodeURIComponent(key)}`, { cache: 'no-store' });
+        if (!res.ok) return null;
+        const raw = await res.json();
+        if (!raw) return null;
+        return decodeBase64UrlUtf8(raw);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function cloudKvSet(key, obj) {
+      try {
+        const encoded = encodeBase64UrlUtf8(obj);
+        const res = await fetch(`${CLOUD_KV_BASE}/UpdateValue/${CLOUD_KV_APP_KEY}/${encodeURIComponent(key)}/${encoded}`, {
+          method: 'POST'
+        });
+        return res.ok;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function getQuestionReports() {
+      try {
+        const list = JSON.parse(localStorage.getItem(QUESTION_REPORTS_KEY) || '[]');
+        return Array.isArray(list) ? list : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveQuestionReportsLocal(list) {
+      try {
+        localStorage.setItem(QUESTION_REPORTS_KEY, JSON.stringify(list));
+      } catch (_) {}
+    }
+
+    function getMyFlaggedMap() {
+      try {
+        return JSON.parse(localStorage.getItem(MY_FLAGGED_QIDS_KEY) || '{}') || {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function isQuestionFlaggedByMe(qid) {
+      if (!qid) return false;
+      const map = getMyFlaggedMap();
+      if (map[qid]) return true;
+      return getQuestionReports().some(r => r.questionId === qid && r.status !== 'resolved');
+    }
+
+    function markQuestionFlaggedByMe(qid, note) {
+      if (!qid) return;
+      const map = getMyFlaggedMap();
+      map[qid] = { time: Date.now(), note: note || '' };
+      try {
+        localStorage.setItem(MY_FLAGGED_QIDS_KEY, JSON.stringify(map));
+      } catch (_) {}
+    }
+
+    async function syncSingleReportToCloud(report, action = 'upsert') {
+      // 1. Local / Vercel API
+      try {
+        fetch('/api/reports', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(action === 'delete' ? { action: 'delete', id: report.id } : { report })
+        }).catch(() => {});
+      } catch (_) {}
+
+      // 2. Supabase (nếu có)
+      if (typeof supabaseClient !== 'undefined' && supabaseClient) {
+        try {
+          if (action === 'delete') {
+            supabaseClient.from('question_reports').delete().eq('id', report.id).then(() => {}).catch(() => {});
+          } else {
+            supabaseClient.from('question_reports').upsert([{
+              id: report.id,
+              question_id: report.questionId,
+              exam: report.exam,
+              grade: report.grade,
+              round: report.round,
+              question_text: report.questionText,
+              categories: report.categories,
+              note: report.note,
+              user_ans: report.userAns || '',
+              correct_ans: report.correctAns || '',
+              reporter: report.reporter || '',
+              status: report.status || 'pending',
+              admin_note: report.adminNote || ''
+            }]).then(() => {}).catch(() => {});
+          }
+        } catch (_) {}
+      }
+
+      // 3. Cloud KV Store (Hoạt động trực tiếp trên cả Vercel & GitHub Pages)
+      try {
+        let ids = await cloudKvGet('report_ids');
+        if (!Array.isArray(ids)) ids = [];
+        if (action === 'delete') {
+          ids = ids.filter(x => x !== report.id);
+          await cloudKvSet('report_ids', ids);
+          await cloudKvSet('rep_' + report.id, null);
+        } else {
+          await cloudKvSet('rep_' + report.id, report);
+          if (!ids.includes(report.id)) {
+            ids.unshift(report.id);
+            if (ids.length > 200) ids = ids.slice(0, 200);
+            await cloudKvSet('report_ids', ids);
+          }
+        }
+      } catch (_) {}
+    }
+
+    async function syncQuestionReportsFromCloud(showToastOnDone = false) {
+      try {
+        let remoteList = [];
+        const ids = await cloudKvGet('report_ids');
+        if (Array.isArray(ids) && ids.length > 0) {
+          const fetched = await Promise.all(ids.map(id => cloudKvGet('rep_' + id)));
+          remoteList = fetched.filter(Boolean);
+        } else {
+          try {
+            const res = await fetch('/api/reports', { cache: 'no-store' });
+            if (res.ok) {
+              const arr = await res.json();
+              if (Array.isArray(arr)) remoteList = arr;
+            }
+          } catch (_) {}
+        }
+
+        const localList = getQuestionReports();
+        const mergedMap = {};
+        localList.forEach(r => { if (r && r.id) mergedMap[r.id] = r; });
+        remoteList.forEach(r => {
+          if (!r || !r.id) return;
+          const existing = mergedMap[r.id];
+          if (!existing || (r.updatedAt || r.timestamp || 0) >= (existing.updatedAt || existing.timestamp || 0)) {
+            mergedMap[r.id] = r;
+          }
+        });
+
+        // Nếu remote đã xóa hẳn một report cũ (khi ids hợp lệ), đồng bộ danh sách khi Admin thao tác
+        let merged = Object.values(mergedMap).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        saveQuestionReportsLocal(merged);
+        if (state.screen === 'admin') render();
+        if (showToastOnDone) {
+          showAppToast(`🔄 Đã đồng bộ mới nhất: Hiện có ${merged.length} báo lỗi câu hỏi trên hệ thống.`);
+        }
+      } catch (_) {}
+    }
+
+    // HỆ THỐNG GHI ĐÈ SỬA NHANH CÂU HỎI TỪ ADMIN (QUESTION OVERRIDES)
+    function getQuestionOverrides() {
+      try {
+        return JSON.parse(localStorage.getItem(QUESTION_OVERRIDES_KEY) || '{}') || {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function saveQuestionOverridesLocal(map) {
+      try {
+        localStorage.setItem(QUESTION_OVERRIDES_KEY, JSON.stringify(map));
+      } catch (_) {}
+    }
+
+    function safeOvrCloudKey(qid) {
+      return 'ovr_' + encodeBase64UrlUtf8(String(qid)).slice(0, 48);
+    }
+
+    function findQuestionAnywhereById(qid) {
+      if (!qid) return null;
+      const dbs = [
+        typeof TIMO_DB !== 'undefined' ? TIMO_DB : null,
+        typeof TOAN_365_DB !== 'undefined' ? TOAN_365_DB : null,
+        typeof OLYMPIAD_TOPICS_DB !== 'undefined' ? OLYMPIAD_TOPICS_DB : null,
+        typeof KANGAROO_DB !== 'undefined' ? KANGAROO_DB : null,
+        typeof ARCHIMEDES_MATH_DB !== 'undefined' ? ARCHIMEDES_MATH_DB : null,
+        typeof TIENG_VIET_DB !== 'undefined' ? TIENG_VIET_DB : null,
+        typeof EXTRA_EXAMS_DB !== 'undefined' ? EXTRA_EXAMS_DB : null
+      ];
+      for (const db of dbs) {
+        if (!db || typeof db !== 'object') continue;
+        for (const list of Object.values(db)) {
+          if (!Array.isArray(list)) continue;
+          const found = list.find(q => q && q.id === qid);
+          if (found) return found;
+        }
+      }
+      const flatArrays = [
+        typeof FMO_DATA !== 'undefined' ? FMO_DATA : null,
+        typeof GRADE4_SPECIAL_DB !== 'undefined' ? GRADE4_SPECIAL_DB : null
+      ];
+      for (const arr of flatArrays) {
+        if (!Array.isArray(arr)) continue;
+        const found = arr.find(q => q && q.id === qid);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function applyOverrideToQuestionObj(q, ovr) {
+      if (!q || !ovr) return;
+      if (ovr.text !== undefined && ovr.text !== '') q.text = ovr.text;
+      if (ovr.answer !== undefined && ovr.answer !== '') q.answer = ovr.answer;
+      if (Array.isArray(ovr.acceptedAnswers) && ovr.acceptedAnswers.length > 0) {
+        q.acceptedAnswers = ovr.acceptedAnswers;
+      }
+      if (ovr.explanation !== undefined) q.explanation = ovr.explanation;
+      if (ovr.image !== undefined && ovr.image !== '') q.image = ovr.image;
+      if (Array.isArray(ovr.options) && ovr.options.length > 0) q.options = ovr.options;
+    }
+
+    function applyAllQuestionOverrides() {
+      const map = getQuestionOverrides();
+      const ids = Object.keys(map);
+      if (ids.length === 0) return;
+      ids.forEach(qid => {
+        const ovr = map[qid];
+        const target = findQuestionAnywhereById(qid);
+        if (target) applyOverrideToQuestionObj(target, ovr);
+        if (Array.isArray(state.questions)) {
+          state.questions.forEach(sq => {
+            if (sq && (sq.origId === qid || sq.id === qid)) applyOverrideToQuestionObj(sq, ovr);
+          });
+        }
+      });
+    }
+
+    async function syncOverridesFromCloud() {
+      try {
+        let remoteMap = {};
+        const ids = await cloudKvGet('override_ids');
+        if (Array.isArray(ids) && ids.length > 0) {
+          const items = await Promise.all(ids.map(qid => cloudKvGet(safeOvrCloudKey(qid))));
+          items.filter(Boolean).forEach(it => { if (it && it.id) remoteMap[it.id] = it; });
+        } else {
+          try {
+            const res = await fetch('/api/overrides', { cache: 'no-store' });
+            if (res.ok) remoteMap = (await res.json()) || {};
+          } catch (_) {}
+        }
+        const localMap = getQuestionOverrides();
+        const merged = { ...localMap, ...remoteMap };
+        saveQuestionOverridesLocal(merged);
+        applyAllQuestionOverrides();
+      } catch (_) {}
+    }
+
+    async function saveAndSyncQuestionOverride(ovr) {
+      const map = getQuestionOverrides();
+      map[ovr.id] = ovr;
+      saveQuestionOverridesLocal(map);
+      applyAllQuestionOverrides();
+
+      try {
+        fetch('/api/overrides', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ override: ovr })
+        }).catch(() => {});
+      } catch (_) {}
+
+      try {
+        let ids = await cloudKvGet('override_ids');
+        if (!Array.isArray(ids)) ids = [];
+        if (!ids.includes(ovr.id)) {
+          ids.unshift(ovr.id);
+          await cloudKvSet('override_ids', ids);
+        }
+        await cloudKvSet(safeOvrCloudKey(ovr.id), ovr);
+      } catch (_) {}
+    }
+
+    function showAppToast(msg) {
+      const box = document.getElementById('toastContainer');
+      if (!box) return;
+      box.innerHTML = `<div class="report-toast">${msg}</div>`;
+      setTimeout(() => {
+        if (box) box.innerHTML = '';
+      }, 4200);
+    }
+
+    function openQuestionReportModal(source, idx) {
+      let q = null;
+      let userAns = '';
+      let correctAns = '';
+      let defaultCats = [];
+
+      if (source === 'quiz') {
+        q = state.questions[idx];
+        if (!q) return;
+        userAns = (state.answers[q.id] !== undefined ? state.answers[q.id] : '').toString().trim();
+        correctAns = (q.answer || '').toString().trim();
+      } else if (source === 'results' && state.lastResult && state.lastResult.details) {
+        q = state.lastResult.details[idx];
+        if (!q) return;
+        userAns = (q.userAns || '').toString().trim();
+        correctAns = (q.correctAns || q.answer || '').toString().trim();
+        if (q.status === 'wrong') defaultCats = ['scoring_issue'];
+      }
+      if (!q) return;
+
+      const realQid = q.origId || q.id || `${state.selectedExam}-G${state.selectedGrade}-Q${idx + 1}`;
+      state.reportDraft = {
+        source,
+        idx,
+        questionId: String(realQid),
+        exam: q.exam || (source === 'results' ? state.lastResult.exam : state.selectedExam),
+        grade: q.grade !== undefined ? q.grade : (source === 'results' ? state.lastResult.grade : state.selectedGrade),
+        round: q.round || (source === 'results' ? state.lastResult.round : state.selectedRound),
+        topic: q.topic || '',
+        questionText: q.text || '',
+        userAns,
+        correctAns,
+        categories: defaultCats,
+        note: '',
+        reporter: (state.currentUser ? state.currentUser.name : state.playerName) || 'Học sinh'
+      };
+      renderReportModalOverlay();
+    }
+
+    function closeReportModal() {
+      state.reportDraft = null;
+      state.adminFixDraft = null;
+      const container = document.getElementById('reportModalContainer');
+      if (container) container.innerHTML = '';
+    }
+
+    function toggleReportCategory(catId) {
+      if (!state.reportDraft) return;
+      // Lưu tạm nội dung đang gõ trước khi re-render modal
+      const noteEl = document.getElementById('reportNoteInput');
+      const repEl = document.getElementById('reportNameInput');
+      if (noteEl) state.reportDraft.note = noteEl.value;
+      if (repEl) state.reportDraft.reporter = repEl.value;
+
+      const idx = state.reportDraft.categories.indexOf(catId);
+      if (idx >= 0) state.reportDraft.categories.splice(idx, 1);
+      else state.reportDraft.categories.push(catId);
+      renderReportModalOverlay();
+    }
+
+    function renderReportModalOverlay() {
+      const container = document.getElementById('reportModalContainer');
+      if (!container) return;
+
+      if (state.adminFixDraft) {
+        const d = state.adminFixDraft;
+        container.innerHTML = `
+          <div class="modal-overlay" onclick="if(event.target===this) closeReportModal()">
+            <div class="modal-box" style="max-width:680px;border-top:5px solid #2563EB">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+                <h3 style="font-size:1.25em;font-weight:900;color:#1E293B;margin:0">
+                  ✏️ Sửa Nhanh Câu Hỏi & Đáp Án Trực Tiếp
+                </h3>
+                <button onclick="closeReportModal()" style="background:#F1F5F9;border:none;border-radius:10px;padding:6px 12px;font-weight:800;cursor:pointer">✕ Đóng</button>
+              </div>
+              <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:0.9em;color:#1E3A8A">
+                <strong>Mã câu:</strong> <code>${escapeHtmlStr(d.questionId)}</code> • <strong>${formatGradeLabel(d.grade)}</strong> • <strong>${escapeHtmlStr(d.exam)}</strong> (${escapeHtmlStr(d.round || '')})
+                ${d.reportNote ? `<div style="margin-top:6px;color:#B91C1C;font-weight:700">🚩 Nội dung báo lỗi: "${escapeHtmlStr(d.reportNote)}"</div>` : ''}
+              </div>
+
+              <div style="margin-bottom:12px">
+                <label style="font-weight:800;font-size:0.9em;display:block;margin-bottom:4px">📝 Nội dung đề bài:</label>
+                <textarea id="fixQText" class="name-input" rows="4" style="font-size:0.95em;line-height:1.5;resize:vertical">${escapeHtmlStr(d.text)}</textarea>
+              </div>
+
+              ${d.isMc ? `
+                <div style="margin-bottom:12px">
+                  <label style="font-weight:800;font-size:0.9em;display:block;margin-bottom:4px">🔘 Các đáp án trắc nghiệm (mỗi dòng 1 phương án A., B., C., D.):</label>
+                  <textarea id="fixQOptions" class="name-input" rows="4" style="font-size:0.92em;line-height:1.45">${escapeHtmlStr((d.options || []).join('\n'))}</textarea>
+                </div>
+              ` : ''}
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+                <div>
+                  <label style="font-weight:800;font-size:0.9em;display:block;margin-bottom:4px">✅ Đáp án chuẩn:</label>
+                  <input type="text" id="fixQAnswer" class="name-input" style="font-weight:800;color:#059669" value="${escapeHtmlStr(d.answer)}">
+                </div>
+                <div>
+                  <label style="font-weight:800;font-size:0.9em;display:block;margin-bottom:4px">➕ Đáp án chấp nhận thêm (cách nhau dấu ;):</label>
+                  <input type="text" id="fixQAccepted" class="name-input" placeholder="Ví dụ: 4; tháng 4; Thursday" value="${escapeHtmlStr((d.acceptedAnswers || []).join('; '))}">
+                </div>
+              </div>
+
+              <div style="margin-bottom:12px">
+                <label style="font-weight:800;font-size:0.9em;display:block;margin-bottom:4px">💡 Lời giải chi tiết:</label>
+                <textarea id="fixQExplanation" class="name-input" rows="4" style="font-size:0.92em;line-height:1.5;resize:vertical">${escapeHtmlStr(d.explanation)}</textarea>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+                <div>
+                  <label style="font-weight:800;font-size:0.88em;display:block;margin-bottom:4px">🖼️ Đường dẫn hình ảnh (nếu có):</label>
+                  <input type="text" id="fixQImage" class="name-input" style="font-size:0.9em" placeholder="images/..." value="${escapeHtmlStr(d.image || '')}">
+                </div>
+                <div>
+                  <label style="font-weight:800;font-size:0.88em;display:block;margin-bottom:4px">📌 Ghi chú xử lý của Admin:</label>
+                  <input type="text" id="fixAdminNote" class="name-input" style="font-size:0.9em" placeholder="Ví dụ: Đã cập nhật lại đáp án chuẩn" value="${escapeHtmlStr(d.adminNote || '')}">
+                </div>
+              </div>
+
+              <div style="display:flex;gap:10px;justify-content:flex-end">
+                <button class="btn btn-outline" onclick="closeReportModal()">Hủy</button>
+                <button class="btn btn-success" onclick="submitAdminQuestionFix()">💾 Lưu Sửa Lỗi & Đánh Dấu Đã Xử Lý</button>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (!state.reportDraft) {
+        container.innerHTML = '';
+        return;
+      }
+
+      const d = state.reportDraft;
+      const preview = (d.questionText || '').replace(/\s+/g, ' ').trim();
+      const shortPreview = preview.length > 180 ? preview.slice(0, 180) + '...' : preview;
+
+      container.innerHTML = `
+        <div class="modal-overlay" onclick="if(event.target===this) closeReportModal()">
+          <div class="modal-box" style="max-width:560px;border-top:5px solid #EF4444">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+              <div style="display:flex;align-items:center;gap:8px">
+                <span style="font-size:1.6em">🚩</span>
+                <div>
+                  <h3 style="font-size:1.22em;font-weight:900;color:#991B1B;margin:0">Đánh Dấu & Báo Lỗi Câu Hỏi</h3>
+                  <div style="font-size:0.82em;color:#64748B;font-weight:700">Gửi phản hồi trực tiếp để Admin Thầy Chinh kiểm tra & khắc phục</div>
+                </div>
+              </div>
+              <button onclick="closeReportModal()" style="background:#F1F5F9;border:none;border-radius:10px;padding:6px 12px;font-weight:800;cursor:pointer">✕</button>
+            </div>
+
+            <div style="background:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:0.9em">
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px">
+                <span style="background:#DBEAFE;color:#1E40AF;padding:2px 10px;border-radius:10px;font-weight:800;font-size:0.85em">${formatGradeLabel(d.grade)}</span>
+                <span style="background:#FEF3C7;color:#92400E;padding:2px 10px;border-radius:10px;font-weight:800;font-size:0.85em">${escapeHtmlStr(d.exam)}</span>
+                <span style="background:#F1F5F9;color:#475569;padding:2px 10px;border-radius:10px;font-weight:700;font-size:0.85em">Mã: ${escapeHtmlStr(d.questionId)}</span>
+              </div>
+              <div style="color:#334155;font-style:italic;line-height:1.45">"${escapeHtmlStr(shortPreview)}"</div>
+              ${d.userAns ? `<div style="margin-top:6px;font-size:0.88em;color:#B91C1C;font-weight:700">✏️ Đáp án đã nhập: "${escapeHtmlStr(d.userAns)}"</div>` : ''}
+            </div>
+
+            <div style="margin-bottom:14px">
+              <label style="font-weight:800;font-size:0.92em;color:#1E293B;display:block;margin-bottom:8px">
+                1️⃣ Chọn vấn đề bạn phát hiện (có thể chọn nhiều mục):
+              </label>
+              <div style="display:flex;flex-wrap:wrap;gap:8px">
+                ${REPORT_CATEGORIES.map(c => {
+                  const sel = d.categories.includes(c.id);
+                  return `<button type="button" class="report-chip ${sel ? 'selected' : ''}" onclick="toggleReportCategory('${c.id}')">${sel ? '✅ ' : ''}${c.label}</button>`;
+                }).join('')}
+              </div>
+            </div>
+
+            <div style="margin-bottom:14px">
+              <label style="font-weight:800;font-size:0.92em;color:#1E293B;display:block;margin-bottom:6px">
+                2️⃣ Ghi nội dung chi tiết lỗi để Admin nắm rõ:
+              </label>
+              <textarea id="reportNoteInput" class="name-input" rows="3" style="font-size:0.95em;line-height:1.5;resize:vertical" placeholder="Ví dụ: Câu này chưa hiện hình vẽ / Đáp án đúng phải là 24 / Con gõ '24 quả' bị chấm sai...">${escapeHtmlStr(d.note)}</textarea>
+            </div>
+
+            <div style="margin-bottom:18px">
+              <label style="font-weight:800;font-size:0.88em;color:#475569;display:block;margin-bottom:4px">
+                👤 Người gửi báo lỗi (Học sinh / Phụ huynh):
+              </label>
+              <input type="text" id="reportNameInput" class="name-input" style="padding:10px 14px;font-size:0.95em" value="${escapeHtmlStr(d.reporter)}" placeholder="Tên của con hoặc ba mẹ...">
+            </div>
+
+            <div style="display:flex;gap:10px;justify-content:flex-end">
+              <button type="button" class="btn btn-outline" style="padding:10px 18px" onclick="closeReportModal()">Hủy bỏ</button>
+              <button type="button" class="btn btn-primary" style="padding:10px 22px;background:linear-gradient(135deg,#EF4444,#DC2626);border:none;box-shadow:0 6px 16px rgba(220,38,38,0.3)" onclick="submitQuestionReport()">
+                🚩 Gắn Cờ & Gửi Báo Lỗi
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function submitQuestionReport() {
+      if (!state.reportDraft) return;
+      const d = state.reportDraft;
+      const noteEl = document.getElementById('reportNoteInput');
+      const repEl = document.getElementById('reportNameInput');
+      const note = noteEl ? noteEl.value.trim() : '';
+      const reporter = repEl ? (repEl.value.trim() || 'Học sinh') : d.reporter;
+
+      if (d.categories.length === 0 && !note) {
+        alert('Bạn vui lòng chọn loại lỗi hoặc ghi mô tả ngắn gọn nội dung lỗi để Admin dễ kiểm tra nhé!');
+        if (noteEl) noteEl.focus();
+        return;
+      }
+
+      const now = new Date();
+      const reportObj = {
+        id: 'rep_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+        questionId: d.questionId,
+        exam: d.exam,
+        grade: d.grade,
+        round: d.round,
+        topic: d.topic,
+        questionText: d.questionText,
+        categories: d.categories.length > 0 ? d.categories : ['other'],
+        note: note || d.categories.map(cid => (REPORT_CATEGORIES.find(x => x.id === cid) || {}).label || cid).join(', '),
+        userAns: d.userAns,
+        correctAns: d.correctAns,
+        reporter,
+        device: /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent || '') ? '📱 Điện thoại' : '💻 Máy tính',
+        status: 'pending',
+        dateStr: now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) + ' ' + now.toLocaleDateString('vi-VN'),
+        timestamp: Date.now(),
+        updatedAt: Date.now()
+      };
+
+      const list = getQuestionReports();
+      list.unshift(reportObj);
+      saveQuestionReportsLocal(list);
+      markQuestionFlaggedByMe(d.questionId, reportObj.note);
+
+      // Cập nhật trực tiếp giao diện nút cờ mà không làm mất dữ liệu đang nhập trong bài thi
+      const btnId = d.source === 'quiz' ? `flagBtn_quiz_${d.idx}` : `flagBtn_res_${d.idx}`;
+      const btnEl = document.getElementById(btnId);
+      if (btnEl) {
+        btnEl.classList.add('flagged');
+        btnEl.innerHTML = '🚩 Đã gắn cờ báo lỗi';
+      }
+      if (d.source === 'quiz') {
+        const dotEl = document.getElementById(`quizDot_${d.idx}`);
+        if (dotEl) dotEl.classList.add('flagged-dot');
+      }
+
+      closeReportModal();
+      showAppToast('✅ Đã gắn cờ báo lỗi câu hỏi! Cảm ơn góp ý của bạn, Admin Thầy Chinh đã ghi nhận để kiểm tra và sửa lỗi.');
+
+      // Đồng bộ lên Cloud & Server ngầm
+      syncSingleReportToCloud(reportObj, 'upsert');
+    }
+
+    function openAdminFixQuestionModal(reportId) {
+      const list = getQuestionReports();
+      const rep = list.find(r => r.id === reportId);
+      if (!rep) return;
+
+      const liveQ = findQuestionAnywhereById(rep.questionId);
+      const ovrMap = getQuestionOverrides();
+      const existingOvr = ovrMap[rep.questionId] || {};
+
+      const baseText = existingOvr.text || (liveQ ? liveQ.text : rep.questionText) || '';
+      const baseAns = existingOvr.answer || (liveQ ? liveQ.answer : rep.correctAns) || '';
+      const baseAcc = existingOvr.acceptedAnswers || (liveQ && Array.isArray(liveQ.acceptedAnswers) ? liveQ.acceptedAnswers : []);
+      const baseExp = existingOvr.explanation !== undefined ? existingOvr.explanation : (liveQ ? (liveQ.explanation || '') : '');
+      const baseImg = existingOvr.image || (liveQ ? (liveQ.image || '') : '');
+      const baseOpts = existingOvr.options || (liveQ && Array.isArray(liveQ.options) ? liveQ.options : []);
+      const isMc = (liveQ && liveQ.type === 'mc') || baseOpts.length > 0;
+
+      state.adminFixDraft = {
+        reportId: rep.id,
+        questionId: rep.questionId,
+        grade: rep.grade,
+        exam: rep.exam,
+        round: rep.round,
+        reportNote: rep.note,
+        text: baseText,
+        answer: baseAns,
+        acceptedAnswers: baseAcc,
+        explanation: baseExp,
+        image: baseImg,
+        options: baseOpts,
+        isMc,
+        adminNote: rep.adminNote || ''
+      };
+      renderReportModalOverlay();
+    }
+
+    async function submitAdminQuestionFix() {
+      const d = state.adminFixDraft;
+      if (!d) return;
+
+      const newText = (document.getElementById('fixQText')?.value || '').trim();
+      const newAns = (document.getElementById('fixQAnswer')?.value || '').trim();
+      const rawAcc = (document.getElementById('fixQAccepted')?.value || '').trim();
+      const newExp = (document.getElementById('fixQExplanation')?.value || '').trim();
+      const newImg = (document.getElementById('fixQImage')?.value || '').trim();
+      const adminNote = (document.getElementById('fixAdminNote')?.value || '').trim() || 'Admin đã kiểm tra và cập nhật câu hỏi';
+      const rawOpts = document.getElementById('fixQOptions')?.value || '';
+
+      if (!newText || !newAns) {
+        alert('Nội dung đề bài và Đáp án chuẩn không được để trống!');
+        return;
+      }
+
+      const acceptedAnswers = rawAcc
+        ? rawAcc.split(';').map(s => s.trim()).filter(Boolean)
+        : [newAns];
+      if (!acceptedAnswers.includes(newAns)) acceptedAnswers.unshift(newAns);
+
+      const ovr = {
+        id: d.questionId,
+        text: newText,
+        answer: newAns,
+        acceptedAnswers,
+        explanation: newExp,
+        image: newImg,
+        updatedAt: Date.now()
+      };
+      if (d.isMc && rawOpts.trim()) {
+        ovr.options = rawOpts.split('\n').map(s => s.trim()).filter(Boolean);
+      }
+
+      await saveAndSyncQuestionOverride(ovr);
+
+      // Đánh dấu tất cả báo lỗi của cùng câu hỏi này là Đã xử lý
+      const list = getQuestionReports();
+      const nowStr = new Date().toLocaleString('vi-VN');
+      const updatedReports = [];
+      list.forEach(r => {
+        if (r.id === d.reportId || r.questionId === d.questionId) {
+          r.status = 'resolved';
+          r.adminNote = adminNote;
+          r.resolvedAt = nowStr;
+          r.updatedAt = Date.now();
+          updatedReports.push(r);
+        }
+      });
+      saveQuestionReportsLocal(list);
+      closeReportModal();
+      render();
+      showAppToast(`✅ Đã lưu bản sửa lỗi cho câu "${d.questionId}" và áp dụng trực tiếp trên toàn hệ thống!`);
+
+      updatedReports.forEach(r => syncSingleReportToCloud(r, 'upsert'));
+    }
+
+    function toggleQuestionReportStatus(reportId) {
+      const list = getQuestionReports();
+      const rep = list.find(r => r.id === reportId);
+      if (!rep) return;
+      rep.status = rep.status === 'resolved' ? 'pending' : 'resolved';
+      rep.resolvedAt = rep.status === 'resolved' ? new Date().toLocaleString('vi-VN') : '';
+      rep.updatedAt = Date.now();
+      saveQuestionReportsLocal(list);
+      render();
+      syncSingleReportToCloud(rep, 'upsert');
+    }
+
+    function deleteQuestionReportItem(reportId) {
+      if (!confirm('Bạn có chắc chắn muốn xóa báo lỗi này khỏi danh sách không?')) return;
+      let list = getQuestionReports();
+      const target = list.find(r => r.id === reportId);
+      list = list.filter(r => r.id !== reportId);
+      saveQuestionReportsLocal(list);
+      render();
+      if (target) syncSingleReportToCloud(target, 'delete');
+    }
+
+    function exportQuestionReportsJson() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        reports: getQuestionReports(),
+        overrides: getQuestionOverrides()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `bao_loi_cau_hoi_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function renderAdminReportsSectionHtml() {
+      const allReports = getQuestionReports();
+      const overridesCount = Object.keys(getQuestionOverrides()).length;
+      const pendingCount = allReports.filter(r => r.status !== 'resolved').length;
+      const resolvedCount = allReports.filter(r => r.status === 'resolved').length;
+
+      const filtered = allReports.filter(r => {
+        if (state.reportFilterStatus === 'pending' && r.status === 'resolved') return false;
+        if (state.reportFilterStatus === 'resolved' && r.status !== 'resolved') return false;
+        if (state.reportFilterExam !== 'all' && r.exam !== state.reportFilterExam) return false;
+        if (state.reportSearch) {
+          const s = state.reportSearch.toLowerCase();
+          const hay = `${r.questionId || ''} ${r.questionText || ''} ${r.note || ''} ${r.reporter || ''} ${r.round || ''}`.toLowerCase();
+          if (!hay.includes(s)) return false;
+        }
+        return true;
+      });
+
+      const catLabelMap = {};
+      REPORT_CATEGORIES.forEach(c => { catLabelMap[c.id] = c.label; });
+
+      return `
+        <div id="adminReportsSection" style="margin:24px 0">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+            <h3 style="font-size:1.18em;font-weight:900;color:#991B1B;margin:0;display:flex;align-items:center;gap:8px">
+              🚩 QUẢN LÝ CỜ BÁO LỖI CÂU HỎI TỪ NGƯỜI DÙNG
+              ${pendingCount > 0 ? `<span style="background:#EF4444;color:white;padding:2px 10px;border-radius:20px;font-size:0.78em">${pendingCount} chờ xử lý</span>` : `<span style="background:#10B981;color:white;padding:2px 10px;border-radius:20px;font-size:0.78em">0 lỗi tồn đọng</span>`}
+            </h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-outline" style="padding:6px 12px;font-size:0.84em;background:white;font-weight:800" onclick="syncQuestionReportsFromCloud(true)">
+                🔄 Đồng bộ báo lỗi mới nhất
+              </button>
+              <button class="btn btn-outline" style="padding:6px 12px;font-size:0.84em;background:white" onclick="exportQuestionReportsJson()">
+                📥 Xuất danh sách lỗi (.json)
+              </button>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(155px, 1fr));gap:12px;margin-bottom:14px">
+            <div class="card" style="padding:14px;margin-bottom:0;border-left:5px solid #64748B">
+              <div style="font-size:0.82em;color:#64748B;font-weight:700">🚩 Tổng lượt gắn cờ</div>
+              <div style="font-size:1.9em;font-weight:900;color:#1E293B">${allReports.length}</div>
+            </div>
+            <div class="card" style="padding:14px;margin-bottom:0;border-left:5px solid #EF4444;background:#FFF5F5">
+              <div style="font-size:0.82em;color:#991B1B;font-weight:700">🔴 Đang chờ xử lý</div>
+              <div style="font-size:1.9em;font-weight:900;color:#DC2626">${pendingCount}</div>
+            </div>
+            <div class="card" style="padding:14px;margin-bottom:0;border-left:5px solid #10B981;background:#F0FDF4">
+              <div style="font-size:0.82em;color:#166534;font-weight:700">🟢 Đã kiểm tra & sửa</div>
+              <div style="font-size:1.9em;font-weight:900;color:#059669">${resolvedCount}</div>
+            </div>
+            <div class="card" style="padding:14px;margin-bottom:0;border-left:5px solid #2563EB;background:#EFF6FF">
+              <div style="font-size:0.82em;color:#1E40AF;font-weight:700">🛠️ Câu đã sửa trực tiếp</div>
+              <div style="font-size:1.9em;font-weight:900;color:#1D4ED8">${overridesCount}</div>
+            </div>
+          </div>
+
+          <div class="card" style="padding:18px">
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:16px">
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button class="preset-btn ${state.reportFilterStatus === 'all' ? 'active' : ''}" onclick="state.reportFilterStatus='all';render()">Tất cả (${allReports.length})</button>
+                <button class="preset-btn ${state.reportFilterStatus === 'pending' ? 'active' : ''}" onclick="state.reportFilterStatus='pending';render()">🔴 Chờ xử lý (${pendingCount})</button>
+                <button class="preset-btn ${state.reportFilterStatus === 'resolved' ? 'active' : ''}" onclick="state.reportFilterStatus='resolved';render()">🟢 Đã sửa (${resolvedCount})</button>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;flex:1;justify-content:flex-end;min-width:240px">
+                <select class="name-input" style="width:auto;padding:7px 12px;font-size:0.88em" onchange="state.reportFilterExam=this.value;render()">
+                  <option value="all" ${state.reportFilterExam === 'all' ? 'selected' : ''}>Tất cả bộ đề</option>
+                  ${CONFIG.exams.map(e => `<option value="${e.id}" ${state.reportFilterExam === e.id ? 'selected' : ''}>${e.emoji} ${e.name}</option>`).join('')}
+                </select>
+                <input type="text" class="name-input" style="max-width:240px;padding:7px 12px;font-size:0.88em" placeholder="🔍 Tìm mã câu, nội dung, tên..." value="${escapeHtmlStr(state.reportSearch)}" oninput="state.reportSearch=this.value;render()">
+              </div>
+            </div>
+
+            ${filtered.length === 0 ? `
+              <div style="text-align:center;padding:30px 16px;color:#64748B;background:#F8FAFC;border-radius:14px;border:1.5px dashed #CBD5E1">
+                <div style="font-size:2.2em;margin-bottom:6px">🎉</div>
+                <div style="font-weight:800;color:#334155">Hiện không có báo lỗi câu hỏi nào trong mục này!</div>
+                <div style="font-size:0.88em;margin-top:4px">Khi học sinh hoặc phụ huynh bấm vào biểu tượng cờ 🚩 ở bất kỳ câu hỏi nào, nội dung báo lỗi sẽ hiển thị ngay tại đây.</div>
+              </div>
+            ` : `
+              <div style="display:flex;flex-direction:column;gap:14px;max-height:620px;overflow-y:auto;padding-right:4px">
+                ${filtered.map(r => {
+                  const isResolved = r.status === 'resolved';
+                  const liveQ = findQuestionAnywhereById(r.questionId);
+                  const currentAns = liveQ ? liveQ.answer : (r.correctAns || '');
+                  return `
+                    <div style="border:1.5px solid ${isResolved ? '#86EFAC' : '#FCA5A5'};border-left:6px solid ${isResolved ? '#10B981' : '#EF4444'};background:${isResolved ? '#F0FDF4' : '#FFFBFB'};border-radius:14px;padding:14px 16px">
+                      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+                        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+                          <span style="background:${isResolved ? '#10B981' : '#EF4444'};color:white;padding:3px 10px;border-radius:12px;font-size:0.8em;font-weight:900">
+                            ${isResolved ? '✅ ĐÃ XỬ LÝ' : '🚩 CHỜ XỬ LÝ'}
+                          </span>
+                          <span style="background:#DBEAFE;color:#1E40AF;padding:3px 10px;border-radius:10px;font-size:0.82em;font-weight:800">${formatGradeLabel(r.grade)} • ${escapeHtmlStr(r.exam)}</span>
+                          <span style="background:#F1F5F9;color:#334155;padding:3px 10px;border-radius:10px;font-size:0.82em;font-weight:800">Mã: ${escapeHtmlStr(r.questionId)}</span>
+                          ${r.round ? `<span style="color:#64748B;font-size:0.82em;font-weight:700">(${escapeHtmlStr(r.round)})</span>` : ''}
+                        </div>
+                        <div style="font-size:0.82em;color:#64748B;font-weight:700">
+                          👤 <strong>${escapeHtmlStr(r.reporter || 'Học sinh')}</strong> • ${escapeHtmlStr(r.device || '')} • 🕒 ${escapeHtmlStr(r.dateStr || '')}
+                        </div>
+                      </div>
+
+                      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">
+                        ${(r.categories || []).map(cid => `<span style="background:#FEF3C7;color:#92400E;border:1px solid #FDE68A;padding:2px 9px;border-radius:8px;font-size:0.8em;font-weight:800">${escapeHtmlStr(catLabelMap[cid] || cid)}</span>`).join('')}
+                      </div>
+
+                      <div style="background:white;border:1px solid #FECACA;border-radius:10px;padding:10px 12px;margin-bottom:8px;color:#991B1B;font-weight:800;font-size:0.95em">
+                        💬 Nội dung người dùng báo lỗi: "${escapeHtmlStr(r.note || '')}"
+                      </div>
+
+                      ${(r.userAns || currentAns) ? `
+                        <div style="font-size:0.88em;margin-bottom:8px;color:#334155">
+                          ${r.userAns ? `✏️ Học sinh nhập: <strong style="color:#DC2626">${escapeHtmlStr(r.userAns)}</strong> &nbsp;|&nbsp; ` : ''}
+                          🎯 Đáp án hệ thống hiện tại: <strong style="color:#059669">${escapeHtmlStr(currentAns)}</strong>
+                        </div>
+                      ` : ''}
+
+                      <details style="font-size:0.88em;color:#475569;margin-bottom:10px">
+                        <summary style="cursor:pointer;font-weight:800;color:#1E40AF">👁️ Xem toàn bộ nội dung đề bài câu này</summary>
+                        <div style="margin-top:6px;padding:10px;background:white;border-radius:8px;border:1px solid #E2E8F0;white-space:pre-line">${escapeHtmlStr((liveQ ? liveQ.text : r.questionText) || '')}</div>
+                      </details>
+
+                      ${r.adminNote ? `<div style="font-size:0.85em;color:#065F46;font-weight:700;margin-bottom:8px">📌 Ghi chú Admin: ${escapeHtmlStr(r.adminNote)} ${r.resolvedAt ? `(${escapeHtmlStr(r.resolvedAt)})` : ''}</div>` : ''}
+
+                      <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        <button class="btn btn-primary" style="padding:6px 14px;font-size:0.84em;border-radius:10px" onclick="openAdminFixQuestionModal('${r.id}')">
+                          ✏️ Sửa câu hỏi & đáp án ngay
+                        </button>
+                        <button class="btn btn-outline" style="padding:6px 12px;font-size:0.84em;border-radius:10px;color:${isResolved ? '#D97706' : '#059669'};border-color:${isResolved ? '#FCD34D' : '#6EE7B7'};background:white" onclick="toggleQuestionReportStatus('${r.id}')">
+                          ${isResolved ? '↩️ Chuyển lại Chờ xử lý' : '✅ Đánh dấu Đã sửa xong'}
+                        </button>
+                        <button class="btn btn-outline" style="padding:6px 12px;font-size:0.84em;border-radius:10px;color:#DC2626;border-color:#FCA5A5;background:white" onclick="deleteQuestionReportItem('${r.id}')">
+                          🗑️ Xóa
+                        </button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
 
     // HỆ THỐNG QUẢN LÝ TÀI KHOẢN, PHÂN QUYỀN VÀ HẠN DÙNG (LOCAL STORAGE + SERVER SYNC)
     function getUsersDB() {
@@ -1933,6 +2895,9 @@
             <button class="btn btn-outline" style="padding:6px 14px;font-size:0.85em;background:white;font-weight:800;color:var(--primary)" onclick="showScreen('home')">
               🏠 Trở về Trang Học
             </button>
+            <button class="btn btn-outline" style="padding:6px 14px;font-size:0.85em;background:#FEF2F2;font-weight:800;color:#DC2626;border-color:#FCA5A5" onclick="const el=document.getElementById('adminReportsSection');if(el)el.scrollIntoView({behavior:'smooth'})">
+              🚩 Cờ Báo Lỗi Câu Hỏi (${getQuestionReports().filter(r => r.status !== 'resolved').length} chờ xử lý)
+            </button>
             <button class="btn btn-outline" style="padding:6px 14px;font-size:0.85em;background:white" onclick="exportAnalyticsData()">
               📊 Xuất báo cáo lượt xem (.json)
             </button>
@@ -2019,6 +2984,8 @@
             `}
           </div>
         </div>
+
+        ${renderAdminReportsSectionHtml()}
 
         <h3 style="font-size:1.15em;font-weight:900;color:#1E293B;margin:24px 0 12px;display:flex;align-items:center;gap:8px">
           👥 QUẢN LÝ DANH SÁCH HỌC SINH & PHÂN QUYỀN
@@ -3109,6 +4076,33 @@
         }
         return html;
       }
+      if (state.selectedExam === 'TIMO') {
+        const newest2026 = [];
+        const nationalOther = [];
+        const heatOther = [];
+        rounds.forEach(r => {
+          if (/2026/i.test(r)) newest2026.push(r);
+          else if (/quốc gia|chung kết/i.test(r)) nationalOther.push(r);
+          else heatOther.push(r);
+        });
+        let html = '';
+        if (newest2026.length) {
+          html += `<optgroup label="🔥 ĐỀ THI MỚI NHẤT TIMO 2026 - 2027 (Vòng Quốc Gia)">` +
+            newest2026.map(r => optHtml(r)).join('') +
+            `</optgroup>`;
+        }
+        if (nationalOther.length) {
+          html += `<optgroup label="🏆 ĐỀ THI VÒNG QUỐC GIA TIMO CÁC NĂM">` +
+            nationalOther.map(r => optHtml(r)).join('') +
+            `</optgroup>`;
+        }
+        if (heatOther.length) {
+          html += `<optgroup label="📘 ĐỀ THI VÒNG LOẠI TIMO">` +
+            heatOther.map(r => optHtml(r)).join('') +
+            `</optgroup>`;
+        }
+        return html || rounds.map(r => optHtml(r)).join('');
+      }
       if (!isArchimedes) {
         return rounds.map(r => optHtml(r)).join('');
       }
@@ -3185,7 +4179,7 @@
             </span>
             ${state.currentUser && state.currentUser.role === 'admin' ? `
               <button class="btn btn-outline" style="padding:6px 14px;font-size:0.85em;background:#FEF3C7;color:#92400E;border-color:#F59E0B;font-weight:800" onclick="showScreen('admin')">
-                📊 Bảng Thống Kê & Quản Trị
+                📊 Bảng Thống Kê & Quản Trị ${(() => { const p = getQuestionReports().filter(x => x.status !== 'resolved').length; return p > 0 ? `<span style="background:#EF4444;color:white;padding:1px 7px;border-radius:10px;margin-left:4px;font-size:0.85em">🚩 ${p}</span>` : ''; })()}
               </button>
               <button class="btn btn-outline" style="padding:6px 12px;font-size:0.85em;color:#DC2626;border-color:#FCA5A5" onclick="handleLogout()">
                 🚪 Thoát Admin
@@ -3329,13 +4323,20 @@
 
     function selectGrade(g) {
       if (!userCanAccessGrade(state.currentUser, g)) {
-        showLockedGradeAlert('Lớp ' + g);
+        showLockedGradeAlert(formatGradeLabel(g));
         return;
       }
       state.selectedGrade = g;
-      state.selectedRound = 'random';
-      // Tự động gợi ý thời gian chuẩn theo lớp: Lớp 1-2: 15p; Lớp 3-5: 20p
-      state.customMinutes = (g <= 2) ? 15 : 20;
+      // Nếu khối Mầm non / Lớp 6 / Lớp 7 chưa có dữ liệu ở môn hiện tại thì tự động chọn TIMO
+      if (getAvailableRounds(g, state.selectedExam).length === 0 && getAvailableRounds(g, 'TIMO').length > 0) {
+        state.selectedExam = 'TIMO';
+        const timoRounds = getAvailableRounds(g, 'TIMO');
+        state.selectedRound = timoRounds[0] || 'random';
+      } else {
+        state.selectedRound = 'random';
+      }
+      // Tự động gợi ý thời gian chuẩn theo lớp: Mầm non - Lớp 2: 15p; Lớp 3-5: 20p; Lớp 6-7: 30p
+      state.customMinutes = (g <= 2) ? 15 : (g <= 5 ? 20 : 30);
       render();
     }
     function selectExam(e) {
@@ -3354,6 +4355,9 @@
     }
     function showScreen(s) {
       state.screen = s;
+      if (s === 'admin') {
+        syncQuestionReportsFromCloud(false);
+      }
       render();
     }
 
@@ -3404,8 +4408,8 @@
       if (q && q.image && q.image.trim()) return q.image;
       if (!q || !q.text) return null;
       if (typeof TIMO_DB !== 'undefined') {
-        for (let g = 1; g <= 5; g++) {
-          const list = TIMO_DB['grade' + g] || [];
+        for (const list of Object.values(TIMO_DB)) {
+          if (!Array.isArray(list)) continue;
           const found = list.find(item => (q.origId && item.id === q.origId) || (q.text && item.text === q.text));
           if (found && found.image) return found.image;
         }
@@ -3426,8 +4430,17 @@
     }
 
     function startFreshQuiz() {
+      applyAllQuestionOverrides();
       clearSavedSession(state.selectedGrade, state.selectedExam, state.selectedRound);
       let pool = [];
+
+      // Với Khối Mầm non, Lớp 6, Lớp 7: hiện mở đề chính thức kỳ thi Olympic TIMO 2026 - 2027
+      if ((state.selectedGrade === 0 || state.selectedGrade >= 6) && state.selectedExam !== 'TIMO') {
+        alert(`📚 Khối ${formatGradeLabel(state.selectedGrade)} hiện đã cập nhật Đề thi chính thức kỳ thi Olympic TIMO 2026 - 2027!\n\nHệ thống sẽ chuyển sang mục 🏆 TIMO để con bắt đầu làm đề ngay nhé!`);
+        state.selectedExam = 'TIMO';
+        const timoRounds = getAvailableRounds(state.selectedGrade, 'TIMO');
+        state.selectedRound = timoRounds[0] || 'random';
+      }
       
       // Nếu chọn Chuyên Đề Tư Duy Quốc Tế (OLYMPIAD_TOPICS)
       if (state.selectedExam === 'OLYMPIAD_TOPICS') {
@@ -3559,6 +4572,9 @@
         id: idx + 1,
         origId: q.id,
         origCode: q.origCode || null,
+        exam: q.exam || state.selectedExam,
+        grade: q.grade !== undefined ? q.grade : state.selectedGrade,
+        round: q.round || state.selectedRound,
         text: q.text,
         image: resolveQuestionImage(q) || null,
         svg: q.svg || null,
@@ -3613,7 +4629,7 @@
       app.innerHTML = `
         <div class="quiz-header">
           <div class="quiz-badges">
-            <span class="quiz-badge">Lớp ${state.selectedGrade}</span>
+            <span class="quiz-badge">${formatGradeLabel(state.selectedGrade)}</span>
             <span class="quiz-badge">${state.selectedExam}</span>
             <span class="quiz-badge">${q.topic}</span>
           </div>
@@ -3632,8 +4648,13 @@
         </div>
 
         <div class="card">
-          <div style="color:var(--primary);font-weight:800;font-size:1.15em;margin-bottom:12px">
-            Câu ${current} / ${total}:
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+            <div style="color:var(--primary);font-weight:800;font-size:1.15em">
+              Câu ${current} / ${total}:
+            </div>
+            <button type="button" id="flagBtn_quiz_${state.currentQuestion}" class="flag-report-btn ${isQuestionFlaggedByMe(q.origId || q.id) ? 'flagged' : ''}" onclick="openQuestionReportModal('quiz', ${state.currentQuestion})" title="Đánh dấu cờ báo lỗi câu hỏi này để Admin kiểm tra và sửa lại">
+              🚩 ${isQuestionFlaggedByMe(q.origId || q.id) ? 'Đã gắn cờ báo lỗi' : 'Báo lỗi câu hỏi'}
+            </button>
           </div>
           <div class="question-box">
             ${(() => {
@@ -3746,7 +4767,7 @@
 
         <div class="quiz-dots">
           ${state.questions.map((qq, idx) => `
-            <button class="quiz-dot ${idx === state.currentQuestion ? 'current' : ''} ${state.answers[qq.id] ? 'answered' : ''}"
+            <button id="quizDot_${idx}" class="quiz-dot ${idx === state.currentQuestion ? 'current' : ''} ${state.answers[qq.id] ? 'answered' : ''} ${isQuestionFlaggedByMe(qq.origId || qq.id) ? 'flagged-dot' : ''}"
               onclick="goToQuestion(${idx})">${idx + 1}</button>
           `).join('')}
         </div>
@@ -3817,6 +4838,14 @@
            .replace(/(?:^|\s)tháng\s*(?:mười\s*hai|chạp)(?:$|\s)/gi, ' 12 ')
            .replace(/(?:^|\s)tháng\s*mười(?:$|\s)/gi, ' 10 ')
            .replace(/^tháng\s*(\d+)/i, '$1')
+           // Chuẩn hóa thứ trong tuần song ngữ Anh - Việt cho đề thi quốc tế TIMO/FMO
+           .replace(/^(?:thứ\s*(?:hai|2)|mon(?:day)?)$/i, 'monday')
+           .replace(/^(?:thứ\s*(?:ba|3)|tue(?:sday)?)$/i, 'tuesday')
+           .replace(/^(?:thứ\s*(?:tư|bốn|4)|wed(?:nesday)?)$/i, 'wednesday')
+           .replace(/^(?:thứ\s*(?:năm|5)|thu(?:rsday)?)$/i, 'thursday')
+           .replace(/^(?:thứ\s*(?:sáu|6)|fri(?:day)?)$/i, 'friday')
+           .replace(/^(?:thứ\s*(?:bảy|7)|sat(?:urday)?)$/i, 'saturday')
+           .replace(/^(?:chủ\s*nhật|chúa\s*nhật|cn|sun(?:day)?)$/i, 'sunday')
            .trim();
       return s;
     }
@@ -4084,7 +5113,7 @@
         <div class="header">
           <button class="back-btn" onclick="showScreen('home')">🏠</button>
           <h1>🎉 Kết Quả Của Con</h1>
-          <div class="subtitle">${r.name} • Lớp ${r.grade} • ${r.exam}</div>
+          <div class="subtitle">${r.name} • ${formatGradeLabel(r.grade)} • ${r.exam}</div>
         </div>
 
         <div class="card" style="text-align:center">
@@ -4111,7 +5140,12 @@
           </div>
           ${r.details.map((d, i) => `
             <div class="review-item ${d.status}">
-              <div style="font-weight:800;font-size:1.15em;margin-bottom:8px">Câu ${i+1}:</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+                <div style="font-weight:800;font-size:1.15em">Câu ${i+1}:</div>
+                <button type="button" id="flagBtn_res_${i}" class="flag-report-btn ${isQuestionFlaggedByMe(d.origId || d.id) ? 'flagged' : ''}" onclick="openQuestionReportModal('results', ${i})" title="Đánh dấu cờ báo lỗi câu hỏi hoặc cách chấm điểm này để Admin kiểm tra">
+                  🚩 ${isQuestionFlaggedByMe(d.origId || d.id) ? 'Đã gắn cờ báo lỗi' : 'Báo lỗi câu này'}
+                </button>
+              </div>
               <div style="margin-bottom:12px">
                 ${formatQuestionText(d.text)}
                 ${(() => {
@@ -4259,7 +5293,7 @@
                         ${isAdmin && h.username ? `<br><span style="font-size:0.8em;color:#64748B;font-weight:600">@${h.username}</span>` : ''}
                       </td>
                       <td style="padding:12px;font-size:0.92em">
-                        <strong>Lớp ${h.grade}</strong> • ${h.exam}<br>
+                        <strong>${formatGradeLabel(h.grade)}</strong> • ${h.exam}<br>
                         <span style="font-size:0.85em;color:#64748B">${h.round === 'random' ? 'Đề tổng hợp' : h.round}</span>
                       </td>
                       <td style="padding:12px;font-weight:900;color:var(--primary);font-size:1.15em">${h.score}đ</td>
@@ -4279,8 +5313,11 @@
       `;
     }
 
+    applyAllQuestionOverrides();
     render();
     syncUsersFromServer();
+    syncOverridesFromCloud();
+    syncQuestionReportsFromCloud(false);
   </script>
 
   <!-- Nút Cài đặt App trên điện thoại (PWA Banner) -->
