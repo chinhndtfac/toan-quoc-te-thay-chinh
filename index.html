@@ -1006,8 +1006,8 @@
   <script src="extra_exams.js?v=20261110_1001"></script>
   <!-- Dữ liệu Olympic FMO -->
   <script src="fmo_data.js?v=20261110_1001"></script>
-  <!-- Dữ liệu Olympic Toán Kangaroo (IKMC) Trọn bộ 9 Đề thi kèm hình gốc -->
-  <script src="kangaroo_data.js?v=20261110_1001"></script>
+  <!-- Dữ liệu Sách Chuyên Đề & Phòng Thi Thử Olympic Toán Quốc Tế Kangaroo (IKMC 2026: Khối 1-2, 3-4, 5-6 cùng đề) -->
+  <script src="kangaroo_data.js?v=20261209_ikmc2026"></script>
   <!-- Dữ liệu Tuyển tập 365 Bài Toán Hay & Khó (Lớp 1 - Lớp 5) -->
   <script src="toan365_data.js?v=20261110_1111"></script>
   <!-- Bộ bài tập Archimedes (Toán & Tiếng Việt Lớp 1 - 5) -->
@@ -1084,7 +1084,7 @@
         { id: 'TIMO', name: 'TIMO', emoji: '🏆', desc: 'Sách & Đề thi chính thức Olympic TIMO (Mầm non - Lớp 7)' },
         { id: 'TOAN_365', name: '365 Bài Hay & Khó', emoji: '📕', desc: 'Toán nâng cao & Bồi dưỡng HSG Lớp 1 - 5' },
         { id: 'FMO', name: 'Olympic FMO', emoji: '🌟', desc: 'Olympic Toán tiếng Anh FMO' },
-        { id: 'Kangaroo', name: 'Kangaroo', emoji: '🦘', desc: 'Bộ đề thi Olympic IKMC Lớp 1 - 5 (863 câu kèm 100% hình gốc)' },
+        { id: 'Kangaroo', name: 'Kangaroo (IKMC)', emoji: '🦘', desc: 'Sách chuyên đề & Phòng thi thử IKMC 2026 chuẩn quốc tế (Khối 1-2, 3-4, 5-6 cùng đề)' },
         { id: 'ASMO', name: 'ASMO (Sắp mở)', emoji: '🌏', desc: 'Olympic Toán châu Á (Đang cập nhật ngân hàng đề thi chính thức)' },
         { id: 'SPECIAL_G4', name: 'Toán Nâng Cao & AMO', emoji: '💎', desc: 'Chuyên đề G4 đỉnh cao' },
         { id: 'ARCHIMEDES_MATH', name: 'Ôn Luyện Toán Archimedes', emoji: '🏛️', desc: 'Bộ bài tập Toán Archimedes Lớp 1 - 5' },
@@ -1105,6 +1105,110 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+    }
+
+    // CẤU HÌNH CHUẨN QUỐC TẾ KỲ THI TOÁN KANGAROO (IKMC VIỆT NAM HIỆN HÀNH)
+    // Khối 1-2 cùng đề (Pre-Ecolier), Khối 3-4 cùng đề (Ecolier), Khối 5-6 cùng đề (Benjamin)
+    const IKMC_LEVEL_CONFIG = {
+      1: {
+        level: 1,
+        code: 'Pre-Ecolier',
+        pairLabel: 'Khối 1 - 2',
+        grades: [1, 2],
+        poolKey: 'level1_2',
+        totalQuestions: 18,
+        partSize: 6,
+        minutes: 45,
+        startPoints: 18,
+        maxPoints: 90,
+        partsDesc: 'Phần A (Câu 1–6: 3đ) • Phần B (Câu 7–12: 4đ) • Phần C (Câu 13–18: 5đ)'
+      },
+      2: {
+        level: 2,
+        code: 'Ecolier',
+        pairLabel: 'Khối 3 - 4',
+        grades: [3, 4],
+        poolKey: 'level3_4',
+        totalQuestions: 24,
+        partSize: 8,
+        minutes: 60,
+        startPoints: 24,
+        maxPoints: 120,
+        partsDesc: 'Phần A (Câu 1–8: 3đ) • Phần B (Câu 9–16: 4đ) • Phần C (Câu 17–24: 5đ)'
+      },
+      3: {
+        level: 3,
+        code: 'Benjamin',
+        pairLabel: 'Khối 5 - 6',
+        grades: [5, 6],
+        poolKey: 'level5_6',
+        totalQuestions: 30,
+        partSize: 10,
+        minutes: 75,
+        startPoints: 30,
+        maxPoints: 150,
+        partsDesc: 'Phần A (Câu 1–10: 3đ) • Phần B (Câu 11–20: 4đ) • Phần C (Câu 21–30: 5đ)'
+      }
+    };
+
+    function getIkmcConfigForGrade(grade) {
+      const g = Number(grade);
+      if (g === 1 || g === 2) return IKMC_LEVEL_CONFIG[1];
+      if (g === 3 || g === 4) return IKMC_LEVEL_CONFIG[2];
+      if (g === 5 || g === 6) return IKMC_LEVEL_CONFIG[3];
+      return null;
+    }
+
+    function getKangarooPoolForGrade(grade) {
+      if (typeof KANGAROO_DB === 'undefined' || !KANGAROO_DB) return [];
+      const cfg = getIkmcConfigForGrade(grade);
+      if (cfg && Array.isArray(KANGAROO_DB[cfg.poolKey]) && KANGAROO_DB[cfg.poolKey].length > 0) {
+        return KANGAROO_DB[cfg.poolKey];
+      }
+      if (Array.isArray(KANGAROO_DB['grade' + grade])) {
+        return KANGAROO_DB['grade' + grade];
+      }
+      return [];
+    }
+
+    function formatIkmcScore(val) {
+      if (val === undefined || val === null || isNaN(Number(val))) return '0';
+      const n = Math.round(Number(val) * 100) / 100;
+      return Number.isInteger(n) ? String(n) : String(n).replace('.', ',');
+    }
+
+    function formatRoundTitle(round, grade) {
+      if (!round || round === 'random') return 'Đề tổng hợp toàn khóa (15 câu chọn lọc)';
+      if (round === 'ikmc-mock-dynamic') {
+        const cfg = getIkmcConfigForGrade(grade);
+        return cfg
+          ? `Thi Thử IKMC 2026 Chuẩn Quốc Tế • ${cfg.code} (${cfg.pairLabel})`
+          : 'Thi Thử IKMC 2026 Chuẩn Cấu Trúc Quốc Tế';
+      }
+      if (round === 'ai-generator') return 'Đề rèn luyện tư duy biến thiên';
+      return round;
+    }
+
+    function isIkmcFullExamRound(exam, round, qCount, grade) {
+      if (exam !== 'Kangaroo') return false;
+      if (round === 'ikmc-mock-dynamic') return true;
+      if (!round || round === 'random' || round === 'ai-generator') return false;
+      if (/Chuyên đề/i.test(round)) return false;
+      const cfg = getIkmcConfigForGrade(grade);
+      if (/Thi Thử IKMC|Đề Số|Đề Luyện Tập/i.test(round)) return true;
+      if (cfg && qCount === cfg.totalQuestions) return true;
+      return false;
+    }
+
+    function shuffleArrayUniform(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
     }
 
     const state = {
@@ -2289,7 +2393,8 @@
         GRADE4_SPECIAL_DB.forEach(q => { if (q.round) rounds.add(q.round); });
         return Array.from(rounds);
       } else if (e === 'Kangaroo') {
-        if (typeof KANGAROO_DB === 'undefined' || !KANGAROO_DB['grade' + grade]) {
+        const pool = getKangarooPoolForGrade(grade);
+        if (!pool || pool.length === 0) {
           if (typeof EXTRA_EXAMS_DB !== 'undefined' && EXTRA_EXAMS_DB['grade' + grade]) {
             const list = EXTRA_EXAMS_DB['grade' + grade].filter(q => q.exam === 'Kangaroo');
             const rounds = new Set();
@@ -2299,8 +2404,26 @@
           return [];
         }
         const rounds = new Set();
-        KANGAROO_DB['grade' + grade].forEach(q => { if (q.round) rounds.add(q.round); });
-        return Array.from(rounds).sort();
+        pool.forEach(q => { if (q.round) rounds.add(q.round); });
+        const getKangarooSortRank = (r) => {
+          if (/Thi Thử IKMC 2026/i.test(r)) return 1;
+          if (/Sách IKMC 2026/i.test(r)) return 2;
+          if (/Song Ngữ IKMC 2026/i.test(r)) return 3;
+          return 4;
+        };
+        const getKangarooNum = (r) => {
+          const m = r.match(/(?:Đề\s*(?:Số)?|Chuyên\s*đề)\s*(\d+)/i);
+          return m ? parseInt(m[1], 10) : 999;
+        };
+        return Array.from(rounds).sort((a, b) => {
+          const ra = getKangarooSortRank(a);
+          const rb = getKangarooSortRank(b);
+          if (ra !== rb) return ra - rb;
+          const na = getKangarooNum(a);
+          const nb = getKangarooNum(b);
+          if (na !== nb) return na - nb;
+          return a.localeCompare(b, 'vi');
+        });
       } else if (e === 'TIMO') {
         if (typeof TIMO_DB === 'undefined' || !TIMO_DB['grade' + grade]) return [];
         const list = TIMO_DB['grade' + grade];
@@ -3839,7 +3962,7 @@
         const remM = Math.floor(s.timeLeft / 60);
         const remS = s.timeLeft % 60;
         const saveDate = s.savedAt ? new Date(s.savedAt).toLocaleString('vi-VN') : 'vừa xong';
-        const roundTitle = s.round === 'random' ? 'Đề tổng hợp toàn khóa (15 câu chọn lọc)' : s.round;
+        const roundTitle = formatRoundTitle(s.round, s.grade);
 
         overlay.innerHTML = `
           <div class="modal-box" style="max-width:540px;text-align:center;padding:28px">
@@ -3847,7 +3970,7 @@
             <h2 style="font-size:1.6em;font-weight:900;color:#1E293B;margin-bottom:8px">Con Có Bài Làm Dở Chưa Nộp!</h2>
             <div style="background:#FEF3C7;border:2px dashed #F59E0B;border-radius:16px;padding:16px;margin:16px 0;text-align:left;color:#92400E">
               <div style="font-weight:800;font-size:1.1em;margin-bottom:6px">📘 ${roundTitle}</div>
-              <div style="font-size:0.95em;margin-bottom:4px">🏷️ Khối ${s.grade} • Bộ đề: <strong>${s.exam}</strong></div>
+              <div style="font-size:0.95em;margin-bottom:4px">🏷️ ${formatGradeLabel(s.grade)} • Bộ đề: <strong>${s.exam}</strong></div>
               <div style="font-size:0.95em;margin-bottom:4px">✏️ Tiến độ: <strong>Đã trả lời ${ansCount} / ${s.questions.length} câu</strong></div>
               <div style="font-size:0.95em;margin-bottom:4px">⏱️ Thời gian còn lại: <strong style="color:#B45309">${String(remM).padStart(2,'0')}:${String(remS).padStart(2,'0')}</strong></div>
               <div style="font-size:0.85em;color:#B45309;margin-top:6px">🕒 Đã lưu lúc: ${saveDate}</div>
@@ -3872,8 +3995,12 @@
         `;
       } else if (m.type === 'completed') {
         const r = m.record;
-        const roundTitle = r.round === 'random' ? 'Đề tổng hợp toàn khóa (15 câu chọn lọc)' : r.round;
-        const scoreColor = r.score >= 80 ? '#059669' : (r.score >= 50 ? '#2563EB' : '#DC2626');
+        const roundTitle = formatRoundTitle(r.round, r.grade);
+        const pct = r.percentScore !== undefined ? r.percentScore : r.score;
+        const scoreColor = pct >= 80 ? '#059669' : (pct >= 50 ? '#2563EB' : '#DC2626');
+        const scoreDisplay = r.ikmcMaxScore
+          ? `${formatIkmcScore(r.ikmcScore)}/${r.ikmcMaxScore} ĐIỂM IKMC`
+          : `${r.score}/100 ĐIỂM`;
 
         overlay.innerHTML = `
           <div class="modal-box" style="max-width:540px;text-align:center;padding:28px">
@@ -3881,9 +4008,9 @@
             <h2 style="font-size:1.6em;font-weight:900;color:#1E293B;margin-bottom:8px">Con Đã Làm Bài Này Rồi!</h2>
             <div style="background:#F0FDF4;border:2px solid #86EFAC;border-radius:16px;padding:16px;margin:16px 0;text-align:left;color:#166534">
               <div style="font-weight:800;font-size:1.1em;margin-bottom:6px">📘 ${roundTitle}</div>
-              <div style="font-size:0.95em;margin-bottom:4px">🏷️ Khối ${r.grade} • Bộ đề: <strong>${r.exam}</strong></div>
+              <div style="font-size:0.95em;margin-bottom:4px">🏷️ ${formatGradeLabel(r.grade)} • Bộ đề: <strong>${r.exam}</strong></div>
               <div style="font-size:1.25em;font-weight:900;margin:8px 0;color:${scoreColor}">
-                🎯 Kết quả cao nhất: ${r.score}/100 ĐIỂM (Đúng ${r.correct}/${r.total} câu)
+                🎯 Kết quả cao nhất: ${scoreDisplay} (Đúng ${r.correct}/${r.total} câu)
               </div>
               <div style="font-size:0.88em;color:#15803D">📅 Hoàn thành ngày: ${r.date}</div>
             </div>
@@ -3917,7 +4044,7 @@
       const ansCount = Object.keys(s.answers || {}).length;
       const remM = Math.floor(s.timeLeft / 60);
       const remS = s.timeLeft % 60;
-      const roundTitle = s.round === 'random' ? 'Đề tổng hợp' : s.round;
+      const roundTitle = formatRoundTitle(s.round, s.grade);
 
       return `
         <div style="background:linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);border:2px solid #F59E0B;border-radius:18px;padding:14px 18px;margin-top:16px;box-shadow:var(--shadow-md);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
@@ -3925,7 +4052,7 @@
             <span style="font-size:2em">⏳</span>
             <div style="text-align:left">
               <div style="font-weight:900;color:#92400E;font-size:1.05em">
-                Con đang có bài tập làm dở: <span style="color:#B45309">[Lớp ${s.grade} • ${s.exam} • ${roundTitle}]</span>
+                Con đang có bài tập làm dở: <span style="color:#B45309">[${formatGradeLabel(s.grade)} • ${s.exam} • ${roundTitle}]</span>
               </div>
               <div style="font-weight:700;color:#78350F;font-size:0.88em;margin-top:2px">
                 Đã làm ${ansCount}/${s.questions.length} câu • Còn lại: <strong>${String(remM).padStart(2,'0')}:${String(remS).padStart(2,'0')}</strong>
@@ -3971,12 +4098,15 @@
       }
       const c = getCompletedRecord(grade, exam, round);
       if (c) {
+        const scoreDisplay = c.ikmcMaxScore
+          ? `${formatIkmcScore(c.ikmcScore)}/${c.ikmcMaxScore} ĐIỂM IKMC`
+          : `${c.score}/100 ĐIỂM`;
         return `
           <div style="margin-top:12px;padding:12px 16px;background:#ECFDF5;border-left:4px solid #10B981;border-radius:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
             <div>
-              <div style="font-weight:900;color:#065F46;font-size:0.95em">✅ Con đã hoàn thành bài tập này rồi!</div>
+              <div style="font-weight:900;color:#065F46;font-size:0.95em">✅ ${round === 'ikmc-mock-dynamic' ? 'Kết quả lần thi thử ngẫu nhiên gần nhất:' : 'Con đã hoàn thành bài tập này rồi!'}</div>
               <div style="color:#047857;font-size:0.85em;font-weight:700;margin-top:2px">
-                Kết quả đạt được: <strong style="color:#059669">${c.score}/100 ĐIỂM</strong> (Đúng ${c.correct}/${c.total} câu) • Ngày ${c.date}
+                Kết quả đạt được: <strong style="color:#059669">${scoreDisplay}</strong> (Đúng ${c.correct}/${c.total} câu) • Ngày ${c.date}
               </div>
             </div>
             <div style="display:flex;gap:6px">
@@ -3984,7 +4114,7 @@
                 📖 Xem bài giải
               </button>
               <button class="btn btn-success" style="padding:6px 12px;font-size:0.85em;font-weight:800" onclick="discardAndStartFresh()">
-                🔄 Làm lại
+                🔄 ${round === 'ikmc-mock-dynamic' ? 'Thi đề mới' : 'Làm lại'}
               </button>
             </div>
           </div>
@@ -4011,9 +4141,47 @@
         } else if (compMap[r]) {
           const c = compMap[r];
           prefix = '✅';
-          suffix = ` (Đã làm: ${c.score}đ)`;
+          suffix = c.ikmcMaxScore
+            ? ` (Đã làm: ${formatIkmcScore(c.ikmcScore)}/${c.ikmcMaxScore}đ)`
+            : ` (Đã làm: ${c.score}đ)`;
         }
         return `<option value="${r}" ${isSel ? 'selected' : ''}>${prefix} ${r}${suffix}</option>`;
+      }
+
+      if (state.selectedExam === 'Kangaroo') {
+        const cfg = getIkmcConfigForGrade(state.selectedGrade);
+        const mock2026 = [];
+        const book2026 = [];
+        const bilingual2026 = [];
+        const pastPapers = [];
+        rounds.forEach(r => {
+          if (/Thi Thử IKMC 2026/i.test(r)) mock2026.push(r);
+          else if (/Sách IKMC 2026/i.test(r)) book2026.push(r);
+          else if (/Song Ngữ IKMC 2026/i.test(r)) bilingual2026.push(r);
+          else pastPapers.push(r);
+        });
+        let html = '';
+        if (mock2026.length) {
+          html += `<optgroup label="🔥 ĐỀ THI THỬ IKMC 2026 CHUẨN CẤU TRÚC (${cfg ? `${cfg.pairLabel} CÙNG ĐỀ • ${cfg.totalQuestions} CÂU • ${cfg.minutes} PHÚT` : 'CHUẨN QUỐC TẾ'})">` +
+            mock2026.map(r => optHtml(r)).join('') +
+            `</optgroup>`;
+        }
+        if (book2026.length) {
+          html += `<optgroup label="📗 SÁCH CHUYÊN ĐỀ CHỌN LỌC IKMC 2026 (NXB ĐHQG HÀ NỘI${cfg ? ` • ${cfg.pairLabel.toUpperCase()}` : ''})">` +
+            book2026.map(r => optHtml(r)).join('') +
+            `</optgroup>`;
+        }
+        if (bilingual2026.length) {
+          html += `<optgroup label="🌐 CHUYÊN ĐỀ SONG NGỮ ANH - VIỆT IKMC 2026 (${cfg ? cfg.pairLabel.toUpperCase() : 'CẤP ĐỘ 1'})">` +
+            bilingual2026.map(r => optHtml(r)).join('') +
+            `</optgroup>`;
+        }
+        if (pastPapers.length) {
+          html += `<optgroup label="📘 KHO ĐỀ LUYỆN TẬP IKMC CÁC NĂM (${cfg ? `${cfg.pairLabel} DÙNG CHUNG ĐỀ` : 'KANGAROO'})">` +
+            pastPapers.map(r => optHtml(r)).join('') +
+            `</optgroup>`;
+        }
+        return html || rounds.map(r => optHtml(r)).join('');
       }
 
       if (state.selectedExam === 'TOAN_365') {
@@ -4141,6 +4309,7 @@
     // HOME SCREEN
     function renderHome(app) {
       const availableRounds = getAvailableRounds(state.selectedGrade, state.selectedExam);
+      const ikmcCfg = state.selectedExam === 'Kangaroo' ? getIkmcConfigForGrade(state.selectedGrade) : null;
       let countText = '';
       if (state.selectedExam === 'OLYMPIAD_TOPICS') {
         const total = (typeof OLYMPIAD_TOPICS_DB !== 'undefined' && OLYMPIAD_TOPICS_DB['grade' + state.selectedGrade]) ? OLYMPIAD_TOPICS_DB['grade' + state.selectedGrade].length : 0;
@@ -4160,8 +4329,10 @@
         const roundCount = availableRounds.length;
         countText = `(Đầy đủ ${roundCount} chuyên đề bồi dưỡng HSG với ${total} bài toán hay & khó)`;
       } else if (state.selectedExam === 'Kangaroo') {
-        const total = (typeof KANGAROO_DB !== 'undefined' && KANGAROO_DB['grade' + state.selectedGrade]) ? KANGAROO_DB['grade' + state.selectedGrade].length : 0;
-        countText = `(Đầy đủ các đề thi Olympic IKMC chuẩn quốc tế với ${total} câu hỏi kèm 100% hình gốc)`;
+        const total = getKangarooPoolForGrade(state.selectedGrade).length;
+        countText = ikmcCfg
+          ? `(${ikmcCfg.code} • ${ikmcCfg.pairLabel} dùng chung kho ${total} câu hỏi & sách IKMC 2026)`
+          : `(Đầy đủ các đề thi Olympic IKMC chuẩn quốc tế với ${total} câu hỏi kèm 100% hình gốc)`;
       } else {
         countText = `(Tuyển tập đề thi Olympic quốc tế & Đề rèn luyện nâng cao)`;
       }
@@ -4223,10 +4394,12 @@
                   </button>
                 `;
               }
+              const isPairedWithSelected = ikmcCfg && ikmcCfg.grades.includes(g.id) && state.selectedGrade !== g.id;
               return `
-                <button class="grade-btn ${state.selectedGrade === g.id ? 'selected' : ''}" onclick="selectGrade(${g.id})">
+                <button class="grade-btn ${state.selectedGrade === g.id ? 'selected' : ''}" style="${isPairedWithSelected ? 'border-color:#F59E0B;background:#FFFBEB' : ''}" onclick="selectGrade(${g.id})">
                   <span class="emoji">${g.emoji}</span>
                   ${g.name}
+                  ${(ikmcCfg && ikmcCfg.grades.includes(g.id)) ? `<span style="font-size:0.66em;display:block;color:${state.selectedGrade === g.id ? '#FEF3C7' : '#B45309'};font-weight:800;margin-top:2px">🦘 Cùng đề ${ikmcCfg.pairLabel}</span>` : ''}
                 </button>
               `;
             }).join('')}
@@ -4256,24 +4429,79 @@
             }).join('')}
           </div>
 
+          ${ikmcCfg ? `
+            <div style="margin-top:18px;background:linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 55%, #FFEDD5 100%);border:2px solid #F59E0B;border-radius:18px;padding:16px 18px;box-shadow:0 6px 20px rgba(245,158,11,0.14)">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+                <div style="font-weight:900;color:#92400E;font-size:1.08em;display:flex;align-items:center;gap:8px">
+                  <span>🦘</span>
+                  <span>PHÒNG THI THỬ IKMC 2026 CHUẨN QUỐC TẾ • CẤP ĐỘ ${ikmcCfg.level} (${ikmcCfg.code.toUpperCase()})</span>
+                </div>
+                <span style="background:#B45309;color:white;padding:4px 12px;border-radius:20px;font-size:0.8em;font-weight:800">
+                  🔗 ${ikmcCfg.pairLabel} dùng chung đề thi
+                </span>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin-bottom:10px">
+                <div style="background:white;border-radius:12px;padding:8px 12px;border:1px solid #FDE68A">
+                  <div style="font-size:0.75em;color:#78350F;font-weight:700">📝 Cấu trúc đề</div>
+                  <div style="font-weight:900;color:#1E293B;font-size:1.02em">${ikmcCfg.totalQuestions} câu (3 phần A-B-C)</div>
+                </div>
+                <div style="background:white;border-radius:12px;padding:8px 12px;border:1px solid #FDE68A">
+                  <div style="font-size:0.75em;color:#78350F;font-weight:700">⏱️ Thời gian thi chuẩn</div>
+                  <div style="font-weight:900;color:#B45309;font-size:1.02em">${ikmcCfg.minutes} phút</div>
+                </div>
+                <div style="background:white;border-radius:12px;padding:8px 12px;border:1px solid #FDE68A">
+                  <div style="font-size:0.75em;color:#78350F;font-weight:700">🎁 Điểm tặng ban đầu</div>
+                  <div style="font-weight:900;color:#059669;font-size:1.02em">+${ikmcCfg.startPoints} điểm</div>
+                </div>
+                <div style="background:white;border-radius:12px;padding:8px 12px;border:1px solid #FDE68A">
+                  <div style="font-size:0.75em;color:#78350F;font-weight:700">🏆 Tổng điểm tối đa</div>
+                  <div style="font-weight:900;color:#4F46E5;font-size:1.02em">${ikmcCfg.maxPoints} điểm</div>
+                </div>
+              </div>
+              <div style="font-size:0.86em;color:#78350F;line-height:1.55;background:rgba(255,255,255,0.72);padding:8px 12px;border-radius:10px;margin-bottom:12px">
+                <strong>📐 Quy tắc chấm điểm IKMC hiện hành:</strong>
+                <strong>Phần A</strong> (${ikmcCfg.partSize} câu dễ): Đúng <b style="color:#059669">+3đ</b> / Sai <b style="color:#DC2626">-0,75đ</b> •
+                <strong>Phần B</strong> (${ikmcCfg.partSize} câu TB): Đúng <b style="color:#059669">+4đ</b> / Sai <b style="color:#DC2626">-1đ</b> •
+                <strong>Phần C</strong> (${ikmcCfg.partSize} câu khó): Đúng <b style="color:#059669">+5đ</b> / Sai <b style="color:#DC2626">-1,25đ</b> •
+                <strong>Không trả lời (bỏ trống):</strong> <b>0đ</b> <em>(Trong khi thi, con có thể bấm lại vào đáp án để bỏ chọn)</em>.
+              </div>
+              <button type="button" class="btn btn-primary btn-block" style="background:linear-gradient(135deg, #D97706, #B45309);border:none;font-weight:900;font-size:1.02em;padding:12px 16px;border-radius:14px;box-shadow:0 4px 14px rgba(180,83,9,0.3)" onclick="startIkmcMockNow()">
+                🏆 VÀO PHÒNG THI THỬ IKMC ${ikmcCfg.pairLabel.toUpperCase()} NGAY (${ikmcCfg.totalQuestions} Câu • ${ikmcCfg.minutes} Phút • Thang ${ikmcCfg.maxPoints}đ)
+              </button>
+            </div>
+          ` : ''}
+
           <div class="round-selector">
             <label style="font-weight:800;display:block;margin-bottom:10px;color:#1E293B">
               ${(state.selectedExam === 'ARCHIMEDES_MATH' || state.selectedExam === 'TIENG_VIET')
                 ? '📚 Chọn Tuần học & Tiết học theo sách Archimedes ' + countText + ':'
                 : (state.selectedExam === 'TOAN_365')
                 ? '📕 Chọn Chuyên đề Toán Hay & Khó ' + countText + ':'
+                : (state.selectedExam === 'Kangaroo')
+                ? '🦘 Chọn Chế độ Thi thử IKMC hoặc Chuyên đề Sách IKMC 2026 ' + countText + ':'
                 : '📖 Chọn Bộ đề thi ' + countText + ':'}
             </label>
-            <select class="round-select" onchange="state.selectedRound = this.value; render()">
-              <option value="random">${(() => {
+            <select class="round-select" onchange="handleRoundChange(this.value)">
+              ${ikmcCfg ? `
+                <option value="ikmc-mock-dynamic" ${state.selectedRound === 'ikmc-mock-dynamic' ? 'selected' : ''}>${(() => {
+                  const im = getInProgressMap();
+                  const k = `${state.selectedGrade}__Kangaroo__ikmc-mock-dynamic`;
+                  if (im[k]) return `⏳ [Đang thi dở] 🏆 Phòng Thi Thử IKMC 2026 Chuẩn Quốc Tế (${ikmcCfg.pairLabel} • ${ikmcCfg.totalQuestions} câu 3 phần A-B-C • ${ikmcCfg.minutes} phút)`;
+                  return `🏆 Phòng Thi Thử IKMC 2026 Ngẫu Nhiên Chuẩn Cấu Trúc (${ikmcCfg.pairLabel} • ${ikmcCfg.totalQuestions} câu 3 phần A-B-C • ${ikmcCfg.minutes} phút • ${ikmcCfg.maxPoints}đ)`;
+                })()}</option>
+              ` : ''}
+              <option value="random" ${state.selectedRound === 'random' ? 'selected' : ''}>${(() => {
                 const im = getInProgressMap();
                 const cm = getCompletedRoundsMap(state.selectedGrade, state.selectedExam);
                 const k = `${state.selectedGrade}__${state.selectedExam}__random`;
-                if (im[k]) return `⏳ [Đang dở] 🎲 Đề tổng hợp toàn khóa (Luyện 15 câu chọn lọc)`;
-                if (cm['random']) return `✅ [Đã làm: ${cm['random'].score}đ] 🎲 Đề tổng hợp toàn khóa`;
-                return `🎲 Đề tổng hợp toàn khóa (Luyện 15 câu chọn lọc)`;
+                const labelBase = state.selectedExam === 'Kangaroo'
+                  ? '🎲 Luyện nhanh 15 câu tổng hợp toàn khóa (Chế độ ôn tập nhanh)'
+                  : '🎲 Đề tổng hợp toàn khóa (Luyện 15 câu chọn lọc)';
+                if (im[k]) return `⏳ [Đang dở] ${labelBase}`;
+                if (cm['random']) return `✅ [Đã làm: ${cm['random'].score}đ] ${labelBase}`;
+                return labelBase;
               })()}</option>
-              ${(state.selectedExam !== 'ARCHIMEDES_MATH' && state.selectedExam !== 'TIENG_VIET' && state.selectedExam !== 'TOAN_365') ? '<option value="ai-generator">✨ Đề rèn luyện tư duy biến thiên đặc biệt (Hệ thống đề mới liên tục, không trùng lặp)</option>' : ''}
+              ${(state.selectedExam !== 'ARCHIMEDES_MATH' && state.selectedExam !== 'TIENG_VIET' && state.selectedExam !== 'TOAN_365' && state.selectedExam !== 'Kangaroo') ? '<option value="ai-generator" ' + (state.selectedRound === 'ai-generator' ? 'selected' : '') + '>✨ Đề rèn luyện tư duy biến thiên đặc biệt (Hệ thống đề mới liên tục, không trùng lặp)</option>' : ''}
               ${renderRoundOptions(availableRounds, state.selectedExam === 'ARCHIMEDES_MATH' || state.selectedExam === 'TIENG_VIET')}
             </select>
             ${renderSelectedRoundStatusBadge(state.selectedGrade, state.selectedExam, state.selectedRound)}
@@ -4281,25 +4509,46 @@
         </div>
 
         <div class="card">
-          <div class="card-title">⏱️ Chọn Thời Gian Làm Bài (Vừa sức cho bé)</div>
-          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
-            <button class="grade-btn ${state.customMinutes === 15 ? 'selected' : ''}" onclick="selectMinutes(15)">
-              <span style="font-size:1.4em">⚡</span> 15 phút
-            </button>
-            <button class="grade-btn ${state.customMinutes === 20 ? 'selected' : ''}" onclick="selectMinutes(20)">
-              <span style="font-size:1.4em">⏳</span> 20 phút
-            </button>
-            <button class="grade-btn ${state.customMinutes === 30 ? 'selected' : ''}" onclick="selectMinutes(30)">
-              <span style="font-size:1.4em">🎯</span> 30 phút
-            </button>
-            <button class="grade-btn ${state.customMinutes === 0 ? 'selected' : ''}" onclick="selectMinutes(0)">
-              <span style="font-size:1.4em">🐢</span> Tự do
-            </button>
-          </div>
+          <div class="card-title">⏱️ ${ikmcCfg ? `Thời Gian Làm Bài (Chuẩn IKMC ${ikmcCfg.pairLabel}: ${ikmcCfg.minutes} phút)` : 'Chọn Thời Gian Làm Bài (Vừa sức cho bé)'}</div>
+          ${ikmcCfg ? `
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+              <button class="grade-btn ${state.customMinutes === ikmcCfg.minutes ? 'selected' : ''}" onclick="selectMinutes(${ikmcCfg.minutes})">
+                <span style="font-size:1.35em">🏆</span> ${ikmcCfg.minutes} phút
+                <span style="font-size:0.68em;display:block;font-weight:800;margin-top:2px">Chuẩn thi IKMC</span>
+              </button>
+              <button class="grade-btn ${state.customMinutes === 20 ? 'selected' : ''}" onclick="selectMinutes(20)">
+                <span style="font-size:1.35em">⚡</span> 20 phút
+                <span style="font-size:0.68em;display:block;font-weight:700;margin-top:2px">Luyện chuyên đề</span>
+              </button>
+              <button class="grade-btn ${state.customMinutes === 30 ? 'selected' : ''}" onclick="selectMinutes(30)">
+                <span style="font-size:1.35em">🎯</span> 30 phút
+                <span style="font-size:0.68em;display:block;font-weight:700;margin-top:2px">Ôn tập vừa</span>
+              </button>
+              <button class="grade-btn ${state.customMinutes === 0 ? 'selected' : ''}" onclick="selectMinutes(0)">
+                <span style="font-size:1.35em">🐢</span> Tự do
+                <span style="font-size:0.68em;display:block;font-weight:700;margin-top:2px">Không giới hạn</span>
+              </button>
+            </div>
+          ` : `
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+              <button class="grade-btn ${state.customMinutes === 15 ? 'selected' : ''}" onclick="selectMinutes(15)">
+                <span style="font-size:1.4em">⚡</span> 15 phút
+              </button>
+              <button class="grade-btn ${state.customMinutes === 20 ? 'selected' : ''}" onclick="selectMinutes(20)">
+                <span style="font-size:1.4em">⏳</span> 20 phút
+              </button>
+              <button class="grade-btn ${state.customMinutes === 30 ? 'selected' : ''}" onclick="selectMinutes(30)">
+                <span style="font-size:1.4em">🎯</span> 30 phút
+              </button>
+              <button class="grade-btn ${state.customMinutes === 0 ? 'selected' : ''}" onclick="selectMinutes(0)">
+                <span style="font-size:1.4em">🐢</span> Tự do
+              </button>
+            </div>
+          `}
         </div>
 
         <button class="btn btn-primary btn-lg btn-block" onclick="startQuiz()">
-          🚀 BẮT ĐẦU LÀM BÀI NGAY
+          🚀 ${ikmcCfg && isIkmcFullExamRound('Kangaroo', state.selectedRound, ikmcCfg.totalQuestions, state.selectedGrade) ? `BẮT ĐẦU THI THỬ IKMC (${ikmcCfg.pairLabel} • ${ikmcCfg.minutes} PHÚT)` : 'BẮT ĐẦU LÀM BÀI NGAY'}
         </button>
 
         <div style="margin-top:16px">
@@ -4321,12 +4570,51 @@
       });
     }
 
+    function handleRoundChange(newRound) {
+      state.selectedRound = newRound;
+      if (state.selectedExam === 'Kangaroo') {
+        const cfg = getIkmcConfigForGrade(state.selectedGrade);
+        if (cfg) {
+          if (isIkmcFullExamRound('Kangaroo', newRound, cfg.totalQuestions, state.selectedGrade)) {
+            state.customMinutes = cfg.minutes;
+          } else {
+            state.customMinutes = 20;
+          }
+        }
+      }
+      render();
+    }
+
+    function startIkmcMockNow() {
+      const cfg = getIkmcConfigForGrade(state.selectedGrade);
+      if (!cfg) return;
+      state.selectedExam = 'Kangaroo';
+      if (!isIkmcFullExamRound('Kangaroo', state.selectedRound, cfg.totalQuestions, state.selectedGrade)) {
+        state.selectedRound = 'ikmc-mock-dynamic';
+      }
+      state.customMinutes = cfg.minutes;
+      startQuiz();
+    }
+
     function selectGrade(g) {
       if (!userCanAccessGrade(state.currentUser, g)) {
         showLockedGradeAlert(formatGradeLabel(g));
         return;
       }
       state.selectedGrade = g;
+      if (state.selectedExam === 'Kangaroo') {
+        const cfg = getIkmcConfigForGrade(g);
+        if (cfg && getAvailableRounds(g, 'Kangaroo').length > 0) {
+          // Nếu bộ đề đang chọn cũng tồn tại ở khối mới (ví dụ chuyển giữa Khối 1 <-> 2, 3 <-> 4, 5 <-> 6 cùng đề) thì giữ nguyên, ngược lại về phòng thi thử chuẩn!
+          const avail = getAvailableRounds(g, 'Kangaroo');
+          if (state.selectedRound !== 'ikmc-mock-dynamic' && state.selectedRound !== 'random' && !avail.includes(state.selectedRound)) {
+            state.selectedRound = 'ikmc-mock-dynamic';
+          }
+          state.customMinutes = isIkmcFullExamRound('Kangaroo', state.selectedRound, cfg.totalQuestions, g) ? cfg.minutes : 20;
+          render();
+          return;
+        }
+      }
       // Nếu khối Mầm non / Lớp 6 / Lớp 7 chưa có dữ liệu ở môn hiện tại thì tự động chọn TIMO
       if (getAvailableRounds(g, state.selectedExam).length === 0 && getAvailableRounds(g, 'TIMO').length > 0) {
         state.selectedExam = 'TIMO';
@@ -4345,8 +4633,24 @@
         showLockedExamAlert(found ? found.name : e);
         return;
       }
+      if (e === 'Kangaroo') {
+        if (state.selectedGrade === 0) {
+          alert('🦘 Kỳ thi Toán Quốc tế Kangaroo (IKMC) bắt đầu từ Cấp độ 1 (Khối 1 - 2 dùng chung đề).\n\nHệ thống sẽ chuyển sang Lớp 1 (Cấp độ 1: Khối 1 - 2) để con vào Phòng Thi Thử IKMC nhé!');
+          state.selectedGrade = 1;
+        } else if (state.selectedGrade >= 7) {
+          alert('🦘 Hệ thống Sách & Phòng Thi Thử IKMC 2026 hiện hỗ trợ đầy đủ 3 cấp độ:\n• Cấp độ 1 (Pre-Ecolier): Khối 1 - 2 cùng đề\n• Cấp độ 2 (Ecolier): Khối 3 - 4 cùng đề\n• Cấp độ 3 (Benjamin): Khối 5 - 6 cùng đề\n\nHệ thống sẽ chuyển sang Lớp 6 (Cấp độ 3: Khối 5 - 6) để con làm đề IKMC nhé!');
+          state.selectedGrade = 6;
+        }
+        state.selectedExam = 'Kangaroo';
+        state.selectedRound = 'ikmc-mock-dynamic';
+        const cfg = getIkmcConfigForGrade(state.selectedGrade);
+        state.customMinutes = cfg ? cfg.minutes : 45;
+        render();
+        return;
+      }
       state.selectedExam = e;
       state.selectedRound = 'random';
+      state.customMinutes = (state.selectedGrade <= 2) ? 15 : (state.selectedGrade <= 5 ? 20 : 30);
       render();
     }
     function selectMinutes(m) {
@@ -4392,12 +4696,14 @@
         }
       }
 
-      // 2. KIỂM TRA BÀI ĐÃ HOÀN THÀNH
-      const completedRecord = getCompletedRecord(state.selectedGrade, state.selectedExam, state.selectedRound);
-      if (completedRecord) {
-        state.resumeModal = { type: 'completed', record: completedRecord };
-        render();
-        return;
+      // 2. KIỂM TRA BÀI ĐÃ HOÀN THÀNH (Bỏ qua với chế độ sinh đề ngẫu nhiên mới mỗi lần thi)
+      if (state.selectedRound !== 'ikmc-mock-dynamic' && state.selectedRound !== 'ai-generator') {
+        const completedRecord = getCompletedRecord(state.selectedGrade, state.selectedExam, state.selectedRound);
+        if (completedRecord) {
+          state.resumeModal = { type: 'completed', record: completedRecord };
+          render();
+          return;
+        }
       }
 
       startFreshQuiz();
@@ -4414,6 +4720,13 @@
           if (found && found.image) return found.image;
         }
       }
+      if (typeof KANGAROO_DB !== 'undefined') {
+        for (const list of Object.values(KANGAROO_DB)) {
+          if (!Array.isArray(list)) continue;
+          const found = list.find(item => (q.origId && item.id === q.origId) || (q.text && item.text === q.text));
+          if (found && found.image) return found.image;
+        }
+      }
       return null;
     }
 
@@ -4421,7 +4734,7 @@
       if (q && q.svg) return true;
       if (!q || !q.text) return false;
       const t = (q.text + ' ' + (q.explanation || '')).toLowerCase();
-      const requiresImage = /in the figure below|the figure below|figure below|polygon below|grid below|pattern below|shown in the figure|the following figure|hình dưới đây|trong hình dưới|theo hình vẽ|như hình vẽ|bảng dưới đây|bảng số dưới đây|được tô màu|hình sau|hình vẽ sau|khối lập phương trong hình|ở hình dưới|nhìn vào hình bên|cho hình vuông dưới đây/i.test(t);
+      const requiresImage = /in the figure below|the figure below|figure below|polygon below|grid below|pattern below|shown in the figure|the following figure|hình dưới đây|trong hình dưới|theo hình vẽ|như hình vẽ|bảng dưới đây|bảng số dưới đây|phần được tô màu trong hình|hình sau|hình vẽ sau|khối lập phương trong hình|ở hình dưới|nhìn vào hình bên|cho hình vuông dưới đây/i.test(q.text.toLowerCase());
       const img = resolveQuestionImage(q);
       if (requiresImage && (!img || !img.trim())) {
         return false;
@@ -4429,14 +4742,36 @@
       return true;
     }
 
+    function buildDynamicIkmcMockPool(grade) {
+      const cfg = getIkmcConfigForGrade(grade);
+      const list = getKangarooPoolForGrade(grade);
+      if (!cfg || !list || list.length === 0) return [];
+      const seen = new Set();
+      const uniquePlayable = [];
+      for (const q of list) {
+        if (!isQuestionPlayable(q)) continue;
+        const fp = q.questionUid || (((q.text || '').trim().slice(0, 100)) + '||' + (q.image || ''));
+        if (seen.has(fp)) continue;
+        seen.add(fp);
+        uniquePlayable.push(q);
+      }
+      const p3 = shuffleArrayUniform(uniquePlayable.filter(q => Number(q.points) === 3));
+      const p4 = shuffleArrayUniform(uniquePlayable.filter(q => Number(q.points) === 4));
+      const p5 = shuffleArrayUniform(uniquePlayable.filter(q => Number(q.points) === 5));
+      const partA = p3.slice(0, cfg.partSize).map(q => ({ ...q, points: 3, ikmcPart: 'A' }));
+      const partB = p4.slice(0, cfg.partSize).map(q => ({ ...q, points: 4, ikmcPart: 'B' }));
+      const partC = p5.slice(0, cfg.partSize).map(q => ({ ...q, points: 5, ikmcPart: 'C' }));
+      return [...partA, ...partB, ...partC];
+    }
+
     function startFreshQuiz() {
       applyAllQuestionOverrides();
       clearSavedSession(state.selectedGrade, state.selectedExam, state.selectedRound);
       let pool = [];
 
-      // Với Khối Mầm non, Lớp 6, Lớp 7: hiện mở đề chính thức kỳ thi Olympic TIMO 2026 - 2027
-      if ((state.selectedGrade === 0 || state.selectedGrade >= 6) && state.selectedExam !== 'TIMO') {
-        alert(`📚 Khối ${formatGradeLabel(state.selectedGrade)} hiện đã cập nhật Đề thi chính thức kỳ thi Olympic TIMO 2026 - 2027!\n\nHệ thống sẽ chuyển sang mục 🏆 TIMO để con bắt đầu làm đề ngay nhé!`);
+      // Nếu khối Mầm non / Lớp 6 / Lớp 7 chưa có dữ liệu ở kỳ thi đang chọn thì chuyển sang TIMO
+      if ((state.selectedGrade === 0 || state.selectedGrade >= 6) && getAvailableRounds(state.selectedGrade, state.selectedExam).length === 0) {
+        alert(`📚 Khối ${formatGradeLabel(state.selectedGrade)} hiện chưa có dữ liệu ở kỳ thi này, hệ thống sẽ chuyển sang Đề thi chính thức kỳ thi Olympic TIMO 2026 - 2027 để con bắt đầu làm đề ngay nhé!`);
         state.selectedExam = 'TIMO';
         const timoRounds = getAvailableRounds(state.selectedGrade, 'TIMO');
         state.selectedRound = timoRounds[0] || 'random';
@@ -4534,14 +4869,24 @@
           if (pool.length === 0) pool = [...list].slice(0, 15);
         }
       } 
-      // Nếu chọn Olympic Kangaroo (IKMC)
-      else if (state.selectedExam === 'Kangaroo' && typeof KANGAROO_DB !== 'undefined' && KANGAROO_DB['grade' + state.selectedGrade]) {
-        const list = KANGAROO_DB['grade' + state.selectedGrade];
-        if (state.selectedRound === 'random' || !state.selectedRound) {
-          pool = [...list].sort(() => Math.random() - 0.5).slice(0, 15);
+      // Nếu chọn Olympic Kangaroo (IKMC) - Dùng chung đề cho cặp Khối 1-2, 3-4, 5-6
+      else if (state.selectedExam === 'Kangaroo' && getKangarooPoolForGrade(state.selectedGrade).length > 0) {
+        const list = getKangarooPoolForGrade(state.selectedGrade);
+        if (state.selectedRound === 'ikmc-mock-dynamic') {
+          pool = buildDynamicIkmcMockPool(state.selectedGrade);
+        } else if (state.selectedRound === 'random' || !state.selectedRound) {
+          const seen = new Set();
+          const uniqueList = list.filter(q => {
+            if (!isQuestionPlayable(q)) return false;
+            const fp = q.questionUid || (((q.text || '').trim().slice(0, 100)) + '||' + (q.image || ''));
+            if (seen.has(fp)) return false;
+            seen.add(fp);
+            return true;
+          });
+          pool = shuffleArrayUniform(uniqueList).slice(0, 15);
         } else {
           pool = list.filter(q => q.round === state.selectedRound);
-          if (pool.length === 0) pool = [...list].slice(0, 15);
+          if (pool.length === 0) pool = shuffleArrayUniform(list).slice(0, 15);
         }
       } 
       // Nếu chọn Kangaroo, ASMO, IMAS
@@ -4568,24 +4913,36 @@
         return;
       }
 
-      state.questions = pool.map((q, idx) => ({
-        id: idx + 1,
-        origId: q.id,
-        origCode: q.origCode || null,
-        exam: q.exam || state.selectedExam,
-        grade: q.grade !== undefined ? q.grade : state.selectedGrade,
-        round: q.round || state.selectedRound,
-        text: q.text,
-        image: resolveQuestionImage(q) || null,
-        svg: q.svg || null,
-        options: q.options || [],
-        answer: q.answer,
-        acceptedAnswers: q.acceptedAnswers || [],
-        explanation: q.explanation || '',
-        topic: q.topic || 'Toán Olympic',
-        subItems: q.subItems || null,
-        type: q.type || ((q.options && q.options.length >= 4) ? 'mc' : 'fill')
-      }));
+      const ikmcCfg = state.selectedExam === 'Kangaroo' ? getIkmcConfigForGrade(state.selectedGrade) : null;
+      state.questions = pool.map((q, idx) => {
+        let ikmcPoints = null;
+        let ikmcPart = null;
+        if (state.selectedExam === 'Kangaroo') {
+          const pSize = ikmcCfg ? ikmcCfg.partSize : Math.ceil(pool.length / 3);
+          ikmcPoints = Number(q.points) || (idx < pSize ? 3 : (idx < 2 * pSize ? 4 : 5));
+          ikmcPart = q.ikmcPart || (ikmcPoints === 3 ? 'A' : (ikmcPoints === 4 ? 'B' : 'C'));
+        }
+        return {
+          id: idx + 1,
+          origId: q.id,
+          origCode: q.origCode || null,
+          exam: q.exam || state.selectedExam,
+          grade: q.grade !== undefined ? q.grade : state.selectedGrade,
+          round: q.round || state.selectedRound,
+          text: q.text,
+          image: resolveQuestionImage(q) || null,
+          svg: q.svg || null,
+          options: q.options || [],
+          answer: q.answer,
+          acceptedAnswers: q.acceptedAnswers || [],
+          explanation: q.explanation || '',
+          topic: q.topic || (state.selectedExam === 'Kangaroo' ? 'Toán Tư Duy Kangaroo' : 'Toán Olympic'),
+          ikmcPoints,
+          ikmcPart,
+          subItems: q.subItems || null,
+          type: q.type || ((q.options && q.options.length >= 4) ? 'mc' : 'fill')
+        };
+      });
 
       state.currentQuestion = 0;
       state.answers = {};
@@ -4625,18 +4982,26 @@
       const progress = (current / total) * 100;
       const m = Math.floor(state.timeLeft / 60);
       const s = state.timeLeft % 60;
+      const ikmcCfg = state.selectedExam === 'Kangaroo' ? getIkmcConfigForGrade(state.selectedGrade) : null;
+      const isIkmcExam = isIkmcFullExamRound(state.selectedExam, state.selectedRound, total, state.selectedGrade);
+      const answeredCount = state.questions.filter(qq => state.answers[qq.id] !== undefined && String(state.answers[qq.id]).trim() !== '').length;
 
       app.innerHTML = `
         <div class="quiz-header">
           <div class="quiz-badges">
-            <span class="quiz-badge">${formatGradeLabel(state.selectedGrade)}</span>
-            <span class="quiz-badge">${state.selectedExam}</span>
+            <span class="quiz-badge">${ikmcCfg ? `🦘 ${ikmcCfg.pairLabel} (${formatGradeLabel(state.selectedGrade)})` : formatGradeLabel(state.selectedGrade)}</span>
+            <span class="quiz-badge">${state.selectedExam === 'Kangaroo' ? (ikmcCfg ? `IKMC • ${ikmcCfg.code}` : 'IKMC Kangaroo') : state.selectedExam}</span>
             <span class="quiz-badge">${q.topic}</span>
           </div>
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
             <button class="btn btn-outline" style="padding:6px 14px;font-size:0.85em;background:#FEF3C7;color:#92400E;border-color:#F59E0B;font-weight:800;border-radius:20px" onclick="pauseAndSaveQuiz()" title="Tạm dừng làm bài và bảo lưu để lần sau làm tiếp">
               💾 Tạm dừng & Lưu bài
             </button>
+            ${isIkmcExam ? `
+              <button class="btn btn-outline" style="padding:6px 14px;font-size:0.85em;background:#ECFDF5;color:#065F46;border-color:#10B981;font-weight:800;border-radius:20px" onclick="submitQuiz()" title="Nộp bài thi thử IKMC và chấm điểm ngay">
+                📤 Nộp bài (${answeredCount}/${total})
+              </button>
+            ` : ''}
             <div class="timer" id="timer">
               ${state.customMinutes > 0 ? `⏱️ ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}` : '🐢 Không giới hạn'}
             </div>
@@ -4649,8 +5014,25 @@
 
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
-            <div style="color:var(--primary);font-weight:800;font-size:1.15em">
-              Câu ${current} / ${total}:
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <div style="color:var(--primary);font-weight:800;font-size:1.15em">
+                Câu ${current} / ${total}:
+              </div>
+              ${q.ikmcPoints ? (() => {
+                const pts = Number(q.ikmcPoints);
+                const pen = formatIkmcScore(pts / 4);
+                const styleMap = {
+                  3: 'background:#ECFDF5;color:#065F46;border:1.5px solid #6EE7B7',
+                  4: 'background:#EFF6FF;color:#1E40AF;border:1.5px solid #93C5FD',
+                  5: 'background:#FAF5FF;color:#6B21A8;border:1.5px solid #D8B4FE'
+                };
+                const labelMap = {
+                  3: `🟢 Phần A - Mức Dễ (+3đ${isIkmcExam ? ` | Sai -${pen}đ` : ''})`,
+                  4: `🔵 Phần B - Trung bình (+4đ${isIkmcExam ? ` | Sai -${pen}đ` : ''})`,
+                  5: `🟣 Phần C - Nâng cao (+5đ${isIkmcExam ? ` | Sai -${pen}đ` : ''})`
+                };
+                return `<span style="${styleMap[pts] || styleMap[4]};padding:4px 12px;border-radius:20px;font-size:0.84em;font-weight:800">${labelMap[pts] || `Câu ${pts} điểm`}</span>`;
+              })() : ''}
             </div>
             <button type="button" id="flagBtn_quiz_${state.currentQuestion}" class="flag-report-btn ${isQuestionFlaggedByMe(q.origId || q.id) ? 'flagged' : ''}" onclick="openQuestionReportModal('quiz', ${state.currentQuestion})" title="Đánh dấu cờ báo lỗi câu hỏi này để Admin kiểm tra và sửa lại">
               🚩 ${isQuestionFlaggedByMe(q.origId || q.id) ? 'Đã gắn cờ báo lỗi' : 'Báo lỗi câu hỏi'}
@@ -4709,11 +5091,11 @@
             <div class="options-list" style="${(q.options && q.options.length > 0 && q.options.every(o => (o || '').trim().replace(/\.$/, '').length <= 1)) ? 'display:flex;flex-direction:row;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:16px;' : ''}">
               ${q.options.map(opt => {
                 const cleanOpt = cleanMathSymbols(opt || '').trim();
-                const match = cleanOpt.match(/^([A-E])\.\s*(.*)/);
+                const match = cleanOpt.match(/^([A-E])[\.\)]\s*(.*)/);
                 const letter = match ? match[1] : (cleanOpt[0] || 'A');
                 const content = match ? match[2].trim() : (cleanOpt.length > 2 ? cleanOpt.substring(2).trim() : '');
                 const isSelected = state.answers[q.id] === letter;
-                if (!content && cleanOpt.replace(/\.$/, '').length <= 1) {
+                if (!content && cleanOpt.replace(/[\.\)]$/, '').length <= 1) {
                   return `
                     <button class="option-btn ${isSelected ? 'selected' : ''}" style="width:72px;height:54px;justify-content:center;font-size:1.35em;font-weight:900;border-radius:14px;box-shadow:var(--shadow-sm)" onclick="selectAnswer('${q.id}', '${letter}')">
                       ${letter}
@@ -4728,6 +5110,13 @@
                 `;
               }).join('')}
             </div>
+            ${(isIkmcExam && state.answers[q.id]) ? `
+              <div style="margin-top:12px;text-align:center">
+                <button type="button" class="btn btn-outline" style="padding:5px 14px;font-size:0.84em;color:#64748B;border-color:#CBD5E1;border-radius:16px;background:#F8FAFC" onclick="clearAnswerForQuestion('${q.id}')">
+                  🔄 Bỏ chọn đáp án câu này (Để trống 0đ, không bị trừ điểm nếu chưa chắc chắn)
+                </button>
+              </div>
+            ` : ''}
           ` : (q.subItems && q.subItems.length > 1) ? `
             <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px">
               <div style="font-weight:800;color:#1E40AF">✏️ Bài toán có nhiều ý, con hãy điền đáp số cho từng ý nhé:</div>
@@ -4765,9 +5154,16 @@
           `}
         </div>
 
+        ${isIkmcExam ? `
+          <div style="text-align:center;font-size:0.86em;font-weight:700;color:#475569;margin:10px 0 4px">
+            📋 Tiến độ bài thi IKMC: <span style="color:#059669">Đã chọn ${answeredCount}/${total} câu</span> • <span style="color:#64748B">Để trống ${total - answeredCount} câu (0đ)</span>
+          </div>
+        ` : ''}
+
         <div class="quiz-dots">
           ${state.questions.map((qq, idx) => `
             <button id="quizDot_${idx}" class="quiz-dot ${idx === state.currentQuestion ? 'current' : ''} ${state.answers[qq.id] ? 'answered' : ''} ${isQuestionFlaggedByMe(qq.origId || qq.id) ? 'flagged-dot' : ''}"
+              title="${qq.ikmcPoints ? `Câu ${idx + 1} (Phần ${qq.ikmcPart} • ${qq.ikmcPoints}đ)` : `Câu ${idx + 1}`}"
               onclick="goToQuestion(${idx})">${idx + 1}</button>
           `).join('')}
         </div>
@@ -4779,11 +5175,24 @@
     }
 
     function selectAnswer(qid, ans) {
-      state.answers[qid] = ans;
+      const q = state.questions[state.currentQuestion];
+      if (q && q.type === 'mc' && state.answers[qid] === ans) {
+        delete state.answers[qid];
+      } else if (ans === '' || ans === null || ans === undefined) {
+        delete state.answers[qid];
+      } else {
+        state.answers[qid] = ans;
+      }
       saveCurrentQuizProgress();
       AudioEngine.playClick();
-      const q = state.questions[state.currentQuestion];
-      if (q.type === 'mc') render();
+      if (q && q.type === 'mc') render();
+    }
+
+    function clearAnswerForQuestion(qid) {
+      delete state.answers[qid];
+      saveCurrentQuizProgress();
+      AudioEngine.playClick();
+      render();
     }
     function selectSubAnswer(qid, subItem, ans) {
       state.answers[qid + '_' + subItem] = ans;
@@ -5032,8 +5441,20 @@
     function submitQuiz() {
       clearInterval(state.timerInterval);
 
+      const total = state.questions.length;
+      const isIkmcExam = isIkmcFullExamRound(state.selectedExam, state.selectedRound, total, state.selectedGrade);
+      const ikmcCfg = state.selectedExam === 'Kangaroo' ? getIkmcConfigForGrade(state.selectedGrade) : null;
+
       let correct = 0, wrong = 0, skipped = 0;
-      const details = state.questions.map(q => {
+      const breakdown = {
+        A: { part: 'A', points: 3, total: 0, correct: 0, wrong: 0, skipped: 0, netQuarter: 0 },
+        B: { part: 'B', points: 4, total: 0, correct: 0, wrong: 0, skipped: 0, netQuarter: 0 },
+        C: { part: 'C', points: 5, total: 0, correct: 0, wrong: 0, skipped: 0, netQuarter: 0 }
+      };
+      let sumQuestionPoints = 0;
+      let sumDeltaQuarter = 0;
+
+      const details = state.questions.map((q, idx) => {
         const userAns = (state.answers[q.id] !== undefined ? state.answers[q.id] : '').toString().trim();
         const correctAns = (q.answer || '').toString().trim();
         let status = 'skipped';
@@ -5045,11 +5466,60 @@
           status = 'wrong';
           wrong++;
         }
-        return { ...q, userAns, correctAns, status };
+
+        let ikmcDelta = null;
+        let partKey = q.ikmcPart || null;
+        if (isIkmcExam) {
+          const pSize = ikmcCfg ? ikmcCfg.partSize : Math.ceil(total / 3);
+          const pts = Number(q.ikmcPoints) || (idx < pSize ? 3 : (idx < 2 * pSize ? 4 : 5));
+          partKey = pts === 3 ? 'A' : (pts === 4 ? 'B' : 'C');
+          sumQuestionPoints += pts;
+          const b = breakdown[partKey];
+          b.total++;
+          let deltaQuarter = 0;
+          if (status === 'correct') {
+            deltaQuarter = pts * 4;
+            b.correct++;
+          } else if (status === 'wrong') {
+            deltaQuarter = -pts; // -pts/4 points
+            b.wrong++;
+          } else {
+            b.skipped++;
+          }
+          b.netQuarter += deltaQuarter;
+          sumDeltaQuarter += deltaQuarter;
+          ikmcDelta = deltaQuarter / 4;
+        }
+
+        return { ...q, ikmcPart: partKey, ikmcDelta, userAns, correctAns, status };
       });
 
-      const total = state.questions.length;
-      const score = Math.round((correct / total) * 100);
+      const percentFromCorrect = total > 0 ? Math.round((correct / total) * 100) : 0;
+      let score = percentFromCorrect;
+      let percentScore = percentFromCorrect;
+      let ikmcScore = null;
+      let ikmcMaxScore = null;
+      let ikmcStartPoints = null;
+      let ikmcBreakdown = null;
+
+      if (isIkmcExam) {
+        // Điểm xuất phát chuẩn IKMC luôn bằng 1/4 tổng điểm câu hỏi (18đ cho 72đ, 24đ cho 96đ, 30đ cho 120đ)
+        const startQuarter = (ikmcCfg && total === ikmcCfg.totalQuestions && sumQuestionPoints === (ikmcCfg.maxPoints - ikmcCfg.startPoints))
+          ? (ikmcCfg.startPoints * 4)
+          : sumQuestionPoints;
+        ikmcStartPoints = startQuarter / 4;
+        ikmcMaxScore = ikmcStartPoints + sumQuestionPoints;
+        const totalQuarter = Math.max(0, startQuarter + sumDeltaQuarter);
+        ikmcScore = totalQuarter / 4;
+        percentScore = ikmcMaxScore > 0 ? Math.round((ikmcScore / ikmcMaxScore) * 100) : percentFromCorrect;
+        score = percentScore;
+        ikmcBreakdown = {
+          A: { ...breakdown.A, netPoints: breakdown.A.netQuarter / 4 },
+          B: { ...breakdown.B, netPoints: breakdown.B.netQuarter / 4 },
+          C: { ...breakdown.C, netPoints: breakdown.C.netQuarter / 4 }
+        };
+      }
+
       const timeTaken = Math.round((Date.now() - state.quizStartTime) / 1000);
 
       const result = {
@@ -5058,7 +5528,13 @@
         grade: state.selectedGrade,
         exam: state.selectedExam,
         round: state.selectedRound,
-        score, correct, wrong, skipped, total, timeTaken,
+        score,
+        percentScore,
+        ikmcScore,
+        ikmcMaxScore,
+        ikmcStartPoints,
+        ikmcBreakdown,
+        correct, wrong, skipped, total, timeTaken,
         date: new Date().toLocaleString('vi-VN'),
         timestamp: Date.now(),
         details
@@ -5080,10 +5556,13 @@
 
     function renderResults(app) {
       const r = state.lastResult;
-      const scoreClass = r.score >= 80 ? 'score-excellent' : r.score >= 50 ? 'score-good' : 'score-poor';
+      const pct = r.percentScore !== undefined ? r.percentScore : r.score;
+      const scoreClass = pct >= 80 ? 'score-excellent' : pct >= 50 ? 'score-good' : 'score-poor';
+      const hasIkmc = (r.ikmcMaxScore !== undefined && r.ikmcMaxScore !== null && r.ikmcScore !== undefined && r.ikmcScore !== null);
+      const ikmcCfg = (r.exam === 'Kangaroo') ? getIkmcConfigForGrade(r.grade) : null;
 
       // HIỆU ỨNG TUNG PHÁO HOA & ÂM THANH CHIẾN THẮNG
-      if (r.score >= 60) {
+      if (pct >= 60) {
         AudioEngine.playVictory();
         if (typeof confetti === 'function') {
           // Bắn pháo hoa 2 bên màn hình
@@ -5113,20 +5592,69 @@
         <div class="header">
           <button class="back-btn" onclick="showScreen('home')">🏠</button>
           <h1>🎉 Kết Quả Của Con</h1>
-          <div class="subtitle">${r.name} • ${formatGradeLabel(r.grade)} • ${r.exam}</div>
+          <div class="subtitle">${r.name} • ${ikmcCfg ? `${formatGradeLabel(r.grade)} (${ikmcCfg.code} • ${ikmcCfg.pairLabel} cùng đề)` : formatGradeLabel(r.grade)} • ${r.exam}</div>
         </div>
 
         <div class="card" style="text-align:center">
           <div class="score-circle ${scoreClass}">
-            <span class="score-num">${r.score}</span>
-            <span class="score-unit">ĐIỂM</span>
+            <span class="score-num" style="${hasIkmc ? 'font-size:2.05em' : ''}">${hasIkmc ? formatIkmcScore(r.ikmcScore) : r.score}</span>
+            <span class="score-unit">${hasIkmc ? `/ ${formatIkmcScore(r.ikmcMaxScore)} ĐIỂM` : 'ĐIỂM'}</span>
           </div>
           <h2 style="font-size:1.6em;margin-bottom:8px">
-            ${r.score >= 80 ? '🌟 Xuất sắc! Con thông minh quá!' : r.score >= 50 ? '👏 Rất tốt! Cố gắng thêm chút nữa con nhé!' : '💪 Đừng nản lòng, hãy xem cách giải của Thầy Chinh bên dưới nhé!'}
+            ${pct >= 80 ? '🌟 Xuất sắc! Con thông minh quá!' : pct >= 50 ? '👏 Rất tốt! Cố gắng thêm chút nữa con nhé!' : '💪 Đừng nản lòng, hãy xem cách giải của Thầy Chinh bên dưới nhé!'}
           </h2>
           <p style="color:var(--text-muted);font-weight:700">
-            Con làm đúng ${r.correct}/${r.total} câu • Thời gian làm bài: ${Math.floor(r.timeTaken/60)} phút ${r.timeTaken%60} giây
+            Con làm đúng ${r.correct}/${r.total} câu${r.wrong ? ` • Sai ${r.wrong} câu` : ''}${r.skipped ? ` • Bỏ trống ${r.skipped} câu` : ''} • Thời gian làm bài: ${Math.floor(r.timeTaken/60)} phút ${r.timeTaken%60} giây
           </p>
+
+          ${(hasIkmc && r.ikmcBreakdown) ? `
+            <div style="margin-top:18px;text-align:left;background:linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);border:2px solid #F59E0B;border-radius:16px;padding:16px">
+              <div style="font-weight:900;color:#92400E;font-size:1.05em;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+                <span>🦘 BẢNG CHẤM ĐIỂM CHUẨN QUỐC TẾ IKMC ${ikmcCfg ? `(${ikmcCfg.code.toUpperCase()} • ${ikmcCfg.pairLabel.toUpperCase()})` : ''}</span>
+                <span style="background:#059669;color:white;padding:3px 10px;border-radius:12px;font-size:0.84em">🎁 Điểm xuất phát: +${formatIkmcScore(r.ikmcStartPoints)}đ</span>
+              </div>
+              <div style="overflow-x:auto;background:white;border-radius:12px;border:1px solid #FDE68A">
+                <table style="width:100%;border-collapse:collapse;font-size:0.9em">
+                  <thead>
+                    <tr style="background:#FEF3C7;color:#78350F;text-align:center">
+                      <th style="padding:8px 10px;text-align:left">Phần thi</th>
+                      <th style="padding:8px 6px">Đúng</th>
+                      <th style="padding:8px 6px">Sai (-1/4)</th>
+                      <th style="padding:8px 6px">Trống (0đ)</th>
+                      <th style="padding:8px 10px;text-align:right">Điểm phần</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${['A', 'B', 'C'].map(pk => {
+                      const b = r.ikmcBreakdown[pk];
+                      if (!b || !b.total) return '';
+                      const pen = formatIkmcScore(b.points / 4);
+                      const netStr = (b.netPoints >= 0 ? '+' : '') + formatIkmcScore(b.netPoints) + 'đ';
+                      return `
+                        <tr style="border-top:1px solid #FEF3C7;text-align:center">
+                          <td style="padding:8px 10px;text-align:left;font-weight:800;color:#1E293B">
+                            Phần ${pk} (${b.total} câu • +${b.points}đ / -${pen}đ)
+                          </td>
+                          <td style="padding:8px 6px;color:#059669;font-weight:800">${b.correct}</td>
+                          <td style="padding:8px 6px;color:#DC2626;font-weight:800">${b.wrong}</td>
+                          <td style="padding:8px 6px;color:#64748B;font-weight:700">${b.skipped}</td>
+                          <td style="padding:8px 10px;text-align:right;font-weight:900;color:${b.netPoints >= 0 ? '#059669' : '#DC2626'}">${netStr}</td>
+                        </tr>
+                      `;
+                    }).join('')}
+                    <tr style="border-top:2px solid #F59E0B;background:#FFFBEB;font-weight:900">
+                      <td colspan="4" style="padding:10px;text-align:left;color:#92400E">
+                        🏆 TỔNG ĐIỂM CHÍNH THỨC (= Điểm xuất phát + Điểm Phần A + B + C)
+                      </td>
+                      <td style="padding:10px;text-align:right;color:#B45309;font-size:1.12em">
+                        ${formatIkmcScore(r.ikmcScore)} / ${formatIkmcScore(r.ikmcMaxScore)}đ
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ` : ''}
         </div>
 
         <div class="card">
@@ -5141,7 +5669,19 @@
           ${r.details.map((d, i) => `
             <div class="review-item ${d.status}">
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
-                <div style="font-weight:800;font-size:1.15em">Câu ${i+1}:</div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                  <div style="font-weight:800;font-size:1.15em">Câu ${i+1}:</div>
+                  ${(d.ikmcPoints || d.ikmcDelta !== null && d.ikmcDelta !== undefined) ? `
+                    <span style="background:#F1F5F9;color:#334155;padding:2px 10px;border-radius:12px;font-size:0.82em;font-weight:800">
+                      Phần ${d.ikmcPart || 'A'} (${d.ikmcPoints || 3}đ)
+                    </span>
+                    ${(d.ikmcDelta !== null && d.ikmcDelta !== undefined) ? `
+                      <span style="padding:2px 10px;border-radius:12px;font-size:0.82em;font-weight:900;${d.ikmcDelta > 0 ? 'background:#ECFDF5;color:#059669' : (d.ikmcDelta < 0 ? 'background:#FEF2F2;color:#DC2626' : 'background:#F8FAFC;color:#64748B')}">
+                        ${d.ikmcDelta > 0 ? `+${formatIkmcScore(d.ikmcDelta)}đ` : (d.ikmcDelta < 0 ? `${formatIkmcScore(d.ikmcDelta)}đ` : '0đ (Bỏ trống)')}
+                      </span>
+                    ` : ''}
+                  ` : ''}
+                </div>
                 <button type="button" id="flagBtn_res_${i}" class="flag-report-btn ${isQuestionFlaggedByMe(d.origId || d.id) ? 'flagged' : ''}" onclick="openQuestionReportModal('results', ${i})" title="Đánh dấu cờ báo lỗi câu hỏi hoặc cách chấm điểm này để Admin kiểm tra">
                   🚩 ${isQuestionFlaggedByMe(d.origId || d.id) ? 'Đã gắn cờ báo lỗi' : 'Báo lỗi câu này'}
                 </button>
@@ -5165,7 +5705,7 @@
               <div style="font-weight:700;font-size:1.05em">
                 ${d.status === 'correct' ? `✅ Con chọn đúng: <strong style="color:#059669">${d.userAns}</strong>` :
                   d.status === 'wrong' ? `❌ Con chọn: <span style="color:#DC2626">${d.userAns}</span> | Đáp số đúng của thầy: <strong style="color:#059669">${d.correctAns}</strong>` :
-                  `⏭️ Con chưa làm | Đáp số đúng: <strong style="color:#059669">${d.correctAns}</strong>`}
+                  `⏭️ Con để trống (0đ) | Đáp số đúng: <strong style="color:#059669">${d.correctAns}</strong>`}
               </div>
               ${d.explanation ? `
                 <div class="review-explanation">
@@ -5177,7 +5717,7 @@
         </div>
 
         <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap">
-          <button class="btn btn-primary btn-lg" style="flex:1" onclick="startQuiz()">🔄 Làm đề tiếp theo</button>
+          <button class="btn btn-primary btn-lg" style="flex:1" onclick="startQuiz()">🔄 ${r.round === 'ikmc-mock-dynamic' ? 'Thi đề thử IKMC mới' : 'Làm đề tiếp theo'}</button>
           <button class="btn btn-outline btn-lg" style="flex:1" onclick="showScreen('home')">🏠 Về trang chủ</button>
         </div>
       `;
@@ -5294,10 +5834,10 @@
                       </td>
                       <td style="padding:12px;font-size:0.92em">
                         <strong>${formatGradeLabel(h.grade)}</strong> • ${h.exam}<br>
-                        <span style="font-size:0.85em;color:#64748B">${h.round === 'random' ? 'Đề tổng hợp' : h.round}</span>
+                        <span style="font-size:0.85em;color:#64748B">${formatRoundTitle(h.round, h.grade)}</span>
                       </td>
-                      <td style="padding:12px;font-weight:900;color:var(--primary);font-size:1.15em">${h.score}đ</td>
-                      <td style="padding:12px;font-weight:700;font-size:0.92em">${h.correct} đúng / ${h.wrong} sai</td>
+                      <td style="padding:12px;font-weight:900;color:var(--primary);font-size:1.15em">${h.ikmcMaxScore ? `${formatIkmcScore(h.ikmcScore)}/${formatIkmcScore(h.ikmcMaxScore)}đ` : `${h.score}đ`}</td>
+                      <td style="padding:12px;font-weight:700;font-size:0.92em">${h.correct} đúng / ${h.wrong} sai${h.skipped ? ` / ${h.skipped} trống` : ''}</td>
                       <td style="padding:12px;text-align:right">
                         <button class="btn btn-outline" style="padding:5px 12px;font-size:0.85em;color:#2563EB;border-color:#93C5FD;background:#EFF6FF;font-weight:800" onclick="viewHistoryRecord('${h.timestamp}')">
                           📖 Xem bài giải
