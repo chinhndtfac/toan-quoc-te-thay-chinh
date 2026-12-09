@@ -1006,8 +1006,8 @@
   <script src="extra_exams.js?v=20261110_1001"></script>
   <!-- Dữ liệu Olympic FMO -->
   <script src="fmo_data.js?v=20261110_1001"></script>
-  <!-- Dữ liệu Sách Chuyên Đề & Phòng Thi Thử Olympic Toán Quốc Tế Kangaroo (IKMC 2026: Khối 1-2, 3-4, 5-6 cùng đề) -->
-  <script src="kangaroo_data.js?v=20261209_ikmc2026"></script>
+  <!-- Dữ liệu Sách Chuyên Đề & Phòng Thi Thử Olympic Toán Quốc Tế Kangaroo (IKMC 2026: 100% Vector SVG sắc nét, Khối 1-2, 3-4, 5-6 cùng đề) -->
+  <script src="kangaroo_data.js?v=20261209_svg_ikmc"></script>
   <!-- Dữ liệu Tuyển tập 365 Bài Toán Hay & Khó (Lớp 1 - Lớp 5) -->
   <script src="toan365_data.js?v=20261110_1111"></script>
   <!-- Bộ bài tập Archimedes (Toán & Tiếng Việt Lớp 1 - 5) -->
@@ -4329,10 +4329,14 @@
         const roundCount = availableRounds.length;
         countText = `(Đầy đủ ${roundCount} chuyên đề bồi dưỡng HSG với ${total} bài toán hay & khó)`;
       } else if (state.selectedExam === 'Kangaroo') {
-        const total = getKangarooPoolForGrade(state.selectedGrade).length;
+        const uniqueTotal = (() => {
+          const pool = getKangarooPoolForGrade(state.selectedGrade);
+          const s = new Set(pool.map(q => q.questionUid || q.id));
+          return s.size || pool.length;
+        })();
         countText = ikmcCfg
-          ? `(${ikmcCfg.code} • ${ikmcCfg.pairLabel} dùng chung kho ${total} câu hỏi & sách IKMC 2026)`
-          : `(Đầy đủ các đề thi Olympic IKMC chuẩn quốc tế với ${total} câu hỏi kèm 100% hình gốc)`;
+          ? `(${ikmcCfg.code} • ${ikmcCfg.pairLabel} cùng đề • ${uniqueTotal} bài toán 100% hình vẽ Vector SVG sắc nét)`
+          : `(Đầy đủ đề thi thử & chuyên đề IKMC chuẩn quốc tế với ${uniqueTotal} câu kèm 100% hình vẽ Vector SVG)`;
       } else {
         countText = `(Tuyển tập đề thi Olympic quốc tế & Đề rèn luyện nâng cao)`;
       }
