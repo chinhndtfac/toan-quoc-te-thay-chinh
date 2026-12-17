@@ -1,4 +1,4 @@
-// BỘ 75 CHUYÊN ĐỀ & 450 BÀI TOÁN TƯ DUY QUỐC TẾ (TIMO - FMO - KANGAROO - SASMO)
+// BỘ 80 CHUYÊN ĐỀ & 480 BÀI TOÁN TƯ DUY QUỐC TẾ (TIMO - FMO - KANGAROO - SASMO)
 // ĐƯỢC CHUẨN HÓA BỞI THẦY NGUYỄN ĐÌNH CHINH (0941.492.468)
 // 100% HÌNH VẼ VECTOR SVG SẮC NÉT - LỜI GIẢI SƯ PHẠM CHI TIẾT TỪNG BƯỚC
 
@@ -2513,6 +2513,174 @@ var OLYMPIAD_TOPICS_DB = {
       "explanation": "Đề cho số tiền và giá hai món, chỉ mua một loại, hỏi mua được nhiều nhất.\nÝ tưởng: Muốn mua được nhiều món thì chọn món rẻ hơn, rồi đếm thêm theo giá.\nBước 1: Chọn món rẻ hơn: chiếc ô tô đồ chơi giá 5 nghìn đồng (rẻ hơn cuốn truyện giá 10 nghìn đồng).\nBước 2: Đếm thêm 5: 5, 10, 15, 20, 25, 30, 35, tới 35 là vừa hết tiền, đếm được 7 lần.\nVậy mua được 7 chiếc ô tô đồ chơi.",
       "svg": "<svg width=\"300\" height=\"81\" viewBox=\"0 0 596 161\" xmlns=\"http://www.w3.org/2000/svg\" data-qz=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1B1F3B\" stroke=\"#1B1F3B\" stroke-width=\"0\"><rect x=\"2\" y=\"2\" width=\"592\" height=\"157\" rx=\"22\" fill=\"#FFF9EC\" stroke=\"#F1E2BF\" stroke-width=\"3\"/><defs><g id=\"qz-nte\"><rect x=\"-31\" y=\"-18\" width=\"61\" height=\"36\" rx=\"3\" fill=\"#9EDCAB\" stroke-width=\"4\"/><rect x=\"-24\" y=\"-11\" width=\"49\" height=\"23\" rx=\"3\" fill=\"none\" stroke-width=\"3\"/><circle cx=\"0\" cy=\"0\" r=\"8\" fill=\"#3DBE6B\" stroke-width=\"3\"/><circle cx=\"-18\" cy=\"0\" r=\"3\" fill=\"#3DBE6B\"/><circle cx=\"18\" cy=\"0\" r=\"3\" fill=\"#3DBE6B\"/></g><g id=\"qz-car\"><path d=\"M-19 -12 Q-13 -28 0 -28 Q14 -28 19 -12\" fill=\"#BFE3FF\" stroke-width=\"4\"/><rect x=\"-32\" y=\"-12\" width=\"64\" height=\"19\" rx=\"8\" fill=\"#5B9BFF\" stroke-width=\"4\"/><circle cx=\"28\" cy=\"-4\" r=\"3\" fill=\"#FFCF33\"/><circle cx=\"-16\" cy=\"9\" r=\"8\" fill=\"#1B1F3B\"/><circle cx=\"16\" cy=\"9\" r=\"8\" fill=\"#1B1F3B\"/><circle cx=\"-16\" cy=\"9\" r=\"3\" fill=\"#ddd\"/><circle cx=\"16\" cy=\"9\" r=\"3\" fill=\"#ddd\"/></g><g id=\"qz-obk\"><path d=\"M-31 -14L0 -9L31 -14L31 24L0 29L-31 24Z\" fill=\"#5B9BFF\" stroke-width=\"4\"/><path d=\"M0 -13Q-13 -23 -27 -19L-27 19Q-13 15 0 24Z\" fill=\"#fff\" stroke-width=\"4\"/><path d=\"M0 -13Q13 -23 27 -19L27 19Q13 15 0 24Z\" fill=\"#fff\" stroke-width=\"4\"/><path d=\"M-21 -9L-6 -6M-21 1.3L-6 4M-21 12L-6 14M21 -9L6 -6M21 1.3L6 4M21 12L6 14\" fill=\"none\" stroke=\"#9AA3B5\" stroke-width=\"3\"/></g></defs><use href=\"#qz-nte\" transform=\"translate(83 64) scale(1.3)\"/><rect x=\"20\" y=\"96\" width=\"125\" height=\"37\" rx=\"19\" fill=\"#9EDCAB\" stroke-width=\"3\"/><text x=\"83\" y=\"122\" font-size=\"22\">35 nghìn</text><path d=\"M159 64 L217 64 M204 54 L217 64 L204 74\" fill=\"none\" stroke=\"#5B9BFF\" stroke-width=\"5\"/><text x=\"188\" y=\"47\" font-size=\"22\" fill=\"#8E7CF0\">mua</text><use href=\"#qz-car\" transform=\"translate(282 64) scale(0.9)\"/><rect x=\"231\" y=\"102\" width=\"102\" height=\"34\" rx=\"17\" fill=\"#FFCF33\" stroke-width=\"3\"/><text x=\"282\" y=\"126\" font-size=\"20\">5 nghìn</text><use href=\"#qz-obk\" transform=\"translate(406 64) scale(0.9)\"/><rect x=\"349\" y=\"102\" width=\"114\" height=\"34\" rx=\"17\" fill=\"#FFCF33\" stroke-width=\"3\"/><text x=\"406\" y=\"126\" font-size=\"20\">10 nghìn</text><text x=\"524\" y=\"72\" font-size=\"22\" fill=\"#8E7CF0\">mua được</text><rect x=\"491\" y=\"85\" width=\"66\" height=\"56\" rx=\"16\" fill=\"#FFF4DE\" stroke-width=\"4\" stroke-dasharray=\"10 7\"/><text x=\"524\" y=\"125\" font-size=\"35\" fill=\"#8E7CF0\">?</text></svg>",
       "type": "mc"
+    },
+    {
+      "id": "OLYMP-G1-G1-CUR16-1",
+      "origCode": "g1-cur-16",
+      "grade": 1,
+      "exam": "OLYMPIAD_TOPICS",
+      "round": "Chuyên đề: Đồng hồ & hình soi gương (Mirror clocks & figures)",
+      "topic": "Tư duy logic / Logical thinking",
+      "num": 1,
+      "text": "Nhìn vào gương thấy chiếc đồng hồ không số đang chỉ 3 giờ đúng. Hỏi đồng hồ thật ngoài đời chỉ mấy giờ?\n\n🇬🇧 Looking in a mirror, a numberless clock shows 3 o'clock. What is the real time?",
+      "text_vi": "Nhìn vào gương thấy chiếc đồng hồ không số đang chỉ 3 giờ đúng. Hỏi đồng hồ thật ngoài đời chỉ mấy giờ?",
+      "text_en": "Looking in a mirror, a numberless clock shows 3 o'clock. What is the real time?",
+      "options": [
+        "A. 3 giờ",
+        "B. 6 giờ",
+        "C. 9 giờ",
+        "D. 12 giờ"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "2",
+        "C",
+        "c",
+        "9"
+      ],
+      "explanation": "Nhận dạng: đồng hồ soi gương, giờ tròn 3 giờ.\nÝ tưởng: lấy 12 trừ đi số giờ thấy trong gương.\nBước 1: Trên mặt đồng hồ, số 3 bên phải đối xứng qua trục thẳng đứng với số 9 bên trái.\nBước 2: 12 − 3 = 9.\nVậy ngoài đời là 9 giờ.",
+      "svg": "<svg width=\"390\" height=\"184\" viewBox=\"0 0 390 184\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"382\" height=\"176\" rx=\"16\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><circle cx=\"105\" cy=\"85\" r=\"66\" fill=\"#FFFFFF\" stroke=\"#1E3A8A\" stroke-width=\"4\"/><line x1=\"105.0\" y1=\"29.0\" x2=\"105.0\" y2=\"22.0\" stroke=\"#1E293B\" stroke-width=\"3.5\"/><line x1=\"133.0\" y1=\"36.5\" x2=\"136.5\" y2=\"30.4\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"153.5\" y1=\"57.0\" x2=\"159.6\" y2=\"53.5\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"161.0\" y1=\"85.0\" x2=\"168.0\" y2=\"85.0\" stroke=\"#1E293B\" stroke-width=\"3.5\"/><line x1=\"153.5\" y1=\"113.0\" x2=\"159.6\" y2=\"116.5\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"133.0\" y1=\"133.5\" x2=\"136.5\" y2=\"139.6\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"105.0\" y1=\"141.0\" x2=\"105.0\" y2=\"148.0\" stroke=\"#1E293B\" stroke-width=\"3.5\"/><line x1=\"77.0\" y1=\"133.5\" x2=\"73.5\" y2=\"139.6\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"56.5\" y1=\"113.0\" x2=\"50.4\" y2=\"116.5\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"49.0\" y1=\"85.0\" x2=\"42.0\" y2=\"85.0\" stroke=\"#1E293B\" stroke-width=\"3.5\"/><line x1=\"56.5\" y1=\"57.0\" x2=\"50.4\" y2=\"53.5\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"77.0\" y1=\"36.5\" x2=\"73.5\" y2=\"30.4\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"105\" y1=\"85\" x2=\"139.0\" y2=\"85.0\" stroke=\"#1E3A8A\" stroke-width=\"5.5\" stroke-linecap=\"round\"/><line x1=\"105\" y1=\"85\" x2=\"105.0\" y2=\"37.0\" stroke=\"#F59E0B\" stroke-width=\"3.8\" stroke-linecap=\"round\"/><circle cx=\"105\" cy=\"85\" r=\"5.5\" fill=\"#1E293B\"/><text x=\"105\" y=\"168\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#0F172A\">Trong gương: 3 giờ</text><line x1=\"205\" y1=\"15\" x2=\"205\" y2=\"155\" stroke=\"#DC2626\" stroke-width=\"3\" stroke-dasharray=\"7 5\"/><text x=\"205\" y=\"172\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#DC2626\">Gương</text><circle cx=\"295\" cy=\"85\" r=\"56\" fill=\"#F8FAFC\" stroke=\"#94A3B8\" stroke-width=\"3\" stroke-dasharray=\"6 4\"/><text x=\"295\" y=\"96\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"36\" font-weight=\"900\" fill=\"#1E3A8A\">?</text><text x=\"295\" y=\"162\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#475569\">Ngoài đời</text></svg>",
+      "type": "mc"
+    },
+    {
+      "id": "OLYMP-G1-G1-CUR16-2",
+      "origCode": "g1-cur-16",
+      "grade": 1,
+      "exam": "OLYMPIAD_TOPICS",
+      "round": "Chuyên đề: Đồng hồ & hình soi gương (Mirror clocks & figures)",
+      "topic": "Tư duy logic / Logical thinking",
+      "num": 2,
+      "text": "Khi soi gương, đồng hồ chỉ 10 giờ đúng. Hỏi đồng hồ thật ngoài đời chỉ mấy giờ?\n\n🇬🇧 In a mirror, the clock reads 10 o'clock. What is the actual time?",
+      "text_vi": "Khi soi gương, đồng hồ chỉ 10 giờ đúng. Hỏi đồng hồ thật ngoài đời chỉ mấy giờ?",
+      "text_en": "In a mirror, the clock reads 10 o'clock. What is the actual time?",
+      "options": [
+        "A. 2 giờ",
+        "B. 4 giờ",
+        "C. 8 giờ",
+        "D. 10 giờ"
+      ],
+      "answer": "A",
+      "acceptedAnswers": [
+        "0",
+        "A",
+        "a",
+        "2"
+      ],
+      "explanation": "Nhận dạng: tìm giờ thật từ giờ 10 giờ trong gương.\nÝ tưởng: hai kim đối xứng trái phải quanh trục 12–6.\nBước 1: Ta lấy 12 − 10 = 2.\nVậy giờ thật ngoài đời là 2 giờ.",
+      "svg": "<svg width=\"390\" height=\"184\" viewBox=\"0 0 390 184\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"382\" height=\"176\" rx=\"16\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><circle cx=\"105\" cy=\"85\" r=\"66\" fill=\"#FFFFFF\" stroke=\"#1E3A8A\" stroke-width=\"4\"/><line x1=\"105.0\" y1=\"29.0\" x2=\"105.0\" y2=\"22.0\" stroke=\"#1E293B\" stroke-width=\"3.5\"/><line x1=\"133.0\" y1=\"36.5\" x2=\"136.5\" y2=\"30.4\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"153.5\" y1=\"57.0\" x2=\"159.6\" y2=\"53.5\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"161.0\" y1=\"85.0\" x2=\"168.0\" y2=\"85.0\" stroke=\"#1E293B\" stroke-width=\"3.5\"/><line x1=\"153.5\" y1=\"113.0\" x2=\"159.6\" y2=\"116.5\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"133.0\" y1=\"133.5\" x2=\"136.5\" y2=\"139.6\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"105.0\" y1=\"141.0\" x2=\"105.0\" y2=\"148.0\" stroke=\"#1E293B\" stroke-width=\"3.5\"/><line x1=\"77.0\" y1=\"133.5\" x2=\"73.5\" y2=\"139.6\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"56.5\" y1=\"113.0\" x2=\"50.4\" y2=\"116.5\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"49.0\" y1=\"85.0\" x2=\"42.0\" y2=\"85.0\" stroke=\"#1E293B\" stroke-width=\"3.5\"/><line x1=\"56.5\" y1=\"57.0\" x2=\"50.4\" y2=\"53.5\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"77.0\" y1=\"36.5\" x2=\"73.5\" y2=\"30.4\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"105\" y1=\"85\" x2=\"75.6\" y2=\"68.0\" stroke=\"#1E3A8A\" stroke-width=\"5.5\" stroke-linecap=\"round\"/><line x1=\"105\" y1=\"85\" x2=\"105.0\" y2=\"37.0\" stroke=\"#F59E0B\" stroke-width=\"3.8\" stroke-linecap=\"round\"/><circle cx=\"105\" cy=\"85\" r=\"5.5\" fill=\"#1E293B\"/><text x=\"105\" y=\"168\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#0F172A\">Trong gương: 10 giờ</text><line x1=\"205\" y1=\"15\" x2=\"205\" y2=\"155\" stroke=\"#DC2626\" stroke-width=\"3\" stroke-dasharray=\"7 5\"/><text x=\"205\" y=\"172\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#DC2626\">Gương</text><circle cx=\"295\" cy=\"85\" r=\"56\" fill=\"#F8FAFC\" stroke=\"#94A3B8\" stroke-width=\"3\" stroke-dasharray=\"6 4\"/><text x=\"295\" y=\"96\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"36\" font-weight=\"900\" fill=\"#1E3A8A\">?</text><text x=\"295\" y=\"162\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#475569\">Ngoài đời</text></svg>",
+      "type": "mc"
+    },
+    {
+      "id": "OLYMP-G1-G1-CUR16-3",
+      "origCode": "g1-cur-16",
+      "grade": 1,
+      "exam": "OLYMPIAD_TOPICS",
+      "round": "Chuyên đề: Đồng hồ & hình soi gương (Mirror clocks & figures)",
+      "topic": "Tư duy logic / Logical thinking",
+      "num": 3,
+      "text": "Trong gương, bạn nhỏ thấy đồng hồ không số đang chỉ 8 giờ 30 phút (kim phút chỉ xuống số 6). Hỏi giờ thật ngoài đời là mấy giờ?\n\n🇬🇧 A mirror clock shows 8:30 (minute hand pointing down to 6). What is the real time?",
+      "text_vi": "Trong gương, bạn nhỏ thấy đồng hồ không số đang chỉ 8 giờ 30 phút (kim phút chỉ xuống số 6). Hỏi giờ thật ngoài đời là mấy giờ?",
+      "text_en": "A mirror clock shows 8:30 (minute hand pointing down to 6). What is the real time?",
+      "options": [
+        "A. 3 giờ 30 phút",
+        "B. 4 giờ 30 phút",
+        "C. 8 giờ 30 phút",
+        "D. 9 giờ 30 phút"
+      ],
+      "answer": "A",
+      "acceptedAnswers": [
+        "0",
+        "A",
+        "a",
+        "3:30"
+      ],
+      "explanation": "Nhận dạng: đồng hồ soi gương có 30 phút.\nÝ tưởng: kim phút chỉ số 6 (đáy) đứng trên trục gương nên giữ nguyên; kim giờ đối xứng.\nBước 1: Kim giờ trong gương nằm giữa 8 và 9.\nBước 2: Lấy 11 giờ 60 phút − 8 giờ 30 phút = 3 giờ 30 phút (kim giờ nằm giữa 3 và 4).\nVậy giờ thật là 3 giờ 30 phút.",
+      "svg": "<svg width=\"390\" height=\"184\" viewBox=\"0 0 390 184\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"382\" height=\"176\" rx=\"16\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><circle cx=\"105\" cy=\"85\" r=\"66\" fill=\"#FFFFFF\" stroke=\"#1E3A8A\" stroke-width=\"4\"/><line x1=\"105.0\" y1=\"29.0\" x2=\"105.0\" y2=\"22.0\" stroke=\"#1E293B\" stroke-width=\"3.5\"/><line x1=\"133.0\" y1=\"36.5\" x2=\"136.5\" y2=\"30.4\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"153.5\" y1=\"57.0\" x2=\"159.6\" y2=\"53.5\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"161.0\" y1=\"85.0\" x2=\"168.0\" y2=\"85.0\" stroke=\"#1E293B\" stroke-width=\"3.5\"/><line x1=\"153.5\" y1=\"113.0\" x2=\"159.6\" y2=\"116.5\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"133.0\" y1=\"133.5\" x2=\"136.5\" y2=\"139.6\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"105.0\" y1=\"141.0\" x2=\"105.0\" y2=\"148.0\" stroke=\"#1E293B\" stroke-width=\"3.5\"/><line x1=\"77.0\" y1=\"133.5\" x2=\"73.5\" y2=\"139.6\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"56.5\" y1=\"113.0\" x2=\"50.4\" y2=\"116.5\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"49.0\" y1=\"85.0\" x2=\"42.0\" y2=\"85.0\" stroke=\"#1E293B\" stroke-width=\"3.5\"/><line x1=\"56.5\" y1=\"57.0\" x2=\"50.4\" y2=\"53.5\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"77.0\" y1=\"36.5\" x2=\"73.5\" y2=\"30.4\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"105\" y1=\"85\" x2=\"72.2\" y2=\"93.8\" stroke=\"#1E3A8A\" stroke-width=\"5.5\" stroke-linecap=\"round\"/><line x1=\"105\" y1=\"85\" x2=\"105.0\" y2=\"133.0\" stroke=\"#F59E0B\" stroke-width=\"3.8\" stroke-linecap=\"round\"/><circle cx=\"105\" cy=\"85\" r=\"5.5\" fill=\"#1E293B\"/><text x=\"105\" y=\"168\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#0F172A\">Trong gương: 8 giờ 30</text><line x1=\"205\" y1=\"15\" x2=\"205\" y2=\"155\" stroke=\"#DC2626\" stroke-width=\"3\" stroke-dasharray=\"7 5\"/><text x=\"205\" y=\"172\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#DC2626\">Gương</text><circle cx=\"295\" cy=\"85\" r=\"56\" fill=\"#F8FAFC\" stroke=\"#94A3B8\" stroke-width=\"3\" stroke-dasharray=\"6 4\"/><text x=\"295\" y=\"96\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"36\" font-weight=\"900\" fill=\"#1E3A8A\">?</text><text x=\"295\" y=\"162\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#475569\">Ngoài đời</text></svg>",
+      "type": "mc"
+    },
+    {
+      "id": "OLYMP-G1-G1-CUR16-4",
+      "origCode": "g1-cur-16",
+      "grade": 1,
+      "exam": "OLYMPIAD_TOPICS",
+      "round": "Chuyên đề: Đồng hồ & hình soi gương (Mirror clocks & figures)",
+      "topic": "Tư duy logic / Logical thinking",
+      "num": 4,
+      "text": "Chiếc đồng hồ thật trên tường đang chỉ 5 giờ đúng. Hỏi ảnh của nó trong gương phẳng chỉ mấy giờ?\n\n🇬🇧 A real wall clock shows 5 o'clock. What time does its reflection in a mirror show?",
+      "text_vi": "Chiếc đồng hồ thật trên tường đang chỉ 5 giờ đúng. Hỏi ảnh của nó trong gương phẳng chỉ mấy giờ?",
+      "text_en": "A real wall clock shows 5 o'clock. What time does its reflection in a mirror show?",
+      "options": [
+        "A. 5 giờ",
+        "B. 6 giờ",
+        "C. 7 giờ",
+        "D. 11 giờ"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "2",
+        "C",
+        "c",
+        "7"
+      ],
+      "explanation": "Nhận dạng: hỏi ngược từ giờ thật sang giờ trong gương.\nÝ tưởng: quy tắc trừ từ 12 vẫn đúng theo cả hai chiều.\nBước 1: 12 − 5 = 7.\nVậy trong gương đồng hồ chỉ 7 giờ.",
+      "svg": "<svg width=\"390\" height=\"184\" viewBox=\"0 0 390 184\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"382\" height=\"176\" rx=\"16\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><circle cx=\"105\" cy=\"85\" r=\"66\" fill=\"#FFFFFF\" stroke=\"#1E3A8A\" stroke-width=\"4\"/><line x1=\"105.0\" y1=\"29.0\" x2=\"105.0\" y2=\"22.0\" stroke=\"#1E293B\" stroke-width=\"3.5\"/><line x1=\"133.0\" y1=\"36.5\" x2=\"136.5\" y2=\"30.4\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"153.5\" y1=\"57.0\" x2=\"159.6\" y2=\"53.5\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"161.0\" y1=\"85.0\" x2=\"168.0\" y2=\"85.0\" stroke=\"#1E293B\" stroke-width=\"3.5\"/><line x1=\"153.5\" y1=\"113.0\" x2=\"159.6\" y2=\"116.5\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"133.0\" y1=\"133.5\" x2=\"136.5\" y2=\"139.6\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"105.0\" y1=\"141.0\" x2=\"105.0\" y2=\"148.0\" stroke=\"#1E293B\" stroke-width=\"3.5\"/><line x1=\"77.0\" y1=\"133.5\" x2=\"73.5\" y2=\"139.6\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"56.5\" y1=\"113.0\" x2=\"50.4\" y2=\"116.5\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"49.0\" y1=\"85.0\" x2=\"42.0\" y2=\"85.0\" stroke=\"#1E293B\" stroke-width=\"3.5\"/><line x1=\"56.5\" y1=\"57.0\" x2=\"50.4\" y2=\"53.5\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"77.0\" y1=\"36.5\" x2=\"73.5\" y2=\"30.4\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"105\" y1=\"85\" x2=\"122.0\" y2=\"114.4\" stroke=\"#1E3A8A\" stroke-width=\"5.5\" stroke-linecap=\"round\"/><line x1=\"105\" y1=\"85\" x2=\"105.0\" y2=\"37.0\" stroke=\"#F59E0B\" stroke-width=\"3.8\" stroke-linecap=\"round\"/><circle cx=\"105\" cy=\"85\" r=\"5.5\" fill=\"#1E293B\"/><text x=\"105\" y=\"168\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#0F172A\">Ngoài đời: 5 giờ</text><line x1=\"205\" y1=\"15\" x2=\"205\" y2=\"155\" stroke=\"#DC2626\" stroke-width=\"3\" stroke-dasharray=\"7 5\"/><text x=\"205\" y=\"172\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#DC2626\">Gương</text><circle cx=\"295\" cy=\"85\" r=\"56\" fill=\"#F8FAFC\" stroke=\"#94A3B8\" stroke-width=\"3\" stroke-dasharray=\"6 4\"/><text x=\"295\" y=\"96\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"36\" font-weight=\"900\" fill=\"#1E3A8A\">?</text><text x=\"295\" y=\"162\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#475569\">Trong gương</text></svg>",
+      "type": "mc"
+    },
+    {
+      "id": "OLYMP-G1-G1-CUR16-5",
+      "origCode": "g1-cur-16",
+      "grade": 1,
+      "exam": "OLYMPIAD_TOPICS",
+      "round": "Chuyên đề: Đồng hồ & hình soi gương (Mirror clocks & figures)",
+      "topic": "Tư duy logic / Logical thinking",
+      "num": 5,
+      "text": "Bên trái trục gương đỏ có 4 ô vuông tô màu cam. Nếu ghép thêm hình phản chiếu ở bên phải trục gương, cả bức hình hoàn chỉnh có tất cả bao nhiêu ô vuông tô cam?\n\n🇬🇧 The left half of a symmetric figure has 4 orange squares. Including its mirror reflection on the right, how many orange squares are there in total?",
+      "text_vi": "Bên trái trục gương đỏ có 4 ô vuông tô màu cam. Nếu ghép thêm hình phản chiếu ở bên phải trục gương, cả bức hình hoàn chỉnh có tất cả bao nhiêu ô vuông tô cam?",
+      "text_en": "The left half of a symmetric figure has 4 orange squares. Including its mirror reflection on the right, how many orange squares are there in total?",
+      "options": [
+        "A. 4",
+        "B. 6",
+        "C. 8",
+        "D. 10"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "2",
+        "C",
+        "c",
+        "8"
+      ],
+      "explanation": "Nhận dạng: hình đối xứng qua trục gương.\nÝ tưởng: phần phản chiếu trong gương có số ô giống hệt phần bên trái.\nBước 1: Bên trái có 4 ô cam → bên phải qua gương cũng hiện lên 4 ô cam.\nBước 2: Tổng số ô cam là 4 + 4 = 8.\nVậy có 8 ô vuông tô cam.",
+      "svg": "<svg width=\"360\" height=\"162\" viewBox=\"0 0 360 162\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"352\" height=\"154\" rx=\"14\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><rect x=\"75\" y=\"22\" width=\"35\" height=\"35\" fill=\"#FFFFFF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><rect x=\"75\" y=\"57\" width=\"35\" height=\"35\" fill=\"#FFFFFF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><rect x=\"75\" y=\"92\" width=\"35\" height=\"35\" fill=\"#FFFFFF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><rect x=\"110\" y=\"22\" width=\"35\" height=\"35\" fill=\"#FFFFFF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><rect x=\"110\" y=\"57\" width=\"35\" height=\"35\" fill=\"#F59E0B\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><rect x=\"110\" y=\"92\" width=\"35\" height=\"35\" fill=\"#FFFFFF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><rect x=\"145\" y=\"22\" width=\"35\" height=\"35\" fill=\"#F59E0B\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><rect x=\"145\" y=\"57\" width=\"35\" height=\"35\" fill=\"#F59E0B\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><rect x=\"145\" y=\"92\" width=\"35\" height=\"35\" fill=\"#F59E0B\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><rect x=\"190\" y=\"22\" width=\"35\" height=\"35\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><rect x=\"190\" y=\"57\" width=\"35\" height=\"35\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><rect x=\"190\" y=\"92\" width=\"35\" height=\"35\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><rect x=\"225\" y=\"22\" width=\"35\" height=\"35\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><rect x=\"225\" y=\"57\" width=\"35\" height=\"35\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><rect x=\"225\" y=\"92\" width=\"35\" height=\"35\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><rect x=\"260\" y=\"22\" width=\"35\" height=\"35\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><rect x=\"260\" y=\"57\" width=\"35\" height=\"35\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><rect x=\"260\" y=\"92\" width=\"35\" height=\"35\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><line x1=\"185\" y1=\"12\" x2=\"185\" y2=\"136\" stroke=\"#DC2626\" stroke-width=\"4\" stroke-dasharray=\"7 5\"/><text x=\"242\" y=\"85\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"28\" font-weight=\"900\" fill=\"#94A3B8\">?</text><text x=\"185\" y=\"151\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#DC2626\">Trục gương</text></svg>",
+      "type": "mc"
+    },
+    {
+      "id": "OLYMP-G1-G1-CUR16-6",
+      "origCode": "g1-cur-16",
+      "grade": 1,
+      "exam": "OLYMPIAD_TOPICS",
+      "round": "Chuyên đề: Đồng hồ & hình soi gương (Mirror clocks & figures)",
+      "topic": "Tư duy logic / Logical thinking",
+      "num": 6,
+      "text": "Trong gương, chiếc đồng hồ chỉ 12 giờ 30 phút (kim giờ vừa qua vạch 12, kim phút chỉ số 6). Hỏi giờ thật ngoài đời là mấy giờ?\n\n🇬🇧 In a mirror, a clock shows 12:30. What is the real time?",
+      "text_vi": "Trong gương, chiếc đồng hồ chỉ 12 giờ 30 phút (kim giờ vừa qua vạch 12, kim phút chỉ số 6). Hỏi giờ thật ngoài đời là mấy giờ?",
+      "text_en": "In a mirror, a clock shows 12:30. What is the real time?",
+      "options": [
+        "A. 11 giờ 30 phút",
+        "B. 12 giờ 30 phút",
+        "C. 1 giờ 30 phút",
+        "D. 6 giờ 30 phút"
+      ],
+      "answer": "A",
+      "acceptedAnswers": [
+        "0",
+        "A",
+        "a",
+        "11:30"
+      ],
+      "explanation": "Nhận dạng: đồng hồ soi gương quanh mốc 12 giờ 30 phút.\nÝ tưởng: 12 giờ tương ứng với 0 giờ trong công thức trừ.\nBước 1: Kim phút vẫn chỉ số 6 (30 phút).\nBước 2: Lấy 11 giờ 60 phút − 0 giờ 30 phút = 11 giờ 30 phút (kim giờ nhích ngay bên trái số 12).\nVậy giờ thật là 11 giờ 30 phút.",
+      "svg": "<svg width=\"390\" height=\"184\" viewBox=\"0 0 390 184\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"382\" height=\"176\" rx=\"16\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><circle cx=\"105\" cy=\"85\" r=\"66\" fill=\"#FFFFFF\" stroke=\"#1E3A8A\" stroke-width=\"4\"/><line x1=\"105.0\" y1=\"29.0\" x2=\"105.0\" y2=\"22.0\" stroke=\"#1E293B\" stroke-width=\"3.5\"/><line x1=\"133.0\" y1=\"36.5\" x2=\"136.5\" y2=\"30.4\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"153.5\" y1=\"57.0\" x2=\"159.6\" y2=\"53.5\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"161.0\" y1=\"85.0\" x2=\"168.0\" y2=\"85.0\" stroke=\"#1E293B\" stroke-width=\"3.5\"/><line x1=\"153.5\" y1=\"113.0\" x2=\"159.6\" y2=\"116.5\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"133.0\" y1=\"133.5\" x2=\"136.5\" y2=\"139.6\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"105.0\" y1=\"141.0\" x2=\"105.0\" y2=\"148.0\" stroke=\"#1E293B\" stroke-width=\"3.5\"/><line x1=\"77.0\" y1=\"133.5\" x2=\"73.5\" y2=\"139.6\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"56.5\" y1=\"113.0\" x2=\"50.4\" y2=\"116.5\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"49.0\" y1=\"85.0\" x2=\"42.0\" y2=\"85.0\" stroke=\"#1E293B\" stroke-width=\"3.5\"/><line x1=\"56.5\" y1=\"57.0\" x2=\"50.4\" y2=\"53.5\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"77.0\" y1=\"36.5\" x2=\"73.5\" y2=\"30.4\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"105\" y1=\"85\" x2=\"113.8\" y2=\"52.2\" stroke=\"#1E3A8A\" stroke-width=\"5.5\" stroke-linecap=\"round\"/><line x1=\"105\" y1=\"85\" x2=\"105.0\" y2=\"133.0\" stroke=\"#F59E0B\" stroke-width=\"3.8\" stroke-linecap=\"round\"/><circle cx=\"105\" cy=\"85\" r=\"5.5\" fill=\"#1E293B\"/><text x=\"105\" y=\"168\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#0F172A\">Trong gương: 12 giờ 30</text><line x1=\"205\" y1=\"15\" x2=\"205\" y2=\"155\" stroke=\"#DC2626\" stroke-width=\"3\" stroke-dasharray=\"7 5\"/><text x=\"205\" y=\"172\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#DC2626\">Gương</text><circle cx=\"295\" cy=\"85\" r=\"56\" fill=\"#F8FAFC\" stroke=\"#94A3B8\" stroke-width=\"3\" stroke-dasharray=\"6 4\"/><text x=\"295\" y=\"96\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"36\" font-weight=\"900\" fill=\"#1E3A8A\">?</text><text x=\"295\" y=\"162\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#475569\">Ngoài đời</text></svg>",
+      "type": "mc"
     }
   ],
   "grade2": [
@@ -5018,6 +5186,174 @@ var OLYMPIAD_TOPICS_DB = {
       "explanation": "Đề cho hai số đặc biệt rồi một phép cộng, ta tìm từng số trước rồi mới tính.\nÝ tưởng: Tìm từng số đặc biệt trước theo đúng yêu cầu của đề, cuối cùng mới cộng hai số.\nBước 1: Tìm số chẵn bé nhất có ba chữ số khác nhau: chữ số đầu bé nhất là 1 (không được là 0), rồi 0, rồi 2, được 102.\n102 tận cùng 2, là số chẵn: giữ nguyên.\nBước 2: Tìm số lẻ lớn nhất có hai chữ số khác nhau: chọn chữ số lớn nhất cho từng hàng, không lặp lại: 9, rồi 8, được 98.\nThử lần lượt: 98 là số chẵn (bỏ), 97 là số lẻ (chọn).\nBước 3: Tính: 102 + 97 = 199.\nVậy tổng là 199.",
       "svg": null,
       "type": "mc"
+    },
+    {
+      "id": "OLYMP-G2-G2-CUR16-1",
+      "origCode": "g2-cur-16",
+      "grade": 2,
+      "exam": "OLYMPIAD_TOPICS",
+      "round": "Chuyên đề: Đường thẳng cắt hình tròn & Bánh pizza (Cutting circles & shapes)",
+      "topic": "Hình học & Không gian / Geometry",
+      "num": 1,
+      "text": "Dùng 2 nhát cắt thẳng để cắt một chiếc bánh tròn sao cho số miếng là nhiều nhất. Được tối đa mấy miếng bánh?\n\n🇬🇧 Cut a round cake using 2 straight cuts to get the maximum number of pieces. How many pieces at most?",
+      "text_vi": "Dùng 2 nhát cắt thẳng để cắt một chiếc bánh tròn sao cho số miếng là nhiều nhất. Được tối đa mấy miếng bánh?",
+      "text_en": "Cut a round cake using 2 straight cuts to get the maximum number of pieces. How many pieces at most?",
+      "options": [
+        "A. 2",
+        "B. 3",
+        "C. 4",
+        "D. 6"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "2",
+        "C",
+        "c",
+        "4"
+      ],
+      "explanation": "Nhận dạng: chia hình tròn bằng 2 đường thẳng.\nÝ tưởng: cộng dồn 1 + 1 + 2.\nBước 1: Ban đầu có 1 miếng. Nhát 1 tạo thêm 1 miếng → 2 miếng.\nBước 2: Nhát 2 cắt ngang nhát 1 tạo thêm 2 miếng → 2 + 2 = 4 miếng.\nVậy tối đa 4 miếng.",
+      "svg": "<svg width=\"360\" height=\"174\" viewBox=\"0 0 360 174\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"352\" height=\"166\" rx=\"14\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"87\" r=\"64\" fill=\"#FDE68A\" stroke=\"#D97706\" stroke-width=\"4\"/><line x1=\"55\" y1=\"45\" x2=\"165\" y2=\"130\" stroke=\"#1E3A8A\" stroke-width=\"3.2\"/><line x1=\"55\" y1=\"125\" x2=\"165\" y2=\"55\" stroke=\"#1E3A8A\" stroke-width=\"3.2\"/><rect x=\"200\" y=\"44\" width=\"140\" height=\"86\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#3B82F6\" stroke-width=\"2\"/><text x=\"270\" y=\"80\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"900\" fill=\"#1E3A8A\">2 nhát cắt</text><text x=\"270\" y=\"108\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#DC2626\">Tối đa = ? miếng</text></svg>",
+      "type": "mc"
+    },
+    {
+      "id": "OLYMP-G2-G2-CUR16-2",
+      "origCode": "g2-cur-16",
+      "grade": 2,
+      "exam": "OLYMPIAD_TOPICS",
+      "round": "Chuyên đề: Đường thẳng cắt hình tròn & Bánh pizza (Cutting circles & shapes)",
+      "topic": "Hình học & Không gian / Geometry",
+      "num": 2,
+      "text": "Cắt chiếc bánh pizza tròn bằng 3 nhát cắt thẳng (không cùng đi qua một điểm). Số miếng nhiều nhất thu được là bao nhiêu?\n\n🇬🇧 Use 3 straight cuts (not all meeting at one point) on a round pizza. What is the maximum number of slices?",
+      "text_vi": "Cắt chiếc bánh pizza tròn bằng 3 nhát cắt thẳng (không cùng đi qua một điểm). Số miếng nhiều nhất thu được là bao nhiêu?",
+      "text_en": "Use 3 straight cuts (not all meeting at one point) on a round pizza. What is the maximum number of slices?",
+      "options": [
+        "A. 6",
+        "B. 7",
+        "C. 8",
+        "D. 9"
+      ],
+      "answer": "B",
+      "acceptedAnswers": [
+        "1",
+        "B",
+        "b",
+        "7"
+      ],
+      "explanation": "Nhận dạng: số miếng bánh tối đa với 3 nhát cắt thẳng.\nÝ tưởng: nhát 3 cắt ngang cả 2 nhát trước nên thêm 3 miếng.\nBước 1: Sau 2 nhát được 1 + 1 + 2 = 4 miếng.\nBước 2: Thêm nhát 3 cắt qua cả 2 đường cũ ở 2 điểm mới → cộng thêm 3 miếng: 4 + 3 = 7 miếng.\nVậy tối đa 7 miếng.",
+      "svg": "<svg width=\"360\" height=\"174\" viewBox=\"0 0 360 174\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"352\" height=\"166\" rx=\"14\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"87\" r=\"64\" fill=\"#FDE68A\" stroke=\"#D97706\" stroke-width=\"4\"/><line x1=\"45\" y1=\"70\" x2=\"175\" y2=\"70\" stroke=\"#1E3A8A\" stroke-width=\"3.2\"/><line x1=\"70\" y1=\"28\" x2=\"150\" y2=\"152\" stroke=\"#1E3A8A\" stroke-width=\"3.2\"/><line x1=\"150\" y1=\"28\" x2=\"70\" y2=\"152\" stroke=\"#1E3A8A\" stroke-width=\"3.2\"/><rect x=\"200\" y=\"44\" width=\"140\" height=\"86\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#3B82F6\" stroke-width=\"2\"/><text x=\"270\" y=\"80\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"900\" fill=\"#1E3A8A\">3 nhát cắt</text><text x=\"270\" y=\"108\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#DC2626\">Tối đa = ? miếng</text></svg>",
+      "type": "mc"
+    },
+    {
+      "id": "OLYMP-G2-G2-CUR16-3",
+      "origCode": "g2-cur-16",
+      "grade": 2,
+      "exam": "OLYMPIAD_TOPICS",
+      "round": "Chuyên đề: Đường thẳng cắt hình tròn & Bánh pizza (Cutting circles & shapes)",
+      "topic": "Hình học & Không gian / Geometry",
+      "num": 3,
+      "text": "Với 4 nhát cắt thẳng trên một chiếc bánh hình tròn, bạn có thể cắt được nhiều nhất bao nhiêu miếng bánh?\n\n🇬🇧 With 4 straight cuts across a round pie, what is the maximum number of pieces?",
+      "text_vi": "Với 4 nhát cắt thẳng trên một chiếc bánh hình tròn, bạn có thể cắt được nhiều nhất bao nhiêu miếng bánh?",
+      "text_en": "With 4 straight cuts across a round pie, what is the maximum number of pieces?",
+      "options": [
+        "A. 8",
+        "B. 10",
+        "C. 11",
+        "D. 12"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "2",
+        "C",
+        "c",
+        "11"
+      ],
+      "explanation": "Nhận dạng: quy luật cắt bánh 4 nhát.\nÝ tưởng: dùng dãy cộng dồn 1 + 1 + 2 + 3 + 4.\nBước 1: Sau 3 nhát có 7 miếng.\nBước 2: Nhát thứ 4 cắt cả 3 đường trước → thêm 4 miếng: 7 + 4 = 11 miếng.\nVậy tối đa 11 miếng.",
+      "svg": "<svg width=\"360\" height=\"174\" viewBox=\"0 0 360 174\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"352\" height=\"166\" rx=\"14\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"87\" r=\"64\" fill=\"#FDE68A\" stroke=\"#D97706\" stroke-width=\"4\"/><line x1=\"44\" y1=\"65\" x2=\"176\" y2=\"65\" stroke=\"#1E3A8A\" stroke-width=\"3.2\"/><line x1=\"46\" y1=\"115\" x2=\"174\" y2=\"115\" stroke=\"#1E3A8A\" stroke-width=\"3.2\"/><line x1=\"78\" y1=\"24\" x2=\"135\" y2=\"156\" stroke=\"#1E3A8A\" stroke-width=\"3.2\"/><line x1=\"145\" y1=\"26\" x2=\"85\" y2=\"154\" stroke=\"#1E3A8A\" stroke-width=\"3.2\"/><rect x=\"200\" y=\"44\" width=\"140\" height=\"86\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#3B82F6\" stroke-width=\"2\"/><text x=\"270\" y=\"80\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"900\" fill=\"#1E3A8A\">4 nhát cắt</text><text x=\"270\" y=\"108\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#DC2626\">Tối đa = ? miếng</text></svg>",
+      "type": "mc"
+    },
+    {
+      "id": "OLYMP-G2-G2-CUR16-4",
+      "origCode": "g2-cur-16",
+      "grade": 2,
+      "exam": "OLYMPIAD_TOPICS",
+      "round": "Chuyên đề: Đường thẳng cắt hình tròn & Bánh pizza (Cutting circles & shapes)",
+      "topic": "Hình học & Không gian / Geometry",
+      "num": 4,
+      "text": "Một người thợ cắt chiếc bánh lớn bằng 5 nhát cắt thẳng để tạo được nhiều miếng nhất có thể. Hỏi có tất cả bao nhiêu miếng?\n\n🇬🇧 A baker makes 5 straight cuts on a round cake to get the most pieces possible. How many pieces are there?",
+      "text_vi": "Một người thợ cắt chiếc bánh lớn bằng 5 nhát cắt thẳng để tạo được nhiều miếng nhất có thể. Hỏi có tất cả bao nhiêu miếng?",
+      "text_en": "A baker makes 5 straight cuts on a round cake to get the most pieces possible. How many pieces are there?",
+      "options": [
+        "A. 10",
+        "B. 15",
+        "C. 16",
+        "D. 18"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "2",
+        "C",
+        "c",
+        "16"
+      ],
+      "explanation": "Nhận dạng: số miếng tối đa sau 5 nhát cắt.\nÝ tưởng: 1 + 1 + 2 + 3 + 4 + 5.\nBước 1: Sau 4 nhát có 11 miếng.\nBước 2: Nhát thứ 5 thêm 5 miếng → 11 + 5 = 16 miếng.\nVậy được 16 miếng.",
+      "svg": "<svg width=\"360\" height=\"174\" viewBox=\"0 0 360 174\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"352\" height=\"166\" rx=\"14\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"87\" r=\"64\" fill=\"#FDE68A\" stroke=\"#D97706\" stroke-width=\"4\"/><line x1=\"44\" y1=\"58\" x2=\"176\" y2=\"68\" stroke=\"#1E3A8A\" stroke-width=\"3.2\"/><line x1=\"46\" y1=\"118\" x2=\"174\" y2=\"108\" stroke=\"#1E3A8A\" stroke-width=\"3.2\"/><line x1=\"65\" y1=\"26\" x2=\"135\" y2=\"154\" stroke=\"#1E3A8A\" stroke-width=\"3.2\"/><line x1=\"155\" y1=\"26\" x2=\"85\" y2=\"154\" stroke=\"#1E3A8A\" stroke-width=\"3.2\"/><line x1=\"110\" y1=\"22\" x2=\"110\" y2=\"158\" stroke=\"#1E3A8A\" stroke-width=\"3.2\"/><line x1=\"50\" y1=\"88\" x2=\"172\" y2=\"82\" stroke=\"#1E3A8A\" stroke-width=\"3.2\"/><rect x=\"200\" y=\"44\" width=\"140\" height=\"86\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#3B82F6\" stroke-width=\"2\"/><text x=\"270\" y=\"80\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"900\" fill=\"#1E3A8A\">5 nhát cắt</text><text x=\"270\" y=\"108\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#DC2626\">Tối đa = ? miếng</text></svg>",
+      "type": "mc"
+    },
+    {
+      "id": "OLYMP-G2-G2-CUR16-5",
+      "origCode": "g2-cur-16",
+      "grade": 2,
+      "exam": "OLYMPIAD_TOPICS",
+      "round": "Chuyên đề: Đường thẳng cắt hình tròn & Bánh pizza (Cutting circles & shapes)",
+      "topic": "Hình học & Không gian / Geometry",
+      "num": 5,
+      "text": "Đố vui tư duy: Cắt chiếc bánh tròn bằng 6 nhát cắt thẳng (nhát mới luôn cắt hết các nhát cũ tại các điểm khác nhau) thì được tối đa bao nhiêu miếng?\n\n🇬🇧 Make 6 straight cuts on a round pizza where every new cut crosses all previous cuts cleanly. How many pieces at most?",
+      "text_vi": "Đố vui tư duy: Cắt chiếc bánh tròn bằng 6 nhát cắt thẳng (nhát mới luôn cắt hết các nhát cũ tại các điểm khác nhau) thì được tối đa bao nhiêu miếng?",
+      "text_en": "Make 6 straight cuts on a round pizza where every new cut crosses all previous cuts cleanly. How many pieces at most?",
+      "options": [
+        "A. 12",
+        "B. 21",
+        "C. 22",
+        "D. 24"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "2",
+        "C",
+        "c",
+        "22"
+      ],
+      "explanation": "Nhận dạng: bẫy quen thuộc của 6 nhát cắt (nhiều bạn nhầm lấy 6 × 2 = 12).\nÝ tưởng: cộng dồn tới 6: 1 + 1 + 2 + 3 + 4 + 5 + 6.\nBước 1: Sau 5 nhát được 16 miếng.\nBước 2: Nhát thứ 6 tạo thêm 6 miếng: 16 + 6 = 22 miếng.\nVậy tối đa 22 miếng.",
+      "svg": "<svg width=\"360\" height=\"174\" viewBox=\"0 0 360 174\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"352\" height=\"166\" rx=\"14\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"87\" r=\"64\" fill=\"#FDE68A\" stroke=\"#D97706\" stroke-width=\"4\"/><line x1=\"44\" y1=\"58\" x2=\"176\" y2=\"68\" stroke=\"#1E3A8A\" stroke-width=\"3.2\"/><line x1=\"46\" y1=\"118\" x2=\"174\" y2=\"108\" stroke=\"#1E3A8A\" stroke-width=\"3.2\"/><line x1=\"65\" y1=\"26\" x2=\"135\" y2=\"154\" stroke=\"#1E3A8A\" stroke-width=\"3.2\"/><line x1=\"155\" y1=\"26\" x2=\"85\" y2=\"154\" stroke=\"#1E3A8A\" stroke-width=\"3.2\"/><line x1=\"110\" y1=\"22\" x2=\"110\" y2=\"158\" stroke=\"#1E3A8A\" stroke-width=\"3.2\"/><line x1=\"50\" y1=\"88\" x2=\"172\" y2=\"82\" stroke=\"#1E3A8A\" stroke-width=\"3.2\"/><rect x=\"200\" y=\"44\" width=\"140\" height=\"86\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#3B82F6\" stroke-width=\"2\"/><text x=\"270\" y=\"80\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"900\" fill=\"#1E3A8A\">6 nhát cắt</text><text x=\"270\" y=\"108\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#DC2626\">Tối đa = ? miếng</text></svg>",
+      "type": "mc"
+    },
+    {
+      "id": "OLYMP-G2-G2-CUR16-6",
+      "origCode": "g2-cur-16",
+      "grade": 2,
+      "exam": "OLYMPIAD_TOPICS",
+      "round": "Chuyên đề: Đường thẳng cắt hình tròn & Bánh pizza (Cutting circles & shapes)",
+      "topic": "Hình học & Không gian / Geometry",
+      "num": 6,
+      "text": "Cùng dùng 4 nhát cắt thẳng trên chiếc bánh giống nhau: bạn Nam cắt cả 4 nhát đi qua tâm bánh, bạn Lan cắt khéo léo để được nhiều miếng nhất. Bạn Lan có nhiều hơn bạn Nam bao nhiêu miếng?\n\n🇬🇧 Nam makes 4 straight cuts through the center, while Lan cuts to maximize the number of pieces. How many more pieces does Lan get?",
+      "text_vi": "Cùng dùng 4 nhát cắt thẳng trên chiếc bánh giống nhau: bạn Nam cắt cả 4 nhát đi qua tâm bánh, bạn Lan cắt khéo léo để được nhiều miếng nhất. Bạn Lan có nhiều hơn bạn Nam bao nhiêu miếng?",
+      "text_en": "Nam makes 4 straight cuts through the center, while Lan cuts to maximize the number of pieces. How many more pieces does Lan get?",
+      "options": [
+        "A. 1",
+        "B. 2",
+        "C. 3",
+        "D. 4"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "2",
+        "C",
+        "c",
+        "3"
+      ],
+      "explanation": "Nhận dạng: so sánh cắt đồng quy qua tâm và cắt tối đa.\nÝ tưởng: tìm từng bạn rồi trừ.\nBước 1: Cắt 4 đường qua tâm chia bánh thành 4 × 2 = 8 miếng (Nam được 8 miếng).\nBước 2: Cắt tối đa 4 đường được 1 + 1 + 2 + 3 + 4 = 11 miếng (Lan được 11 miếng).\nBước 3: Lan nhiều hơn Nam: 11 − 8 = 3 miếng.\nVậy nhiều hơn 3 miếng.",
+      "svg": "<svg width=\"360\" height=\"174\" viewBox=\"0 0 360 174\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"352\" height=\"166\" rx=\"14\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><circle cx=\"90\" cy=\"83\" r=\"54\" fill=\"#FEE2E2\" stroke=\"#DC2626\" stroke-width=\"3.5\"/><circle cx=\"270\" cy=\"83\" r=\"54\" fill=\"#DCFCE7\" stroke=\"#059669\" stroke-width=\"3.5\"/><line x1=\"34\" y1=\"83\" x2=\"146\" y2=\"83\" stroke=\"#0F172A\" stroke-width=\"2.5\"/><line x1=\"90\" y1=\"27\" x2=\"90\" y2=\"139\" stroke=\"#0F172A\" stroke-width=\"2.5\"/><line x1=\"50\" y1=\"43\" x2=\"130\" y2=\"123\" stroke=\"#0F172A\" stroke-width=\"2.5\"/><line x1=\"50\" y1=\"123\" x2=\"130\" y2=\"43\" stroke=\"#0F172A\" stroke-width=\"2.5\"/><line x1=\"214\" y1=\"61\" x2=\"326\" y2=\"61\" stroke=\"#1E3A8A\" stroke-width=\"2.5\"/><line x1=\"216\" y1=\"105\" x2=\"324\" y2=\"105\" stroke=\"#1E3A8A\" stroke-width=\"2.5\"/><line x1=\"242\" y1=\"27\" x2=\"295\" y2=\"139\" stroke=\"#1E3A8A\" stroke-width=\"2.5\"/><line x1=\"300\" y1=\"29\" x2=\"245\" y2=\"137\" stroke=\"#1E3A8A\" stroke-width=\"2.5\"/><text x=\"90\" y=\"156\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#B91C1C\">Nam: Qua tâm (4 nhát)</text><text x=\"270\" y=\"156\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#047857\">Lan: Tối đa (4 nhát)</text></svg>",
+      "type": "mc"
     }
   ],
   "grade3": [
@@ -7368,6 +7704,174 @@ var OLYMPIAD_TOPICS_DB = {
       ],
       "explanation": "Nhận dạng: biết số chiếc bút cần có, cứ mua 4 tặng 1, hỏi mua ít nhất.\nÝ tưởng: mua 4 thì có 4 + 1 = 5 chiếc bút, chia số cần có thành nhóm 5.\nBước 1: 50 : 5 = 10.\nBước 2: 10 nhóm phải mua 10 × 4 = 40 chiếc bút.\nBước 3: Thử lại: mua 40 được tặng 10 (40 : 4 = 10), có 40 + 10 = 50 chiếc bút, đủ, còn mua 39 thì chỉ có 39 + 9 = 48 chiếc bút, thiếu.\nVậy lớp cần mua ít nhất 40 chiếc bút.",
       "svg": "<svg width=\"153\" height=\"125\" viewBox=\"0 0 278 228\" xmlns=\"http://www.w3.org/2000/svg\" data-qz=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1B1F3B\" stroke=\"#1B1F3B\" stroke-width=\"0\"><rect x=\"2\" y=\"2\" width=\"274\" height=\"224\" rx=\"22\" fill=\"#FFF9EC\" stroke=\"#F1E2BF\" stroke-width=\"3\"/><defs><g id=\"qz-pcl\"><path d=\"M-22 10L5 -17L17 -5L-10 22Z\" fill=\"#FFCF33\" stroke-width=\"4\"/><path d=\"M-14 14L9 -9\" fill=\"none\" stroke=\"#F47C00\" stroke-width=\"3\"/><path d=\"M5 -17L24 -24L17 -5Z\" fill=\"#F6D7A7\" stroke-width=\"4\"/><path d=\"M17 -22L24 -24L22 -17Z\" fill=\"#1B1F3B\" stroke-width=\"2\"/><path d=\"M-22 10L-28 17Q-31 20 -28 22L-22 29Q-19 31 -17 29L-10 22Z\" fill=\"#FF8FB3\" stroke-width=\"4\"/></g><g id=\"qz-gft\"><path d=\"M0 -15Q-23 -33 -20 -18Q-18 -13 0 -15Z\" fill=\"#FFCF33\" stroke-width=\"3\"/><path d=\"M0 -15Q23 -33 21 -18Q18 -13 0 -15Z\" fill=\"#FFCF33\" stroke-width=\"3\"/><rect x=\"-26\" y=\"-6\" width=\"51\" height=\"36\" rx=\"4\" fill=\"#E63946\" stroke-width=\"4\"/><rect x=\"-29\" y=\"-17\" width=\"59\" height=\"12\" rx=\"3\" fill=\"#FF8FB3\" stroke-width=\"4\"/><rect x=\"-4\" y=\"-17\" width=\"9\" height=\"12\" rx=\"0.6\" fill=\"#FFCF33\" stroke-width=\"3\"/><circle cx=\"-5\" cy=\"10\" r=\"1.8\" fill=\"#1B1F3B\"/><circle cx=\"5\" cy=\"10\" r=\"1.8\" fill=\"#1B1F3B\"/><path d=\"M-3 13 Q0 16 3 13\" fill=\"none\" stroke-width=\"2\"/></g></defs><rect x=\"16\" y=\"16\" width=\"246\" height=\"86\" rx=\"18\" fill=\"#fff\" stroke=\"#8E7CF0\" stroke-width=\"3\"/><rect x=\"24\" y=\"40\" width=\"41\" height=\"38\" rx=\"11\" fill=\"#fff\" stroke-width=\"4\"/><text x=\"44\" y=\"69\" font-size=\"28\">4</text><use href=\"#qz-pcl\" transform=\"translate(88 59) scale(0.6)\"/><path d=\"M116 73 L160 73 M148 62 L162 73 L148 84\" fill=\"none\" stroke=\"#8E7CF0\" stroke-width=\"6\"/><text x=\"139\" y=\"52\" font-size=\"26\" fill=\"#8E7CF0\">tặng</text><rect x=\"172\" y=\"40\" width=\"41\" height=\"38\" rx=\"11\" fill=\"#fff\" stroke-width=\"4\"/><text x=\"193\" y=\"69\" font-size=\"28\">1</text><use href=\"#qz-gft\" transform=\"translate(237 59) scale(0.6)\"/><use href=\"#qz-pcl\" transform=\"translate(68 133) scale(0.6)\"/><rect x=\"95\" y=\"116\" width=\"135\" height=\"34\" rx=\"17\" fill=\"#fff\" stroke-width=\"3\"/><text x=\"162\" y=\"141\" font-size=\"22\" fill=\"#8E7CF0\">cần đủ 50</text><text x=\"102\" y=\"196\" font-size=\"22\">Mua ít nhất:</text><rect x=\"186\" y=\"164\" width=\"66\" height=\"48\" rx=\"16\" fill=\"#FFF4DE\" stroke-width=\"4\" stroke-dasharray=\"10 7\"/><text x=\"219\" y=\"199\" font-size=\"32\" fill=\"#8E7CF0\">?</text></svg>",
+      "type": "mc"
+    },
+    {
+      "id": "OLYMP-G3-G3-CUR16-1",
+      "origCode": "g3-cur-16",
+      "grade": 3,
+      "exam": "OLYMPIAD_TOPICS",
+      "round": "Chuyên đề: Diện tích phần tô trong hình chữ nhật (Shaded area inside rectangles)",
+      "topic": "Hình học & Không gian / Geometry",
+      "num": 1,
+      "text": "Cho hình chữ nhật dài 12 cm, rộng 6 cm. Tam giác tô cam có 1 cạnh trùng với cạnh 6 cm bên phải và đỉnh chạm vào cạnh trái. Tính diện tích phần tô cam?\n\n🇬🇧 A rectangle is 12 cm by 6 cm. The shaded orange triangle has a 6 cm base on the right and its opposite vertex on the left side. Find its area.",
+      "text_vi": "Cho hình chữ nhật dài 12 cm, rộng 6 cm. Tam giác tô cam có 1 cạnh trùng với cạnh 6 cm bên phải và đỉnh chạm vào cạnh trái. Tính diện tích phần tô cam?",
+      "text_en": "A rectangle is 12 cm by 6 cm. The shaded orange triangle has a 6 cm base on the right and its opposite vertex on the left side. Find its area.",
+      "options": [
+        "A. 18 cm²",
+        "B. 36 cm²",
+        "C. 48 cm²",
+        "D. 72 cm²"
+      ],
+      "answer": "B",
+      "acceptedAnswers": [
+        "1",
+        "B",
+        "b",
+        "36"
+      ],
+      "explanation": "Nhận dạng: tam giác tô màu nằm gọn trong hình chữ nhật, không cần công thức lớp 5.\nÝ tưởng: kẻ nét đứt ngang từ đỉnh bên trái chia thành 2 hình chữ nhật nhỏ; mỗi hình chữ nhật nhỏ bị chéo chia làm 2 nửa bằng nhau.\nBước 1: Diện tích hình chữ nhật lớn: 12 × 6 = 72 (cm²).\nBước 2: Phần tô cam luôn bằng một nửa hình chữ nhật: 72 : 2 = 36 (cm²).\nVậy diện tích tô cam là 36 cm².",
+      "svg": "<svg width=\"350\" height=\"175\" viewBox=\"0 0 350 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"342\" height=\"167\" rx=\"14\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><rect x=\"60\" y=\"30\" width=\"220\" height=\"110\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"3.2\"/><polygon points=\"60,65 280,30 280,140\" fill=\"#FB923C\" fill-opacity=\"0.88\" stroke=\"#EA580C\" stroke-width=\"3\"/><line x1=\"60\" y1=\"65\" x2=\"280\" y2=\"65\" stroke=\"#1E3A8A\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\"/><text x=\"170\" y=\"22\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"800\" fill=\"#1E3A8A\">12 cm</text><text x=\"32\" y=\"90\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"800\" fill=\"#DC2626\">6 cm</text></svg>",
+      "type": "mc"
+    },
+    {
+      "id": "OLYMP-G3-G3-CUR16-2",
+      "origCode": "g3-cur-16",
+      "grade": 3,
+      "exam": "OLYMPIAD_TOPICS",
+      "round": "Chuyên đề: Diện tích phần tô trong hình chữ nhật (Shaded area inside rectangles)",
+      "topic": "Hình học & Không gian / Geometry",
+      "num": 2,
+      "text": "Nối trung điểm 4 cạnh của hình chữ nhật 10 cm × 8 cm để tạo thành hình thoi tô màu cam ở giữa. Diện tích hình thoi tô cam bằng bao nhiêu?\n\n🇬🇧 Connect the midpoints of a 10 cm by 8 cm rectangle to form a shaded orange rhombus. What is its area?",
+      "text_vi": "Nối trung điểm 4 cạnh của hình chữ nhật 10 cm × 8 cm để tạo thành hình thoi tô màu cam ở giữa. Diện tích hình thoi tô cam bằng bao nhiêu?",
+      "text_en": "Connect the midpoints of a 10 cm by 8 cm rectangle to form a shaded orange rhombus. What is its area?",
+      "options": [
+        "A. 20 cm²",
+        "B. 32 cm²",
+        "C. 40 cm²",
+        "D. 80 cm²"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "2",
+        "C",
+        "c",
+        "40"
+      ],
+      "explanation": "Nhận dạng: nối trung điểm tạo 4 hình chữ nhật góc bằng nhau.\nÝ tưởng: nhìn từng hình chữ nhật góc — đường chéo chia mỗi góc thành 2 phần bằng nhau.\nBước 1: Diện tích hình chữ nhật lớn: 10 × 8 = 80 (cm²).\nBước 2: Bên trong mỗi góc, phần tô cam bằng một nửa hình chữ nhật góc đó → tổng phần tô cam = 80 : 2 = 40 (cm²).\nVậy diện tích tô cam là 40 cm².",
+      "svg": "<svg width=\"350\" height=\"175\" viewBox=\"0 0 350 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"342\" height=\"167\" rx=\"14\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><rect x=\"60\" y=\"30\" width=\"220\" height=\"110\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"3.2\"/><polygon points=\"170,30 280,85 170,140 60,85\" fill=\"#FB923C\" fill-opacity=\"0.88\" stroke=\"#EA580C\" stroke-width=\"3\"/><line x1=\"170\" y1=\"30\" x2=\"170\" y2=\"140\" stroke=\"#1E3A8A\" stroke-width=\"1.6\" stroke-dasharray=\"4 4\"/><line x1=\"60\" y1=\"85\" x2=\"280\" y2=\"85\" stroke=\"#1E3A8A\" stroke-width=\"1.6\" stroke-dasharray=\"4 4\"/><text x=\"170\" y=\"22\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"800\" fill=\"#1E3A8A\">10 cm</text><text x=\"32\" y=\"90\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"800\" fill=\"#DC2626\">8 cm</text></svg>",
+      "type": "mc"
+    },
+    {
+      "id": "OLYMP-G3-G3-CUR16-3",
+      "origCode": "g3-cur-16",
+      "grade": 3,
+      "exam": "OLYMPIAD_TOPICS",
+      "round": "Chuyên đề: Diện tích phần tô trong hình chữ nhật (Shaded area inside rectangles)",
+      "topic": "Hình học & Không gian / Geometry",
+      "num": 3,
+      "text": "Hai tam giác tô màu cam nằm bên trong hình chữ nhật 14 cm × 5 cm, có tổng hai đáy trùng khít toàn bộ cạnh đáy 14 cm và đỉnh chạm cạnh trên. Tính tổng diện tích phần tô cam?\n\n🇬🇧 Two shaded orange triangles sit inside a 14 cm by 5 cm rectangle, covering the entire 14 cm bottom edge with tips on the top edge. Find the shaded area.",
+      "text_vi": "Hai tam giác tô màu cam nằm bên trong hình chữ nhật 14 cm × 5 cm, có tổng hai đáy trùng khít toàn bộ cạnh đáy 14 cm và đỉnh chạm cạnh trên. Tính tổng diện tích phần tô cam?",
+      "text_en": "Two shaded orange triangles sit inside a 14 cm by 5 cm rectangle, covering the entire 14 cm bottom edge with tips on the top edge. Find the shaded area.",
+      "options": [
+        "A. 35 cm²",
+        "B. 40 cm²",
+        "C. 70 cm²",
+        "D. 25 cm²"
+      ],
+      "answer": "A",
+      "acceptedAnswers": [
+        "0",
+        "A",
+        "a",
+        "35"
+      ],
+      "explanation": "Nhận dạng: hai tam giác có đáy nối liền nhau phủ hết cạnh dài hình chữ nhật.\nÝ tưởng: kẻ đường thẳng đứng qua giao điểm hai đáy ở dưới để tách thành hai hình chữ nhật riêng; trong mỗi bên phần tô vẫn bằng một nửa.\nBước 1: Diện tích hình chữ nhật: 14 × 5 = 70 (cm²).\nBước 2: Tổng phần tô cam bằng một nửa: 70 : 2 = 35 (cm²).\nVậy diện tích tô cam là 35 cm².",
+      "svg": "<svg width=\"350\" height=\"175\" viewBox=\"0 0 350 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"342\" height=\"167\" rx=\"14\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><rect x=\"60\" y=\"30\" width=\"220\" height=\"110\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"3.2\"/><polygon points=\"60,140 165,140 115,30\" fill=\"#FB923C\" fill-opacity=\"0.88\" stroke=\"#EA580C\" stroke-width=\"3\"/><polygon points=\"165,140 280,140 230,30\" fill=\"#FB923C\" fill-opacity=\"0.88\" stroke=\"#EA580C\" stroke-width=\"3\"/><line x1=\"165\" y1=\"30\" x2=\"165\" y2=\"140\" stroke=\"#1E3A8A\" stroke-width=\"1.6\" stroke-dasharray=\"4 4\"/><text x=\"170\" y=\"22\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"800\" fill=\"#1E3A8A\">14 cm</text><text x=\"32\" y=\"90\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"800\" fill=\"#DC2626\">5 cm</text></svg>",
+      "type": "mc"
+    },
+    {
+      "id": "OLYMP-G3-G3-CUR16-4",
+      "origCode": "g3-cur-16",
+      "grade": 3,
+      "exam": "OLYMPIAD_TOPICS",
+      "round": "Chuyên đề: Diện tích phần tô trong hình chữ nhật (Shaded area inside rectangles)",
+      "topic": "Hình học & Không gian / Geometry",
+      "num": 4,
+      "text": "Một hình vuông lớn có chu vi 48 cm được cắt ngang thành 4 dải hình chữ nhật giống hệt nhau. Hỏi chu vi của một dải nhỏ là bao nhiêu cm?\n\n🇬🇧 A large square of perimeter 48 cm is cut horizontally into 4 identical strips. What is the perimeter of one strip?",
+      "text_vi": "Một hình vuông lớn có chu vi 48 cm được cắt ngang thành 4 dải hình chữ nhật giống hệt nhau. Hỏi chu vi của một dải nhỏ là bao nhiêu cm?",
+      "text_en": "A large square of perimeter 48 cm is cut horizontally into 4 identical strips. What is the perimeter of one strip?",
+      "options": [
+        "A. 12 cm",
+        "B. 15 cm",
+        "C. 24 cm",
+        "D. 30 cm"
+      ],
+      "answer": "D",
+      "acceptedAnswers": [
+        "3",
+        "D",
+        "d",
+        "30"
+      ],
+      "explanation": "Nhận dạng: bẫy lấy 48 : 4 = 12.\nÝ tưởng: tìm chiều dài và chiều rộng của 1 dải trước.\nBước 1: Cạnh hình vuông lớn: 48 : 4 = 12 (cm) → chiều dài mỗi dải là 12 cm.\nBước 2: Chia đều thành 4 dải nên chiều rộng mỗi dải là 12 : 4 = 3 (cm).\nBước 3: Chu vi 1 dải: (12 + 3) × 2 = 30 (cm).\nVậy chu vi 1 dải là 30 cm.",
+      "svg": "<svg width=\"350\" height=\"172\" viewBox=\"0 0 350 172\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"342\" height=\"164\" rx=\"14\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><rect x=\"85\" y=\"22\" width=\"120\" height=\"30\" fill=\"#FDE68A\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><rect x=\"85\" y=\"52\" width=\"120\" height=\"30\" fill=\"#FFFFFF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><rect x=\"85\" y=\"82\" width=\"120\" height=\"30\" fill=\"#FFFFFF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><rect x=\"85\" y=\"112\" width=\"120\" height=\"30\" fill=\"#FFFFFF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"220\" y=\"42\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"800\" fill=\"#D97706\">← 1 dải nhỏ</text><text x=\"175\" y=\"160\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#1E3A8A\">Hình vuông lớn: Chu vi = 48 cm</text></svg>",
+      "type": "mc"
+    },
+    {
+      "id": "OLYMP-G3-G3-CUR16-5",
+      "origCode": "g3-cur-16",
+      "grade": 3,
+      "exam": "OLYMPIAD_TOPICS",
+      "round": "Chuyên đề: Diện tích phần tô trong hình chữ nhật (Shaded area inside rectangles)",
+      "topic": "Hình học & Không gian / Geometry",
+      "num": 5,
+      "text": "Hình chữ nhật lớn gồm 6 ô vuông nhỏ giống nhau, mỗi ô vuông có diện tích 9 cm². Tính diện tích phần tam giác tô màu cam bên trong?\n\n🇬🇧 A rectangle is made of 6 identical small squares of area 9 cm² each. Find the area of the shaded orange triangle.",
+      "text_vi": "Hình chữ nhật lớn gồm 6 ô vuông nhỏ giống nhau, mỗi ô vuông có diện tích 9 cm². Tính diện tích phần tam giác tô màu cam bên trong?",
+      "text_en": "A rectangle is made of 6 identical small squares of area 9 cm² each. Find the area of the shaded orange triangle.",
+      "options": [
+        "A. 18 cm²",
+        "B. 24 cm²",
+        "C. 27 cm²",
+        "D. 54 cm²"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "2",
+        "C",
+        "c",
+        "27"
+      ],
+      "explanation": "Nhận dạng: lưới ô vuông ghép hình chữ nhật chứa tam giác đáy trùng cạnh.\nÝ tưởng: tính diện tích lưới rồi chia đôi.\nBước 1: Diện tích cả hình chữ nhật: 6 × 9 = 54 (cm²).\nBước 2: Tam giác tô cam có đáy phủ hết cạnh đáy và đỉnh chạm cạnh trên → diện tích = 54 : 2 = 27 (cm²).\nVậy phần tô cam bằng 27 cm².",
+      "svg": "<svg width=\"350\" height=\"175\" viewBox=\"0 0 350 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"342\" height=\"167\" rx=\"14\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><rect x=\"60\" y=\"30\" width=\"220\" height=\"110\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"3.2\"/><polygon points=\"60,140 280,140 206,30\" fill=\"#FB923C\" fill-opacity=\"0.88\" stroke=\"#EA580C\" stroke-width=\"3\"/><line x1=\"133\" y1=\"30\" x2=\"133\" y2=\"140\" stroke=\"#64748B\" stroke-width=\"1.5\" stroke-dasharray=\"3 3\"/><line x1=\"206\" y1=\"30\" x2=\"206\" y2=\"140\" stroke=\"#64748B\" stroke-width=\"1.5\" stroke-dasharray=\"3 3\"/><line x1=\"60\" y1=\"85\" x2=\"280\" y2=\"85\" stroke=\"#64748B\" stroke-width=\"1.5\" stroke-dasharray=\"3 3\"/><text x=\"170\" y=\"22\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"800\" fill=\"#1E3A8A\">3 cột</text><text x=\"32\" y=\"90\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"800\" fill=\"#DC2626\">2 hàng</text></svg>",
+      "type": "mc"
+    },
+    {
+      "id": "OLYMP-G3-G3-CUR16-6",
+      "origCode": "g3-cur-16",
+      "grade": 3,
+      "exam": "OLYMPIAD_TOPICS",
+      "round": "Chuyên đề: Diện tích phần tô trong hình chữ nhật (Shaded area inside rectangles)",
+      "topic": "Hình học & Không gian / Geometry",
+      "num": 6,
+      "text": "Biết hình chữ nhật có chiều dài 12 cm và diện tích tam giác tô màu cam bên trong là 42 cm². Tìm chiều rộng của hình chữ nhật đó?\n\n🇬🇧 The rectangle has length 12 cm and the shaded triangle inside has area 42 cm². What is the width of the rectangle?",
+      "text_vi": "Biết hình chữ nhật có chiều dài 12 cm và diện tích tam giác tô màu cam bên trong là 42 cm². Tìm chiều rộng của hình chữ nhật đó?",
+      "text_en": "The rectangle has length 12 cm and the shaded triangle inside has area 42 cm². What is the width of the rectangle?",
+      "options": [
+        "A. 6 cm",
+        "B. 7 cm",
+        "C. 8 cm",
+        "D. 14 cm"
+      ],
+      "answer": "B",
+      "acceptedAnswers": [
+        "1",
+        "B",
+        "b",
+        "7"
+      ],
+      "explanation": "Nhận dạng: bài toán ngược tìm chiều rộng hình chữ nhật.\nÝ tưởng: phần tô cam bằng một nửa hình chữ nhật nên hình chữ nhật gấp đôi phần tô cam.\nBước 1: Diện tích hình chữ nhật: 42 × 2 = 84 (cm²).\nBước 2: Chiều rộng hình chữ nhật: 84 : 12 = 7 (cm).\nVậy chiều rộng là 7 cm.",
+      "svg": "<svg width=\"350\" height=\"175\" viewBox=\"0 0 350 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"342\" height=\"167\" rx=\"14\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><rect x=\"60\" y=\"30\" width=\"220\" height=\"110\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"3.2\"/><polygon points=\"60,140 280,140 140,30\" fill=\"#FB923C\" fill-opacity=\"0.88\" stroke=\"#EA580C\" stroke-width=\"3\"/><text x=\"152\" y=\"114\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"16\" font-weight=\"900\" fill=\"#7C2D12\">42 cm²</text><text x=\"170\" y=\"22\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"800\" fill=\"#1E3A8A\">12 cm</text><text x=\"32\" y=\"90\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"800\" fill=\"#DC2626\">? cm</text></svg>",
       "type": "mc"
     }
   ],
@@ -9812,6 +10316,174 @@ var OLYMPIAD_TOPICS_DB = {
       "explanation": "Nhận dạng: đếm số có chứa chữ số 6.\nÝ tưởng: chia nhóm theo chỗ của chữ số 6, rồi bớt số bị đếm hai lần.\nBước 1: 6 ở hàng chục: 60, 61, …, 69: 10 số.\nBước 2: 6 ở hàng đơn vị: 16, 26, …, 96: 9 số.\nBước 3: Số 66 có ở cả hai nhóm nên bị đếm hai lần: 10 + 9 − 1 = 18.\nVậy có 18 số.",
       "svg": null,
       "type": "mc"
+    },
+    {
+      "id": "OLYMP-G4-G4-CUR16-1",
+      "origCode": "g4-cur-16",
+      "grade": 4,
+      "exam": "OLYMPIAD_TOPICS",
+      "round": "Chuyên đề: Góc trong đa giác & Tam giác cân (Angles in polygons & triangles)",
+      "topic": "Hình học & Không gian / Geometry",
+      "num": 1,
+      "text": "Cho tam giác ABC có góc A bằng 50° và góc B bằng 65°. Tính số đo góc C?\n\n🇬🇧 In triangle ABC, angle A is 50° and angle B is 65°. Find the measure of angle C.",
+      "text_vi": "Cho tam giác ABC có góc A bằng 50° và góc B bằng 65°. Tính số đo góc C?",
+      "text_en": "In triangle ABC, angle A is 50° and angle B is 65°. Find the measure of angle C.",
+      "options": [
+        "A. 55°",
+        "B. 60°",
+        "C. 65°",
+        "D. 75°"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "2",
+        "C",
+        "c",
+        "65"
+      ],
+      "explanation": "Nhận dạng: tìm góc thứ ba trong tam giác.\nÝ tưởng: tổng ba góc của mọi tam giác luôn bằng 180°.\nBước 1: Góc C = 180° − 50° − 65° = 65°.\nVậy góc C bằng 65°.",
+      "svg": "<svg width=\"350\" height=\"172\" viewBox=\"0 0 350 172\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"342\" height=\"164\" rx=\"14\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><polygon points=\"158,34 86,134 266,134\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"3.2\"/><text x=\"158\" y=\"23\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"800\" fill=\"#1E293B\">A (50°)</text><text x=\"78\" y=\"146\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"800\" fill=\"#2563EB\">B (65°)</text><text x=\"274\" y=\"146\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#DC2626\">C (?)</text></svg>",
+      "type": "mc"
+    },
+    {
+      "id": "OLYMP-G4-G4-CUR16-2",
+      "origCode": "g4-cur-16",
+      "grade": 4,
+      "exam": "OLYMPIAD_TOPICS",
+      "round": "Chuyên đề: Góc trong đa giác & Tam giác cân (Angles in polygons & triangles)",
+      "topic": "Hình học & Không gian / Geometry",
+      "num": 2,
+      "text": "Tam giác ABC cân tại A (AB = AC) có góc ở đỉnh A bằng 40°. Tính số đo góc đáy B?\n\n🇬🇧 Isosceles triangle ABC (AB = AC) has vertex angle A = 40°. Find base angle B.",
+      "text_vi": "Tam giác ABC cân tại A (AB = AC) có góc ở đỉnh A bằng 40°. Tính số đo góc đáy B?",
+      "text_en": "Isosceles triangle ABC (AB = AC) has vertex angle A = 40°. Find base angle B.",
+      "options": [
+        "A. 40°",
+        "B. 70°",
+        "C. 80°",
+        "D. 140°"
+      ],
+      "answer": "B",
+      "acceptedAnswers": [
+        "1",
+        "B",
+        "b",
+        "70"
+      ],
+      "explanation": "Nhận dạng: tìm góc đáy của tam giác cân.\nÝ tưởng: hai góc ở đáy B và C bằng nhau.\nBước 1: Tổng hai góc đáy B + C = 180° − 40° = 140°.\nBước 2: Góc B = 140° : 2 = 70°.\nVậy góc B bằng 70°.",
+      "svg": "<svg width=\"350\" height=\"172\" viewBox=\"0 0 350 172\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"342\" height=\"164\" rx=\"14\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><polygon points=\"175,30 105,140 245,140\" fill=\"#FEF3C7\" stroke=\"#1E293B\" stroke-width=\"3.2\"/><line x1=\"134\" y1=\"81\" x2=\"146\" y2=\"88\" stroke=\"#DC2626\" stroke-width=\"3\"/><line x1=\"216\" y1=\"81\" x2=\"204\" y2=\"88\" stroke=\"#DC2626\" stroke-width=\"3\"/><text x=\"175\" y=\"21\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"800\" fill=\"#2563EB\">A (40°)</text><text x=\"68\" y=\"145\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#DC2626\">B (?)</text><text x=\"254\" y=\"145\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"800\" fill=\"#1E293B\">C</text></svg>",
+      "type": "mc"
+    },
+    {
+      "id": "OLYMP-G4-G4-CUR16-3",
+      "origCode": "g4-cur-16",
+      "grade": 4,
+      "exam": "OLYMPIAD_TOPICS",
+      "round": "Chuyên đề: Góc trong đa giác & Tam giác cân (Angles in polygons & triangles)",
+      "topic": "Hình học & Không gian / Geometry",
+      "num": 3,
+      "text": "Bằng cách kẻ các đường chéo từ một đỉnh như hình, ta chia hình ngũ giác (5 cạnh) thành các tam giác. Tính tổng tất cả các góc trong của hình ngũ giác đó?\n\n🇬🇧 A pentagon (5 sides) is split into triangles from one vertex as shown. What is the sum of its interior angles?",
+      "text_vi": "Bằng cách kẻ các đường chéo từ một đỉnh như hình, ta chia hình ngũ giác (5 cạnh) thành các tam giác. Tính tổng tất cả các góc trong của hình ngũ giác đó?",
+      "text_en": "A pentagon (5 sides) is split into triangles from one vertex as shown. What is the sum of its interior angles?",
+      "options": [
+        "A. 360°",
+        "B. 450°",
+        "C. 540°",
+        "D. 720°"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "2",
+        "C",
+        "c",
+        "540"
+      ],
+      "explanation": "Nhận dạng: tổng góc trong đa giác 5 cạnh.\nÝ tưởng: ngũ giác chia được thành 5 − 2 = 3 tam giác.\nBước 1: Tổng các góc trong: 3 × 180° = 540°.\nVậy tổng góc trong là 540°.",
+      "svg": "<svg width=\"350\" height=\"172\" viewBox=\"0 0 350 172\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"342\" height=\"164\" rx=\"14\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><polygon points=\"175,24 250,74 222,142 128,142 100,74\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"3.2\"/><line x1=\"175\" y1=\"24\" x2=\"222\" y2=\"142\" stroke=\"#F59E0B\" stroke-width=\"2.5\" stroke-dasharray=\"6 4\"/><line x1=\"175\" y1=\"24\" x2=\"128\" y2=\"142\" stroke=\"#F59E0B\" stroke-width=\"2.5\" stroke-dasharray=\"6 4\"/><text x=\"175\" y=\"162\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#1E3A8A\">Ngũ giác chia thành 3 tam giác</text></svg>",
+      "type": "mc"
+    },
+    {
+      "id": "OLYMP-G4-G4-CUR16-4",
+      "origCode": "g4-cur-16",
+      "grade": 4,
+      "exam": "OLYMPIAD_TOPICS",
+      "round": "Chuyên đề: Góc trong đa giác & Tam giác cân (Angles in polygons & triangles)",
+      "topic": "Hình học & Không gian / Geometry",
+      "num": 4,
+      "text": "Một đa giác có tổng tất cả các góc trong bằng 900°. Hỏi đa giác đó có bao nhiêu cạnh?\n\n🇬🇧 The sum of all interior angles of a polygon is 900°. How many sides does it have?",
+      "text_vi": "Một đa giác có tổng tất cả các góc trong bằng 900°. Hỏi đa giác đó có bao nhiêu cạnh?",
+      "text_en": "The sum of all interior angles of a polygon is 900°. How many sides does it have?",
+      "options": [
+        "A. 5 cạnh",
+        "B. 6 cạnh",
+        "C. 7 cạnh",
+        "D. 8 cạnh"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "2",
+        "C",
+        "c",
+        "7"
+      ],
+      "explanation": "Nhận dạng: tìm số cạnh từ tổng góc trong 900°.\nÝ tưởng: tìm số tam giác chia được rồi cộng 2.\nBước 1: Số tam giác bên trong đa giác: 900 : 180 = 5 (tam giác).\nBước 2: Số cạnh đa giác: 5 + 2 = 7 (cạnh).\nVậy đa giác có 7 cạnh.",
+      "svg": "<svg width=\"350\" height=\"172\" viewBox=\"0 0 350 172\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"342\" height=\"164\" rx=\"14\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><polygon points=\"175,20 250,45 266,104 218,142 132,142 84,104 100,45\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"3.2\"/><text x=\"175\" y=\"92\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#065F46\">Tổng góc = 900°</text><text x=\"175\" y=\"162\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#DC2626\">Đa giác có mấy cạnh?</text></svg>",
+      "type": "mc"
+    },
+    {
+      "id": "OLYMP-G4-G4-CUR16-5",
+      "origCode": "g4-cur-16",
+      "grade": 4,
+      "exam": "OLYMPIAD_TOPICS",
+      "round": "Chuyên đề: Góc trong đa giác & Tam giác cân (Angles in polygons & triangles)",
+      "topic": "Hình học & Không gian / Geometry",
+      "num": 5,
+      "text": "Kéo dài cạnh BC của tam giác ABC thành tia BD thẳng hàng như hình. Biết góc A = 45°, góc B = 75°. Hỏi góc ngoài tại đỉnh C (góc ACD) bằng bao nhiêu độ?\n\n🇬🇧 Side BC of triangle ABC is extended straight to D. Given angle A = 45° and angle B = 75°, find exterior angle ACD.",
+      "text_vi": "Kéo dài cạnh BC của tam giác ABC thành tia BD thẳng hàng như hình. Biết góc A = 45°, góc B = 75°. Hỏi góc ngoài tại đỉnh C (góc ACD) bằng bao nhiêu độ?",
+      "text_en": "Side BC of triangle ABC is extended straight to D. Given angle A = 45° and angle B = 75°, find exterior angle ACD.",
+      "options": [
+        "A. 60°",
+        "B. 105°",
+        "C. 120°",
+        "D. 135°"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "2",
+        "C",
+        "c",
+        "120"
+      ],
+      "explanation": "Nhận dạng: tính góc ngoài tạo bởi đường thẳng kéo dài (góc bẹt = 180°).\nÝ tưởng: tìm góc C bên trong trước rồi lấy 180° trừ đi.\nBước 1: Góc trong C = 180° − 45° − 75° = 60°.\nBước 2: Góc ngoài ACD kề bù với góc C → 180° − 60° = 120° (cũng bằng 45° + 75°).\nVậy góc ACD bằng 120°.",
+      "svg": "<svg width=\"350\" height=\"172\" viewBox=\"0 0 350 172\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"342\" height=\"164\" rx=\"14\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><polygon points=\"154,32 88,132 218,132\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"3.2\"/><line x1=\"218\" y1=\"132\" x2=\"310\" y2=\"132\" stroke=\"#1E293B\" stroke-width=\"3.2\"/><path d=\"M 204 106 A 28 28 0 0 1 246 132\" fill=\"none\" stroke=\"#DC2626\" stroke-width=\"3\"/><text x=\"154\" y=\"23\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#2563EB\">A (45°)</text><text x=\"80\" y=\"138\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#2563EB\">B (75°)</text><text x=\"215\" y=\"152\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#1E293B\">C</text><text x=\"255\" y=\"114\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#DC2626\">?°</text><text x=\"315\" y=\"137\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#1E293B\">D</text></svg>",
+      "type": "mc"
+    },
+    {
+      "id": "OLYMP-G4-G4-CUR16-6",
+      "origCode": "g4-cur-16",
+      "grade": 4,
+      "exam": "OLYMPIAD_TOPICS",
+      "round": "Chuyên đề: Góc trong đa giác & Tam giác cân (Angles in polygons & triangles)",
+      "topic": "Hình học & Không gian / Geometry",
+      "num": 6,
+      "text": "Ghép tam giác cân ABC (AB = AC, góc đáy B = 65°) với tam giác đều ACD (3 cạnh bằng nhau nên mỗi góc 60°) dọc theo cạnh AC. Tính góc BAD?\n\n🇬🇧 Isosceles triangle ABC (AB = AC, angle B = 65°) shares side AC with equilateral triangle ACD (each angle 60°). Find angle BAD.",
+      "text_vi": "Ghép tam giác cân ABC (AB = AC, góc đáy B = 65°) với tam giác đều ACD (3 cạnh bằng nhau nên mỗi góc 60°) dọc theo cạnh AC. Tính góc BAD?",
+      "text_en": "Isosceles triangle ABC (AB = AC, angle B = 65°) shares side AC with equilateral triangle ACD (each angle 60°). Find angle BAD.",
+      "options": [
+        "A. 105°",
+        "B. 110°",
+        "C. 115°",
+        "D. 125°"
+      ],
+      "answer": "B",
+      "acceptedAnswers": [
+        "1",
+        "B",
+        "b",
+        "110"
+      ],
+      "explanation": "Nhận dạng: cộng hai góc tại chung một đỉnh A.\nÝ tưởng: tính góc BAC trong tam giác cân rồi cộng với góc 60° của tam giác đều.\nBước 1: Trong tam giác cân ABC, góc B = góc C = 65° → góc BAC = 180° − 65° − 65° = 50°.\nBước 2: Tam giác đều ACD có góc CAD = 60°.\nBước 3: Góc BAD = 50° + 60° = 110°.\nVậy góc BAD bằng 110°.",
+      "svg": "<svg width=\"350\" height=\"172\" viewBox=\"0 0 350 172\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"342\" height=\"164\" rx=\"14\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><polygon points=\"158,34 94,136 202,136\" fill=\"#FEF3C7\" stroke=\"#1E293B\" stroke-width=\"3\"/><polygon points=\"158,34 202,136 276,74\" fill=\"#DBEAFE\" stroke=\"#1E293B\" stroke-width=\"3\"/><line x1=\"120\" y1=\"81\" x2=\"132\" y2=\"87\" stroke=\"#DC2626\" stroke-width=\"2.8\"/><line x1=\"174\" y1=\"86\" x2=\"186\" y2=\"81\" stroke=\"#DC2626\" stroke-width=\"2.8\"/><line x1=\"217\" y1=\"50\" x2=\"212\" y2=\"61\" stroke=\"#DC2626\" stroke-width=\"2.8\"/><line x1=\"240\" y1=\"101\" x2=\"248\" y2=\"111\" stroke=\"#DC2626\" stroke-width=\"2.8\"/><text x=\"158\" y=\"23\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"900\" fill=\"#DC2626\">A (góc BAD = ?)</text><text x=\"86\" y=\"142\" text-anchor=\"end\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#1E293B\">B (65°)</text><text x=\"200\" y=\"154\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#1E293B\">C</text><text x=\"284\" y=\"79\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#2563EB\">D</text></svg>",
+      "type": "mc"
     }
   ],
   "grade5": [
@@ -12167,6 +12839,174 @@ var OLYMPIAD_TOPICS_DB = {
       "explanation": "Nhận dạng: chắc chắn có hai số có tổng cho trước.\nÝ tưởng: ghép các số thành cặp có tổng đó, xui nhất mỗi cặp chỉ lấy 1 số.\nBước 1: Các cặp có tổng 11: (1, 10), (2, 9), …, (5, 6);\ncó 10 : 2 = 5 cặp.\nBước 2: Xui nhất mỗi cặp lấy 1 quả: 5 quả, chưa có hai quả tổng 11.\nBước 3: Lấy thêm 1 quả: 5 + 1 = 6.\nVậy cần 6 quả.",
       "svg": "<svg width=\"212\" height=\"100\" viewBox=\"0 0 386 182\" xmlns=\"http://www.w3.org/2000/svg\" data-qz=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1B1F3B\" stroke=\"#1B1F3B\" stroke-width=\"0\"><rect x=\"2\" y=\"2\" width=\"382\" height=\"178\" rx=\"22\" fill=\"#FFF9EC\" stroke=\"#F1E2BF\" stroke-width=\"3\"/><rect x=\"70\" y=\"16\" width=\"44\" height=\"44\" rx=\"9\" fill=\"#fff\" stroke-width=\"3\"/><text x=\"92\" y=\"46\" font-size=\"24\">1</text><rect x=\"120\" y=\"16\" width=\"44\" height=\"44\" rx=\"9\" fill=\"#fff\" stroke-width=\"3\"/><text x=\"142\" y=\"46\" font-size=\"24\">2</text><rect x=\"170\" y=\"16\" width=\"44\" height=\"44\" rx=\"9\" fill=\"#fff\" stroke-width=\"3\"/><text x=\"192\" y=\"46\" font-size=\"24\">3</text><circle cx=\"226\" cy=\"38\" r=\"5\" fill=\"#8C93A8\"/><circle cx=\"240\" cy=\"38\" r=\"5\" fill=\"#8C93A8\"/><circle cx=\"254\" cy=\"38\" r=\"5\" fill=\"#8C93A8\"/><rect x=\"266\" y=\"16\" width=\"50\" height=\"44\" rx=\"9\" fill=\"#fff\" stroke-width=\"3\"/><text x=\"291\" y=\"46\" font-size=\"24\">10</text><text x=\"123\" y=\"97\" font-size=\"22\">chắc chắn có 2 số</text><rect x=\"235\" y=\"72\" width=\"135\" height=\"34\" rx=\"17\" fill=\"#fff\" stroke-width=\"3\"/><text x=\"303\" y=\"97\" font-size=\"22\" fill=\"#8E7CF0\">tổng = 11</text><text x=\"134\" y=\"150\" font-size=\"24\">lấy</text><rect x=\"162\" y=\"118\" width=\"66\" height=\"48\" rx=\"16\" fill=\"#FFF4DE\" stroke-width=\"4\" stroke-dasharray=\"10 7\"/><text x=\"195\" y=\"153\" font-size=\"32\" fill=\"#8E7CF0\">?</text><text x=\"254\" y=\"150\" font-size=\"22\">quả</text></svg>",
       "type": "mc"
+    },
+    {
+      "id": "OLYMP-G5-G5-CUR16-1",
+      "origCode": "g5-cur-16",
+      "grade": 5,
+      "exam": "OLYMPIAD_TOPICS",
+      "round": "Chuyên đề: Mặt khuất xúc xắc tùy biến & Hình khai triển (Custom dice & cube nets)",
+      "topic": "Tổ hợp, Đếm & Suy luận / Combinatorics",
+      "num": 1,
+      "text": "Quan sát hình khai triển hình lập phương gồm các số từ 1 đến 6 như hình. Khi gấp thành khối lập phương, mặt nào nằm ĐỐI DIỆN với mặt số 1?\n\n🇬🇧 Observe the cube net numbered 1 to 6. When folded into a cube, which face is OPPOSITE to face 1?",
+      "text_vi": "Quan sát hình khai triển hình lập phương gồm các số từ 1 đến 6 như hình. Khi gấp thành khối lập phương, mặt nào nằm ĐỐI DIỆN với mặt số 1?",
+      "text_en": "Observe the cube net numbered 1 to 6. When folded into a cube, which face is OPPOSITE to face 1?",
+      "options": [
+        "A. Mặt 2",
+        "B. Mặt 3",
+        "C. Mặt 4",
+        "D. Mặt 6"
+      ],
+      "answer": "B",
+      "acceptedAnswers": [
+        "1",
+        "B",
+        "b",
+        "3"
+      ],
+      "explanation": "Nhận dạng: tìm mặt đối diện từ lưới chữ thập 2D.\nÝ tưởng: trên cùng một dải thẳng, hai mặt cách nhau đúng 1 ô sẽ đối diện nhau.\nBước 1: Hàng ngang có 4 ô [1, 2, 3, 4].\nBước 2: Mặt 1 cách mặt 3 đúng một ô (ở giữa là mặt 2) → mặt 1 đối diện mặt 3.\nVậy mặt đối diện với 1 là mặt 3.",
+      "svg": "<svg width=\"380\" height=\"168\" viewBox=\"0 0 380 168\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"372\" height=\"160\" rx=\"14\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><rect x=\"22\" y=\"64\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"39.0\" y=\"86.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">1</text><rect x=\"56\" y=\"64\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"73.0\" y=\"86.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">2</text><rect x=\"90\" y=\"64\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"107.0\" y=\"86.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">3</text><rect x=\"124\" y=\"64\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"141.0\" y=\"86.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">4</text><rect x=\"56\" y=\"30\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"73.0\" y=\"52.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">5</text><rect x=\"56\" y=\"98\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"73.0\" y=\"120.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">6</text><rect x=\"195\" y=\"45\" width=\"160\" height=\"80\" rx=\"12\" fill=\"#F8FAFC\" stroke=\"#94A3B8\" stroke-width=\"2\"/><text x=\"275\" y=\"90\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"800\" fill=\"#1E3A8A\">Mặt đối diện 1?</text></svg>",
+      "type": "mc"
+    },
+    {
+      "id": "OLYMP-G5-G5-CUR16-2",
+      "origCode": "g5-cur-16",
+      "grade": 5,
+      "exam": "OLYMPIAD_TOPICS",
+      "round": "Chuyên đề: Mặt khuất xúc xắc tùy biến & Hình khai triển (Custom dice & cube nets)",
+      "topic": "Tổ hợp, Đếm & Suy luận / Combinatorics",
+      "num": 2,
+      "text": "Gấp lưới hình chữ thập trên hình thành một quân xúc xắc tùy biến. Khi đặt con xúc xắc lên bàn sao cho mặt trên cùng là số 6, hỏi mặt úp xuống bàn là số nào?\n\n🇬🇧 Fold the net into a custom die and place it on a table with face 6 on top. What number is on the bottom face?",
+      "text_vi": "Gấp lưới hình chữ thập trên hình thành một quân xúc xắc tùy biến. Khi đặt con xúc xắc lên bàn sao cho mặt trên cùng là số 6, hỏi mặt úp xuống bàn là số nào?",
+      "text_en": "Fold the net into a custom die and place it on a table with face 6 on top. What number is on the bottom face?",
+      "options": [
+        "A. 1",
+        "B. 2",
+        "C. 4",
+        "D. 5"
+      ],
+      "answer": "B",
+      "acceptedAnswers": [
+        "1",
+        "B",
+        "b",
+        "2"
+      ],
+      "explanation": "Nhận dạng: mặt đối diện mặt trên chính là mặt đáy úp bàn.\nÝ tưởng: hàng ngang [6, 4, 2, 5].\nBước 1: Mặt 6 cách mặt 2 đúng 1 ô (ô 4 nằm giữa) nên mặt 6 đối diện mặt 2.\nVậy mặt úp xuống bàn là số 2.",
+      "svg": "<svg width=\"380\" height=\"168\" viewBox=\"0 0 380 168\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"372\" height=\"160\" rx=\"14\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><rect x=\"22\" y=\"64\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"39.0\" y=\"86.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">6</text><rect x=\"56\" y=\"64\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"73.0\" y=\"86.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">4</text><rect x=\"90\" y=\"64\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"107.0\" y=\"86.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">2</text><rect x=\"124\" y=\"64\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"141.0\" y=\"86.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">5</text><rect x=\"56\" y=\"30\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"73.0\" y=\"52.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">1</text><rect x=\"56\" y=\"98\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"73.0\" y=\"120.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">3</text><text x=\"237\" y=\"52\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#DC2626\">Mặt trên xúc xắc:</text><polygon points=\"210,86 236,72 262,86 236,100\" fill=\"#FDE68A\" stroke=\"#D97706\" stroke-width=\"2.2\"/><polygon points=\"210,86 236,100 236,128 210,114\" fill=\"#FFFBEB\" stroke=\"#D97706\" stroke-width=\"2.2\"/><polygon points=\"236,100 262,86 262,114 236,128\" fill=\"#FCD34D\" stroke=\"#D97706\" stroke-width=\"2.2\"/><text x=\"236\" y=\"91\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#1E3A8A\">6</text></svg>",
+      "type": "mc"
+    },
+    {
+      "id": "OLYMP-G5-G5-CUR16-3",
+      "origCode": "g5-cur-16",
+      "grade": 5,
+      "exam": "OLYMPIAD_TOPICS",
+      "round": "Chuyên đề: Mặt khuất xúc xắc tùy biến & Hình khai triển (Custom dice & cube nets)",
+      "topic": "Tổ hợp, Đếm & Suy luận / Combinatorics",
+      "num": 3,
+      "text": "Hai quân xúc xắc giống hệt nhau đều được gấp từ lưới khai triển như hình (chú ý: không phải xúc xắc tổng 7!). Đặt chúng lên bàn với mặt trên lần lượt là 2 và 4. Tính tổng các số ở hai mặt úp xuống bàn?\n\n🇬🇧 Two identical custom dice folded from the net below sit on a table showing 2 and 4 on top. Find the sum of the two hidden bottom faces.",
+      "text_vi": "Hai quân xúc xắc giống hệt nhau đều được gấp từ lưới khai triển như hình (chú ý: không phải xúc xắc tổng 7!). Đặt chúng lên bàn với mặt trên lần lượt là 2 và 4. Tính tổng các số ở hai mặt úp xuống bàn?",
+      "text_en": "Two identical custom dice folded from the net below sit on a table showing 2 and 4 on top. Find the sum of the two hidden bottom faces.",
+      "options": [
+        "A. 4",
+        "B. 6",
+        "C. 8",
+        "D. 10"
+      ],
+      "answer": "A",
+      "acceptedAnswers": [
+        "0",
+        "A",
+        "a",
+        "4"
+      ],
+      "explanation": "Nhận dạng: bẫy tổng 7 kinh điển! Nếu lấy (7−2) + (7−4) = 8 là sai ngay.\nÝ tưởng: xác định 3 cặp mặt đối diện trực tiếp từ lưới [2, 6, 3, 5] và hai tai 4, 1.\nBước 1: Trên hàng ngang, 2 đối diện 3 (và 6 đối diện 5).\nBước 2: Hai tai trên/dưới đối diện nhau nên 4 đối diện 1.\nBước 3: Mặt đáy của hai viên là 3 và 1 → tổng là 3 + 1 = 4.\nVậy tổng hai mặt úp là 4.",
+      "svg": "<svg width=\"380\" height=\"168\" viewBox=\"0 0 380 168\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"372\" height=\"160\" rx=\"14\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><rect x=\"22\" y=\"64\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"39.0\" y=\"86.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">2</text><rect x=\"56\" y=\"64\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"73.0\" y=\"86.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">6</text><rect x=\"90\" y=\"64\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"107.0\" y=\"86.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">3</text><rect x=\"124\" y=\"64\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"141.0\" y=\"86.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">5</text><rect x=\"56\" y=\"30\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"73.0\" y=\"52.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">4</text><rect x=\"56\" y=\"98\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"73.0\" y=\"120.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">1</text><text x=\"266\" y=\"52\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#DC2626\">Mặt trên xúc xắc:</text><polygon points=\"210,86 236,72 262,86 236,100\" fill=\"#FDE68A\" stroke=\"#D97706\" stroke-width=\"2.2\"/><polygon points=\"210,86 236,100 236,128 210,114\" fill=\"#FFFBEB\" stroke=\"#D97706\" stroke-width=\"2.2\"/><polygon points=\"236,100 262,86 262,114 236,128\" fill=\"#FCD34D\" stroke=\"#D97706\" stroke-width=\"2.2\"/><text x=\"236\" y=\"91\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#1E3A8A\">2</text><polygon points=\"268,86 294,72 320,86 294,100\" fill=\"#FDE68A\" stroke=\"#D97706\" stroke-width=\"2.2\"/><polygon points=\"268,86 294,100 294,128 268,114\" fill=\"#FFFBEB\" stroke=\"#D97706\" stroke-width=\"2.2\"/><polygon points=\"294,100 320,86 320,114 294,128\" fill=\"#FCD34D\" stroke=\"#D97706\" stroke-width=\"2.2\"/><text x=\"294\" y=\"91\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#1E3A8A\">4</text></svg>",
+      "type": "mc"
+    },
+    {
+      "id": "OLYMP-G5-G5-CUR16-4",
+      "origCode": "g5-cur-16",
+      "grade": 5,
+      "exam": "OLYMPIAD_TOPICS",
+      "round": "Chuyên đề: Mặt khuất xúc xắc tùy biến & Hình khai triển (Custom dice & cube nets)",
+      "topic": "Tổ hợp, Đếm & Suy luận / Combinatorics",
+      "num": 4,
+      "text": "Một hộp lập phương 6 mặt tô 6 màu được trải ra thành lưới hình chữ thập như hình (hàng ngang: Đỏ – Xanh – Vàng – Tím; trên/dưới ô Xanh là Cam và Trắng). Khi gấp thành hộp, mặt màu nào ĐỐI DIỆN với mặt Tím?\n\n🇬🇧 A cube net has 6 colored squares as shown. When folded into a cube, which color is opposite to Purple (Tím)?",
+      "text_vi": "Một hộp lập phương 6 mặt tô 6 màu được trải ra thành lưới hình chữ thập như hình (hàng ngang: Đỏ – Xanh – Vàng – Tím; trên/dưới ô Xanh là Cam và Trắng). Khi gấp thành hộp, mặt màu nào ĐỐI DIỆN với mặt Tím?",
+      "text_en": "A cube net has 6 colored squares as shown. When folded into a cube, which color is opposite to Purple (Tím)?",
+      "options": [
+        "A. Đỏ",
+        "B. Cam",
+        "C. Xanh",
+        "D. Trắng"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "2",
+        "C",
+        "c",
+        "Xanh"
+      ],
+      "explanation": "Nhận dạng: lưới chữ thập dùng tên màu.\nÝ tưởng: hàng ngang [Đỏ, Xanh, Vàng, Tím] có 2 cặp cách 1 ô.\nBước 1: Đỏ đối diện Vàng; Xanh đối diện Tím.\nVậy mặt đối diện với Tím là Xanh.",
+      "svg": "<svg width=\"380\" height=\"168\" viewBox=\"0 0 380 168\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"372\" height=\"160\" rx=\"14\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><rect x=\"22\" y=\"64\" width=\"34\" height=\"34\" fill=\"#FCA5A5\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"39.0\" y=\"86.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">Đỏ</text><rect x=\"56\" y=\"64\" width=\"34\" height=\"34\" fill=\"#93C5FD\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"73.0\" y=\"86.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"10.5\" font-weight=\"900\" fill=\"#0F172A\">Xanh</text><rect x=\"90\" y=\"64\" width=\"34\" height=\"34\" fill=\"#FDE047\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"107.0\" y=\"86.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"10.5\" font-weight=\"900\" fill=\"#0F172A\">Vàng</text><rect x=\"124\" y=\"64\" width=\"34\" height=\"34\" fill=\"#D8B4FE\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"141.0\" y=\"86.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"10.5\" font-weight=\"900\" fill=\"#0F172A\">Tím</text><rect x=\"56\" y=\"30\" width=\"34\" height=\"34\" fill=\"#FDBA74\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"73.0\" y=\"52.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"10.5\" font-weight=\"900\" fill=\"#0F172A\">Cam</text><rect x=\"56\" y=\"98\" width=\"34\" height=\"34\" fill=\"#FFFFFF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"73.0\" y=\"120.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"10.5\" font-weight=\"900\" fill=\"#0F172A\">Trắng</text><rect x=\"195\" y=\"45\" width=\"160\" height=\"80\" rx=\"12\" fill=\"#F8FAFC\" stroke=\"#94A3B8\" stroke-width=\"2\"/><text x=\"275\" y=\"90\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"800\" fill=\"#1E3A8A\">Đối diện Tím?</text></svg>",
+      "type": "mc"
+    },
+    {
+      "id": "OLYMP-G5-G5-CUR16-5",
+      "origCode": "g5-cur-16",
+      "grade": 5,
+      "exam": "OLYMPIAD_TOPICS",
+      "round": "Chuyên đề: Mặt khuất xúc xắc tùy biến & Hình khai triển (Custom dice & cube nets)",
+      "topic": "Tổ hợp, Đếm & Suy luận / Combinatorics",
+      "num": 5,
+      "text": "Gấp lưới khai triển [5, 1, 4, 2] (hai tai 3 và 6) thành 3 quân xúc xắc giống hệt nhau rồi đặt lên bàn sao cho 3 mặt ngửa lên trên là 5, 5 và 3. Hỏi tổng số trên 3 mặt úp chạm bàn bằng bao nhiêu?\n\n🇬🇧 Three identical dice folded from the shown net sit on a table with top faces 5, 5, and 3. Find the sum of the 3 bottom faces touching the table.",
+      "text_vi": "Gấp lưới khai triển [5, 1, 4, 2] (hai tai 3 và 6) thành 3 quân xúc xắc giống hệt nhau rồi đặt lên bàn sao cho 3 mặt ngửa lên trên là 5, 5 và 3. Hỏi tổng số trên 3 mặt úp chạm bàn bằng bao nhiêu?",
+      "text_en": "Three identical dice folded from the shown net sit on a table with top faces 5, 5, and 3. Find the sum of the 3 bottom faces touching the table.",
+      "options": [
+        "A. 8",
+        "B. 11",
+        "C. 14",
+        "D. 15"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "2",
+        "C",
+        "c",
+        "14"
+      ],
+      "explanation": "Nhận dạng: suy ra các cặp mặt đối diện rồi cộng nhiều viên giống nhau.\nÝ tưởng: chú ý không dùng quy tắc tổng 7 (nếu nhầm 2 + 2 + 4 = 8 sẽ rơi vào bẫy A!).\nBước 1: Theo lưới khai triển, 5 đối diện 4 (cách 1 ô), 1 đối diện 2, và 3 đối diện 6.\nBước 2: Vậy mặt úp dưới 5 là 4; mặt úp dưới 3 là 6.\nBước 3: Tổng 3 mặt đáy = 4 + 4 + 6 = 14.\nVậy tổng 3 mặt úp là 14.",
+      "svg": "<svg width=\"380\" height=\"168\" viewBox=\"0 0 380 168\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"372\" height=\"160\" rx=\"14\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><rect x=\"22\" y=\"64\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"39.0\" y=\"86.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">5</text><rect x=\"56\" y=\"64\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"73.0\" y=\"86.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">1</text><rect x=\"90\" y=\"64\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"107.0\" y=\"86.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">4</text><rect x=\"124\" y=\"64\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"141.0\" y=\"86.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">2</text><rect x=\"56\" y=\"30\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"73.0\" y=\"52.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">3</text><rect x=\"56\" y=\"98\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"73.0\" y=\"120.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">6</text><text x=\"270\" y=\"52\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#DC2626\">Mặt trên xúc xắc:</text><polygon points=\"185,86 211,72 237,86 211,100\" fill=\"#FDE68A\" stroke=\"#D97706\" stroke-width=\"2.2\"/><polygon points=\"185,86 211,100 211,128 185,114\" fill=\"#FFFBEB\" stroke=\"#D97706\" stroke-width=\"2.2\"/><polygon points=\"211,100 237,86 237,114 211,128\" fill=\"#FCD34D\" stroke=\"#D97706\" stroke-width=\"2.2\"/><text x=\"211\" y=\"91\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#1E3A8A\">5</text><polygon points=\"243,86 269,72 295,86 269,100\" fill=\"#FDE68A\" stroke=\"#D97706\" stroke-width=\"2.2\"/><polygon points=\"243,86 269,100 269,128 243,114\" fill=\"#FFFBEB\" stroke=\"#D97706\" stroke-width=\"2.2\"/><polygon points=\"269,100 295,86 295,114 269,128\" fill=\"#FCD34D\" stroke=\"#D97706\" stroke-width=\"2.2\"/><text x=\"269\" y=\"91\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#1E3A8A\">5</text><polygon points=\"301,86 327,72 353,86 327,100\" fill=\"#FDE68A\" stroke=\"#D97706\" stroke-width=\"2.2\"/><polygon points=\"301,86 327,100 327,128 301,114\" fill=\"#FFFBEB\" stroke=\"#D97706\" stroke-width=\"2.2\"/><polygon points=\"327,100 353,86 353,114 327,128\" fill=\"#FCD34D\" stroke=\"#D97706\" stroke-width=\"2.2\"/><text x=\"327\" y=\"91\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#1E3A8A\">3</text></svg>",
+      "type": "mc"
+    },
+    {
+      "id": "OLYMP-G5-G5-CUR16-6",
+      "origCode": "g5-cur-16",
+      "grade": 5,
+      "exam": "OLYMPIAD_TOPICS",
+      "round": "Chuyên đề: Mặt khuất xúc xắc tùy biến & Hình khai triển (Custom dice & cube nets)",
+      "topic": "Tổ hợp, Đếm & Suy luận / Combinatorics",
+      "num": 6,
+      "text": "Quan sát hình khai triển dạng bậc thang (chữ Z) gồm các số từ 1 đến 6 như hình. Khi gấp thành khối lập phương hoàn chỉnh, mặt đối diện với mặt số 1 là mặt số mấy?\n\n🇬🇧 Observe the staircase cube net numbered 1 to 6. When folded into a cube, which face is opposite to face 1?",
+      "text_vi": "Quan sát hình khai triển dạng bậc thang (chữ Z) gồm các số từ 1 đến 6 như hình. Khi gấp thành khối lập phương hoàn chỉnh, mặt đối diện với mặt số 1 là mặt số mấy?",
+      "text_en": "Observe the staircase cube net numbered 1 to 6. When folded into a cube, which face is opposite to face 1?",
+      "options": [
+        "A. 3",
+        "B. 4",
+        "C. 5",
+        "D. 6"
+      ],
+      "answer": "B",
+      "acceptedAnswers": [
+        "1",
+        "B",
+        "b",
+        "4"
+      ],
+      "explanation": "Nhận dạng: hình khai triển dạng bậc thang không phải hình chữ thập quen thuộc.\nÝ tưởng: chọn ô 3 làm đáy ở giữa và gập các ô xung quanh dựng lên.\nBước 1: Giữ 3 ở đáy: ô 2 gập lên thành vách Bắc, ô 4 gập lên thành vách Đông.\nBước 2: Ô 1 nối bên trái ô 2 gập vòng sang vách Tây — đối diện thẳng với vách Đông (ô 4).\n(Ô 5 thành vách Nam đối diện 2, và ô 6 úp lên nắp trên đối diện 3).\nVậy mặt đối diện với 1 là mặt 4.",
+      "svg": "<svg width=\"380\" height=\"168\" viewBox=\"0 0 380 168\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"372\" height=\"160\" rx=\"14\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><rect x=\"22\" y=\"30\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"39.0\" y=\"52.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">1</text><rect x=\"56\" y=\"30\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"73.0\" y=\"52.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">2</text><rect x=\"56\" y=\"64\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"73.0\" y=\"86.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">3</text><rect x=\"90\" y=\"64\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"107.0\" y=\"86.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">4</text><rect x=\"90\" y=\"98\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"107.0\" y=\"120.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">5</text><rect x=\"124\" y=\"98\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"141.0\" y=\"120.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">6</text><rect x=\"195\" y=\"45\" width=\"160\" height=\"80\" rx=\"12\" fill=\"#F8FAFC\" stroke=\"#94A3B8\" stroke-width=\"2\"/><text x=\"275\" y=\"90\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"800\" fill=\"#1E3A8A\">Bậc thang: 1 ↔ ?</text></svg>",
+      "type": "mc"
     }
   ]
 };
@@ -12790,6 +13630,22 @@ var OLYMPIAD_LESSONS_DB = {
           "svg": "<svg width=\"249\" height=\"89\" viewBox=\"0 0 453 161\" xmlns=\"http://www.w3.org/2000/svg\" data-qz=\"1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" font-weight=\"800\" text-anchor=\"middle\" fill=\"#1B1F3B\" stroke=\"#1B1F3B\" stroke-width=\"0\"><rect x=\"2\" y=\"2\" width=\"449\" height=\"157\" rx=\"22\" fill=\"#FFF9EC\" stroke=\"#F1E2BF\" stroke-width=\"3\"/><defs><g id=\"qz-nte\"><rect x=\"-31\" y=\"-18\" width=\"61\" height=\"36\" rx=\"3\" fill=\"#9EDCAB\" stroke-width=\"4\"/><rect x=\"-24\" y=\"-11\" width=\"49\" height=\"23\" rx=\"3\" fill=\"none\" stroke-width=\"3\"/><circle cx=\"0\" cy=\"0\" r=\"8\" fill=\"#3DBE6B\" stroke-width=\"3\"/><circle cx=\"-18\" cy=\"0\" r=\"3\" fill=\"#3DBE6B\"/><circle cx=\"18\" cy=\"0\" r=\"3\" fill=\"#3DBE6B\"/></g><g id=\"qz-tmers\"><g fill=\"#1B1F3B\" stroke-width=\"0\"><path d=\"M-26 2L-6 -18L26 -2L6 18Z\" fill=\"#fff\" stroke-width=\"4\"/><path d=\"M-26 2L-6 -18L4 -13L-16 7Z\" fill=\"#5B9BFF\" stroke-width=\"3\"/><ellipse cx=\"0\" cy=\"5\" rx=\"3\" ry=\"2\" fill=\"#FFB3C8\"/><ellipse cx=\"16\" cy=\"5\" rx=\"3\" ry=\"2\" fill=\"#FFB3C8\"/><circle cx=\"4\" cy=\"0\" r=\"3\"/><circle cx=\"12\" cy=\"0\" r=\"3\"/><path d=\"M4 5Q8 9 12 5\" fill=\"none\" stroke-width=\"3\"/></g></g></defs><use href=\"#qz-nte\" transform=\"translate(76 64) scale(1.3)\"/><rect x=\"20\" y=\"96\" width=\"112\" height=\"37\" rx=\"19\" fill=\"#9EDCAB\" stroke-width=\"3\"/><text x=\"76\" y=\"122\" font-size=\"22\">6 nghìn</text><path d=\"M146 64 L204 64 M191 54 L204 64 L191 74\" fill=\"none\" stroke=\"#5B9BFF\" stroke-width=\"5\"/><text x=\"175\" y=\"47\" font-size=\"22\" fill=\"#8E7CF0\">mua</text><use href=\"#qz-tmers\" transform=\"translate(269 64) scale(0.9)\"/><rect x=\"218\" y=\"102\" width=\"102\" height=\"34\" rx=\"17\" fill=\"#FFCF33\" stroke-width=\"3\"/><text x=\"269\" y=\"126\" font-size=\"20\">2 nghìn</text><text x=\"381\" y=\"72\" font-size=\"22\" fill=\"#8E7CF0\">mua được</text><rect x=\"348\" y=\"85\" width=\"66\" height=\"56\" rx=\"16\" fill=\"#FFF4DE\" stroke-width=\"4\" stroke-dasharray=\"10 7\"/><text x=\"381\" y=\"125\" font-size=\"35\" fill=\"#8E7CF0\">?</text></svg>"
         }
       ]
+    },
+    "g1-cur-16": {
+      "code": "g1-cur-16",
+      "title": "Đồng hồ & hình soi gương",
+      "title_en": "Mirror clocks & figures",
+      "area": "log",
+      "areaName": "Tư duy logic / Logical thinking",
+      "intro": "Khi nhìn vào gương phẳng đứng, mọi thứ bị đảo ngược Trái ↔ Phải (còn Trên ↔ Dưới giữ nguyên). Với đồng hồ chỉ có vạch giờ không ghi số, ta dùng mẹo lấy 12 giờ trừ đi giờ nhìn thấy trong gương!",
+      "steps": [
+        {
+          "heading": "Mẹo đồng hồ soi gương siêu nhanh",
+          "content": "Nhận dạng: cho giờ nhìn thấy trong gương, hỏi giờ thật ngoài đời (hoặc ngược lại).\nÝ tưởng: hai kim đối xứng qua trục thẳng đứng 12–6.\nBước 1: Với giờ tròn (kim phút ở 12), lấy 12 − giờ trong gương (ví dụ gương chỉ 3 giờ → ngoài đời là 12 − 3 = 9 giờ).\nBước 2: Với giờ rưỡi (ví dụ 8 giờ 30 phút), kim phút vẫn ở đáy (số 6), lấy 11 giờ 60 phút − giờ trong gương = 3 giờ 30 phút!",
+          "svg": "<svg width=\"390\" height=\"184\" viewBox=\"0 0 390 184\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"382\" height=\"176\" rx=\"16\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><circle cx=\"105\" cy=\"85\" r=\"66\" fill=\"#FFFFFF\" stroke=\"#1E3A8A\" stroke-width=\"4\"/><line x1=\"105.0\" y1=\"29.0\" x2=\"105.0\" y2=\"22.0\" stroke=\"#1E293B\" stroke-width=\"3.5\"/><line x1=\"133.0\" y1=\"36.5\" x2=\"136.5\" y2=\"30.4\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"153.5\" y1=\"57.0\" x2=\"159.6\" y2=\"53.5\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"161.0\" y1=\"85.0\" x2=\"168.0\" y2=\"85.0\" stroke=\"#1E293B\" stroke-width=\"3.5\"/><line x1=\"153.5\" y1=\"113.0\" x2=\"159.6\" y2=\"116.5\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"133.0\" y1=\"133.5\" x2=\"136.5\" y2=\"139.6\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"105.0\" y1=\"141.0\" x2=\"105.0\" y2=\"148.0\" stroke=\"#1E293B\" stroke-width=\"3.5\"/><line x1=\"77.0\" y1=\"133.5\" x2=\"73.5\" y2=\"139.6\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"56.5\" y1=\"113.0\" x2=\"50.4\" y2=\"116.5\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"49.0\" y1=\"85.0\" x2=\"42.0\" y2=\"85.0\" stroke=\"#1E293B\" stroke-width=\"3.5\"/><line x1=\"56.5\" y1=\"57.0\" x2=\"50.4\" y2=\"53.5\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"77.0\" y1=\"36.5\" x2=\"73.5\" y2=\"30.4\" stroke=\"#1E293B\" stroke-width=\"2\"/><line x1=\"105\" y1=\"85\" x2=\"139.0\" y2=\"85.0\" stroke=\"#1E3A8A\" stroke-width=\"5.5\" stroke-linecap=\"round\"/><line x1=\"105\" y1=\"85\" x2=\"105.0\" y2=\"37.0\" stroke=\"#F59E0B\" stroke-width=\"3.8\" stroke-linecap=\"round\"/><circle cx=\"105\" cy=\"85\" r=\"5.5\" fill=\"#1E293B\"/><text x=\"105\" y=\"168\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#0F172A\">Trong gương: 3 giờ</text><line x1=\"205\" y1=\"15\" x2=\"205\" y2=\"155\" stroke=\"#DC2626\" stroke-width=\"3\" stroke-dasharray=\"7 5\"/><text x=\"205\" y=\"172\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#DC2626\">Gương</text><circle cx=\"295\" cy=\"85\" r=\"56\" fill=\"#F8FAFC\" stroke=\"#94A3B8\" stroke-width=\"3\" stroke-dasharray=\"6 4\"/><text x=\"295\" y=\"96\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"36\" font-weight=\"900\" fill=\"#1E3A8A\">?</text><text x=\"295\" y=\"162\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#475569\">Ngoài đời</text></svg>"
+        }
+      ],
+      "tip": "Giờ tròn: lấy 12 trừ số giờ. Có 30 phút: lấy 11 giờ 60 phút trừ đi giờ trong gương!"
     }
   },
   "grade2": {
@@ -13385,6 +14241,22 @@ var OLYMPIAD_LESSONS_DB = {
           "svg": null
         }
       ]
+    },
+    "g2-cur-16": {
+      "code": "g2-cur-16",
+      "title": "Đường thẳng cắt hình tròn & Bánh pizza",
+      "title_en": "Cutting circles & shapes",
+      "area": "geo",
+      "areaName": "Hình học & Không gian / Geometry",
+      "intro": "Để cắt một chiếc bánh tròn thành nhiều miếng nhất bằng các nhát cắt thẳng, mỗi nhát cắt mới cần cắt ngang qua tất cả các nhát cắt trước đó (không đi qua chung một giao điểm cũ).",
+      "steps": [
+        {
+          "heading": "Công thức cộng dồn từ 1",
+          "content": "Ban đầu chưa cắt chiếc bánh có 1 miếng.\nNhát 1 tạo thêm 1 miếng (1 + 1 = 2).\nNhát 2 cắt qua 1 đường cũ → thêm 2 miếng (2 + 2 = 4).\nNhát 3 cắt qua 2 đường cũ → thêm 3 miếng (4 + 3 = 7).\nVậy với n nhát cắt, số miếng nhiều nhất là: 1 + 1 + 2 + 3 + ... + n!",
+          "svg": "<svg width=\"360\" height=\"174\" viewBox=\"0 0 360 174\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"352\" height=\"166\" rx=\"14\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><circle cx=\"110\" cy=\"87\" r=\"64\" fill=\"#FDE68A\" stroke=\"#D97706\" stroke-width=\"4\"/><line x1=\"45\" y1=\"70\" x2=\"175\" y2=\"70\" stroke=\"#1E3A8A\" stroke-width=\"3.2\"/><line x1=\"70\" y1=\"28\" x2=\"150\" y2=\"152\" stroke=\"#1E3A8A\" stroke-width=\"3.2\"/><line x1=\"150\" y1=\"28\" x2=\"70\" y2=\"152\" stroke=\"#1E3A8A\" stroke-width=\"3.2\"/><rect x=\"200\" y=\"44\" width=\"140\" height=\"86\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#3B82F6\" stroke-width=\"2\"/><text x=\"270\" y=\"80\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"900\" fill=\"#1E3A8A\">3 nhát cắt</text><text x=\"270\" y=\"108\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#DC2626\">Tối đa = ? miếng</text></svg>"
+        }
+      ],
+      "tip": "Cẩn thận bẫy lấy số nhát cắt nhân đôi (cắt qua tâm)! Chỉ cần cộng dồn 1 + 1 + 2 + 3 + ..."
     }
   },
   "grade3": {
@@ -14146,6 +15018,22 @@ var OLYMPIAD_LESSONS_DB = {
           "svg": null
         }
       ]
+    },
+    "g3-cur-16": {
+      "code": "g3-cur-16",
+      "title": "Diện tích phần tô trong hình chữ nhật",
+      "title_en": "Shaded area inside rectangles",
+      "area": "geo",
+      "areaName": "Hình học & Không gian / Geometry",
+      "intro": "Không cần công thức diện tích tam giác của lớp lớn! Nếu một hình tô màu nằm trong hình chữ nhật có đáy trùng một cạnh và đỉnh chạm cạnh đối diện, hãy kẻ đường chia ngang từ đỉnh đó để thấy phần tô màu luôn bằng đúng MỘT NỬA hình chữ nhật!",
+      "steps": [
+        {
+          "heading": "Chia đôi không cần công thức tam giác",
+          "content": "Nhận dạng: hình tam giác nằm trọn trong hình chữ nhật dài 12 cm, rộng 6 cm.\nÝ tưởng: kẻ nét đứt từ đỉnh bên trái chia thành hai hình chữ nhật nhỏ trên và dưới.\nBước 1: Mỗi nửa hình chữ nhật nhỏ đều có phần tô cam bằng đúng một nửa diện tích của nó.\nBước 2: Tổng phần tô cam = (12 × 6) : 2 = 36 cm².",
+          "svg": "<svg width=\"350\" height=\"175\" viewBox=\"0 0 350 175\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"342\" height=\"167\" rx=\"14\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><rect x=\"60\" y=\"30\" width=\"220\" height=\"110\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"3.2\"/><polygon points=\"60,65 280,30 280,140\" fill=\"#FB923C\" fill-opacity=\"0.88\" stroke=\"#EA580C\" stroke-width=\"3\"/><line x1=\"60\" y1=\"65\" x2=\"280\" y2=\"65\" stroke=\"#1E3A8A\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\"/><text x=\"170\" y=\"22\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"800\" fill=\"#1E3A8A\">12 cm</text><text x=\"32\" y=\"90\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"800\" fill=\"#DC2626\">6 cm</text></svg>"
+        }
+      ],
+      "tip": "Thấy đỉnh chạm cạnh đối diện và đáy trùng trọn 1 cạnh → Cứ lấy Diện tích hình chữ nhật chia đôi!"
     }
   },
   "grade4": {
@@ -14931,6 +15819,22 @@ var OLYMPIAD_LESSONS_DB = {
           "svg": null
         }
       ]
+    },
+    "g4-cur-16": {
+      "code": "g4-cur-16",
+      "title": "Góc trong đa giác & Tam giác cân",
+      "title_en": "Angles in polygons & triangles",
+      "area": "geo",
+      "areaName": "Hình học & Không gian / Geometry",
+      "intro": "Mọi bài toán truy góc đều xoay quanh 3 quy tắc vàng: tổng 3 góc tam giác bằng 180°, hai góc ở đáy tam giác cân bằng nhau, và đa giác n cạnh luôn chia được thành (n − 2) tam giác.",
+      "steps": [
+        {
+          "heading": "Góc trong tam giác cân & đa giác",
+          "content": "1. Tổng 3 góc tam giác = 180°.\n2. Tam giác cân (2 cạnh đánh vạch đỏ bằng nhau): 2 góc đáy bằng nhau → nếu biết góc đỉnh là 40° thì mỗi góc đáy = (180° − 40°) : 2 = 70°.\n3. Đa giác n cạnh có tổng góc trong = (n − 2) × 180°.",
+          "svg": "<svg width=\"350\" height=\"172\" viewBox=\"0 0 350 172\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"342\" height=\"164\" rx=\"14\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><polygon points=\"175,30 105,140 245,140\" fill=\"#FEF3C7\" stroke=\"#1E293B\" stroke-width=\"3.2\"/><line x1=\"134\" y1=\"81\" x2=\"146\" y2=\"88\" stroke=\"#DC2626\" stroke-width=\"3\"/><line x1=\"216\" y1=\"81\" x2=\"204\" y2=\"88\" stroke=\"#DC2626\" stroke-width=\"3\"/><text x=\"175\" y=\"21\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"800\" fill=\"#2563EB\">A (40°)</text><text x=\"68\" y=\"145\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#DC2626\">B (?)</text><text x=\"254\" y=\"145\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"800\" fill=\"#1E293B\">C</text></svg>"
+        }
+      ],
+      "tip": "Muốn tìm số cạnh khi biết tổng góc trong: chia cho 180° để ra số tam giác, rồi CỘNG THÊM 2!"
     }
   },
   "grade5": {
@@ -15721,6 +16625,22 @@ var OLYMPIAD_LESSONS_DB = {
           "svg": null
         }
       ]
+    },
+    "g5-cur-16": {
+      "code": "g5-cur-16",
+      "title": "Mặt khuất xúc xắc tùy biến & Hình khai triển",
+      "title_en": "Custom dice & cube nets",
+      "area": "com",
+      "areaName": "Tổ hợp, Đếm & Suy luận / Combinatorics",
+      "intro": "Trong đề Olympic, hai mặt đối diện trên quân xúc xắc tùy biến KHÔNG cộng lại bằng 7! Hãy dựa vào hình khai triển 2D để ghép đúng 3 cặp mặt đối diện: trên một dải 4 ô thẳng hàng, hai mặt cách nhau đúng 1 ô luôn đối diện nhau.",
+      "steps": [
+        {
+          "heading": "Quy tắc cách 1 ô trên lưới khai triển",
+          "content": "Nhận dạng: hàng ngang [2, 6, 3, 5] và hai tai trên/dưới ở ô 6 là 4 và 1.\nBước 1: Hai ô cách 1 ô trên hàng ngang luôn đối diện → (2 đối diện 3) và (6 đối diện 5).\nBước 2: Hai tai trên/dưới ở hai bên hàng ngang đối diện nhau → (4 đối diện 1).\nLưu ý bẫy: Nếu áp nhầm quy tắc tổng 7 của xúc xắc thường thì sẽ ra sai ngay!",
+          "svg": "<svg width=\"380\" height=\"168\" viewBox=\"0 0 380 168\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"4\" width=\"372\" height=\"160\" rx=\"14\" fill=\"#FFFDF7\" stroke=\"#CBD5E1\" stroke-width=\"2\"/><rect x=\"22\" y=\"64\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"39.0\" y=\"86.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">2</text><rect x=\"56\" y=\"64\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"73.0\" y=\"86.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">6</text><rect x=\"90\" y=\"64\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"107.0\" y=\"86.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">3</text><rect x=\"124\" y=\"64\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"141.0\" y=\"86.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">5</text><rect x=\"56\" y=\"30\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"73.0\" y=\"52.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">4</text><rect x=\"56\" y=\"98\" width=\"34\" height=\"34\" fill=\"#EFF6FF\" stroke=\"#1E293B\" stroke-width=\"2.5\"/><text x=\"73.0\" y=\"120.0\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#0F172A\">1</text><text x=\"266\" y=\"52\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"800\" fill=\"#DC2626\">Mặt trên xúc xắc:</text><polygon points=\"210,86 236,72 262,86 236,100\" fill=\"#FDE68A\" stroke=\"#D97706\" stroke-width=\"2.2\"/><polygon points=\"210,86 236,100 236,128 210,114\" fill=\"#FFFBEB\" stroke=\"#D97706\" stroke-width=\"2.2\"/><polygon points=\"236,100 262,86 262,114 236,128\" fill=\"#FCD34D\" stroke=\"#D97706\" stroke-width=\"2.2\"/><text x=\"236\" y=\"91\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#1E3A8A\">2</text><polygon points=\"268,86 294,72 320,86 294,100\" fill=\"#FDE68A\" stroke=\"#D97706\" stroke-width=\"2.2\"/><polygon points=\"268,86 294,100 294,128 268,114\" fill=\"#FFFBEB\" stroke=\"#D97706\" stroke-width=\"2.2\"/><polygon points=\"294,100 320,86 320,114 294,128\" fill=\"#FCD34D\" stroke=\"#D97706\" stroke-width=\"2.2\"/><text x=\"294\" y=\"91\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"15\" font-weight=\"900\" fill=\"#1E3A8A\">4</text></svg>"
+        }
+      ],
+      "tip": "Luôn kiểm tra từng cặp mặt đối diện từ lưới 2D trước — TUYỆT ĐỐI KHÔNG lấy 7 trừ đi nếu đề cho sẵn hình khai triển!"
     }
   }
 };
