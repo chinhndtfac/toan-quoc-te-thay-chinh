@@ -980,7 +980,7 @@
         </div>
         <div class="footer-info">
           <h4>Thầy Nguyễn Đình Chinh</h4>
-          <p>Chuyên bồi dưỡng Toán Tiểu Học & Luyện thi Olympic Quốc Tế (TIMO, ASMO, Kangaroo)</p>
+          <p>Chuyên bồi dưỡng Toán Tiểu Học & Luyện thi Olympic Quốc Tế (TIMO, HKIMO, Kangaroo, ASMO)</p>
         </div>
       </div>
       <div class="footer-contact">
@@ -999,6 +999,7 @@
   <script src="users_db.js?v=20261110_1001"></script>
   <!-- Dữ liệu chuẩn sạch từ PDF -->
   <script src="timo_data.js?v=20261207_0956"></script>
+  <script src="hkimo_data.js?v=20261218_hkimo"></script>
   <script src="olympiad_topics_data.js?v=20261217_cur16"></script>
   <!-- Dữ liệu chuyên đề nâng cao Lớp 4 (Gà thỏ, tuổi, số nguyên tố, IQ...) -->
   <script src="grade4_special.js?v=20261110_1001"></script>
@@ -1082,6 +1083,7 @@
       exams: [
         { id: 'OLYMPIAD_TOPICS', name: 'Chuyên Đề Tư Duy Quốc Tế', emoji: '🦉', desc: '80 Chuyên đề & 480 bài toán Olympic quốc tế (Có bài giảng & hình vẽ vector SVG)' },
         { id: 'TIMO', name: 'TIMO', emoji: '🏆', desc: 'Sách & Đề thi chính thức Olympic TIMO (Mầm non - Lớp 7)' },
+        { id: 'HKIMO', name: 'HKIMO', emoji: '🇭🇰', desc: 'Bộ 60 đề ôn thi Vòng loại & Vòng Quốc gia Olympic HKIMO (Mầm non - Lớp 5)' },
         { id: 'TOAN_365', name: '365 Bài Hay & Khó', emoji: '📕', desc: 'Toán nâng cao & Bồi dưỡng HSG Lớp 1 - 5' },
         { id: 'FMO', name: 'Olympic FMO', emoji: '🌟', desc: 'Olympic Toán tiếng Anh FMO' },
         { id: 'Kangaroo', name: 'Kangaroo (IKMC)', emoji: '🦘', desc: 'Sách chuyên đề & Phòng thi thử IKMC 2026 chuẩn quốc tế (Khối 1-2, 3-4, 5-6 cùng đề)' },
@@ -1450,6 +1452,7 @@
       if (!qid) return null;
       const dbs = [
         typeof TIMO_DB !== 'undefined' ? TIMO_DB : null,
+        typeof HKIMO_DB !== 'undefined' ? HKIMO_DB : null,
         typeof TOAN_365_DB !== 'undefined' ? TOAN_365_DB : null,
         typeof OLYMPIAD_TOPICS_DB !== 'undefined' ? OLYMPIAD_TOPICS_DB : null,
         typeof KANGAROO_DB !== 'undefined' ? KANGAROO_DB : null,
@@ -2427,6 +2430,12 @@
       } else if (e === 'TIMO') {
         if (typeof TIMO_DB === 'undefined' || !TIMO_DB['grade' + grade]) return [];
         const list = TIMO_DB['grade' + grade];
+        const rounds = new Set();
+        list.forEach(q => { if (q.round) rounds.add(q.round); });
+        return Array.from(rounds);
+      } else if (e === 'HKIMO') {
+        if (typeof HKIMO_DB === 'undefined' || !HKIMO_DB['grade' + grade]) return [];
+        const list = HKIMO_DB['grade' + grade];
         const rounds = new Set();
         list.forEach(q => { if (q.round) rounds.add(q.round); });
         return Array.from(rounds);
@@ -4244,6 +4253,18 @@
         }
         return html;
       }
+      if (state.selectedExam === 'HKIMO') {
+        const prelim = rounds.filter(r => /Vòng loại/i.test(r));
+        const national = rounds.filter(r => !/Vòng loại/i.test(r));
+        let html = '';
+        if (prelim.length) {
+          html += `<optgroup label="📘 ĐỀ ÔN VÒNG LOẠI HKIMO (Trắc nghiệm Song ngữ)">` + prelim.map(r => optHtml(r)).join('') + `</optgroup>`;
+        }
+        if (national.length) {
+          html += `<optgroup label="🏆 ĐỀ THI VÒNG QUỐC GIA HKIMO (Điền đáp số)">` + national.map(r => optHtml(r)).join('') + `</optgroup>`;
+        }
+        return html || rounds.map(r => optHtml(r)).join('');
+      }
       if (state.selectedExam === 'TIMO') {
         const newest2026 = [];
         const nationalOther = [];
@@ -4318,6 +4339,10 @@
       } else if (state.selectedExam === 'TIMO') {
         const total = (typeof TIMO_DB !== 'undefined' && TIMO_DB['grade' + state.selectedGrade]) ? TIMO_DB['grade' + state.selectedGrade].length : 0;
         countText = `(Đang có sẵn ${total} câu hỏi từ sách TIMO)`;
+      } else if (state.selectedExam === 'HKIMO') {
+        const total = (typeof HKIMO_DB !== 'undefined' && HKIMO_DB['grade' + state.selectedGrade]) ? HKIMO_DB['grade' + state.selectedGrade].length : 0;
+        const roundCount = availableRounds.length;
+        countText = `(Trọn bộ ${roundCount} đề Vòng loại & Vòng Quốc gia HKIMO với ${total} câu hỏi chuẩn BTC)`;
       } else if (state.selectedExam === 'ARCHIMEDES_MATH') {
         const total = (typeof ARCHIMEDES_MATH_DB !== 'undefined' && ARCHIMEDES_MATH_DB['grade' + state.selectedGrade]) ? ARCHIMEDES_MATH_DB['grade' + state.selectedGrade].length : 0;
         countText = `(Trọn bộ 35 tuần - 4 Quyển cả năm học với ${total} câu hỏi tuyển chọn)`;
@@ -4345,7 +4370,7 @@
         <div class="header">
           <div class="header-logo">🦉</div>
           <h1>Ôn Luyện Toán Quốc Tế</h1>
-          <div class="subtitle">Đề thi chuẩn hóa TIMO, Kangaroo (IKMC), ASMO & Ngân hàng đề thi phát triển tư duy</div>
+          <div class="subtitle">Đề thi chuẩn hóa TIMO, HKIMO, Kangaroo (IKMC), ASMO & Ngân hàng đề thi phát triển tư duy</div>
           
           <!-- THANH TRẠNG THÁI & LỐI VÀO QUẢN TRỊ -->
           <div style="margin-top:14px;display:flex;justify-content:center;gap:10px;align-items:center;flex-wrap:wrap">
@@ -4837,6 +4862,16 @@
           }
         }
       } 
+      // Nếu chọn kỳ thi HKIMO
+      else if (state.selectedExam === 'HKIMO' && typeof HKIMO_DB !== 'undefined' && HKIMO_DB['grade' + state.selectedGrade]) {
+        const allList = HKIMO_DB['grade' + state.selectedGrade];
+        if (state.selectedRound === 'random' || !state.selectedRound) {
+          pool = allList.filter(isQuestionPlayable).sort(() => Math.random() - 0.5).slice(0, 25);
+        } else {
+          pool = allList.filter(q => q.round === state.selectedRound && isQuestionPlayable(q));
+          if (pool.length === 0) pool = allList.filter(isQuestionPlayable).slice(0, 25);
+        }
+      }
       // Nếu chọn kỳ thi TIMO
       else if (state.selectedExam === 'TIMO' && typeof TIMO_DB !== 'undefined' && TIMO_DB['grade' + state.selectedGrade]) {
         const allList = TIMO_DB['grade' + state.selectedGrade];
