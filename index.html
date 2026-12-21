@@ -2566,10 +2566,27 @@
     }
 
     
-    // ===== HỆ THỐNG THỐNG KÊ LƯỢT TRUY CẬP (ANALYTICS) =====
+    // ===== HỆ THỐNG THỐNG KÊ LƯỢT TRUY CẬP (ANALYTICS LOCAL + CLOUD VERCEL) =====
     const ANALYTICS_KEY = 'mathquiz_analytics_data';
+    window._cloudAnalytics = window._cloudAnalytics || null;
+    window._cloudAnalyticsFetched = false;
 
     function getAnalyticsData() {
+      if (window._cloudAnalytics && typeof window._cloudAnalytics === 'object') {
+        return Object.assign({
+          totalVisits: 0,
+          uniqueVisitors: 0,
+          mobileVisits: 0,
+          desktopVisits: 0,
+          examsCompleted: 0,
+          facebookVisits: 0,
+          dailyVisits: {},
+          sources: {},
+          campaigns: {},
+          countries: {},
+          recentLogs: []
+        }, window._cloudAnalytics);
+      }
       try {
         const raw = localStorage.getItem(ANALYTICS_KEY);
         let data = raw ? JSON.parse(raw) : null;
@@ -2580,13 +2597,17 @@
             mobileVisits: 0,
             desktopVisits: 0,
             examsCompleted: 0,
+            facebookVisits: 0,
             dailyVisits: {},
+            sources: {},
+            campaigns: {},
+            countries: {},
             recentLogs: []
           };
         }
         return data;
       } catch (e) {
-        return { totalVisits: 0, uniqueVisitors: 0, mobileVisits: 0, desktopVisits: 0, examsCompleted: 0, dailyVisits: {}, recentLogs: [] };
+        return { totalVisits: 0, uniqueVisitors: 0, mobileVisits: 0, desktopVisits: 0, examsCompleted: 0, facebookVisits: 0, dailyVisits: {}, sources: {}, campaigns: {}, countries: {}, recentLogs: [] };
       }
     }
 
@@ -2594,6 +2615,35 @@
       try {
         localStorage.setItem(ANALYTICS_KEY, JSON.stringify(data));
       } catch (e) {}
+    }
+
+    async function syncAnalyticsFromCloud(showToastOnDone = false) {
+      try {
+        const res = await fetch('/api/analytics', { cache: 'no-store' });
+        if (res.ok) {
+          const cloud = await res.json();
+          if (cloud && typeof cloud === 'object') {
+            window._cloudAnalytics = cloud;
+            window._cloudAnalyticsFetched = true;
+            if (state.screen === 'admin') render();
+            if (showToastOnDone) {
+              showAppToast(`📊 Đã đồng bộ Cloud: ${cloud.totalVisits || 0} lượt truy cập (${cloud.facebookVisits || 0} từ Facebook).`);
+            }
+          }
+        }
+      } catch (_) {}
+    }
+
+    function getCountryLabel(code) {
+      const map = {
+        VN: '🇻🇳 Việt Nam', SG: '🇸🇬 Singapore', US: '🇺🇸 Hoa Kỳ', MY: '🇲🇾 Malaysia',
+        PH: '🇵🇭 Philippines', JP: '🇯🇵 Nhật Bản', KR: '🇰🇷 Hàn Quốc', AU: '🇦🇺 Úc',
+        GB: '🇬🇧 Anh', CA: '🇨🇦 Canada', DE: '🇩🇪 Đức', FR: '🇫🇷 Pháp',
+        TH: '🇹🇭 Thái Lan', ID: '🇮🇩 Indonesia', IN: '🇮🇳 Ấn Độ', TW: '🇹🇼 Đài Loan',
+        HK: '🇭🇰 Hồng Kông', UNK: '🌐 Chưa xác định'
+      };
+      const c = String(code || 'UNK').toUpperCase();
+      return map[c] || `🌐 ${c}`;
     }
 
     function trackPageView(screenName = 'home') {
@@ -2616,7 +2666,20 @@
           data.desktopVisits = (data.desktopVisits || 0) + 1;
         }
 
-        const today = new Date().toISOString().split('T')[0];
+        const params = new URLSearchParams(window.location.search || '');
+        const utmSource = params.get('utm_source') || '';
+        const utmMedium = params.get('utm_medium') || '';
+        const utmCampaign = params.get('utm_campaign') || '';
+        const fbclid = params.get('fbclid') || '';
+        const referrer = document.referrer || '';
+        const timezone = (Intl && Intl.DateTimeFormat) ? (Intl.DateTimeFormat().resolvedOptions().timeZone || '') : '';
+        const isFb = /facebook|fb/i.test(utmSource) || !!fbclid || /facebook\.com|fb\.com|l\.facebook\.com|lm\.facebook\.com/i.test(referrer);
+        const localSource = isFb ? 'Facebook' : (utmSource || (referrer ? 'Giới thiệu' : 'Trực tiếp'));
+        if (isFb) data.facebookVisits = (data.facebookVisits || 0) + 1;
+        data.sources = data.sources || {};
+        data.sources[localSource] = (data.sources[localSource] || 0) + 1;
+
+        const today = new Date(Date.now() + 7 * 3600 * 1000).toISOString().split('T')[0];
         data.dailyVisits[today] = (data.dailyVisits[today] || 0) + 1;
 
         const now = new Date();
@@ -2628,12 +2691,39 @@
           isNew: isNewVisitor,
           device: isMobile ? '📱 Mobile' : '💻 Desktop',
           screen: screenName,
+          source: localSource,
+          campaign: utmCampaign,
+          country: timezone.includes('Ho_Chi_Minh') || timezone.includes('Saigon') ? 'VN' : 'UNK',
           grade: state.selectedGrade || 1,
           exam: state.selectedExam || 'TIMO'
         });
         if (data.recentLogs.length > 50) data.recentLogs = data.recentLogs.slice(0, 50);
 
         saveAnalyticsData(data);
+
+        // Đồng bộ lượt truy cập lên Cloud Analytics (/api/analytics) để Thầy xem từ mọi thiết bị
+        try {
+          fetch('/api/analytics', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            keepalive: true,
+            body: JSON.stringify({
+              action: 'visit',
+              visitorId,
+              isMobile,
+              screen: screenName,
+              utmSource,
+              utmMedium,
+              utmCampaign,
+              fbclid,
+              referrer,
+              timezone,
+              lang: navigator.language || '',
+              grade: state.selectedGrade || 1,
+              exam: state.selectedExam || 'TIMO'
+            })
+          }).catch(() => {});
+        } catch (_) {}
 
         // Đồng bộ lên Supabase nếu có kết nối
         if (typeof supabaseClient !== 'undefined' && supabaseClient) {
@@ -2655,12 +2745,26 @@
         const data = getAnalyticsData();
         data.examsCompleted = (data.examsCompleted || 0) + 1;
         saveAnalyticsData(data);
+        fetch('/api/analytics', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          keepalive: true,
+          body: JSON.stringify({ action: 'exam_completed', exam: state.selectedExam, grade: state.selectedGrade })
+        }).catch(() => {});
       } catch (e) {}
     }
 
-    function resetAnalyticsData() {
-      if (confirm('Thầy có chắc chắn muốn đặt lại toàn bộ số liệu thống kê truy cập về 0 không?')) {
+    async function resetAnalyticsData() {
+      if (confirm('Thầy có chắc chắn muốn đặt lại toàn bộ số liệu thống kê truy cập (cả Cloud & máy này) về 0 không?')) {
         localStorage.removeItem(ANALYTICS_KEY);
+        window._cloudAnalytics = null;
+        try {
+          await fetch('/api/analytics', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'reset' })
+          });
+        } catch (_) {}
         alert('✅ Đã đặt lại toàn bộ thống kê truy cập về 0!');
         render();
       }
@@ -3002,30 +3106,39 @@
       const expiredCount = users.filter(u => u.role !== 'admin' && isUserExpired(u)).length;
       const unlimitedCount = users.filter(u => u.role !== 'admin' && (!u.expireAt || u.expireAt === 'unlimited')).length;
 
+      if (!window._cloudAnalyticsFetched) {
+        window._cloudAnalyticsFetched = true;
+        syncAnalyticsFromCloud(false);
+      }
       const analytics = getAnalyticsData();
-      const todayKey = new Date().toISOString().split('T')[0];
-      const todayVisits = analytics.dailyVisits[todayKey] || 0;
-      const mobilePercent = Math.round((analytics.mobileVisits / (analytics.totalVisits || 1)) * 100);
+      const todayKey = new Date(Date.now() + 7 * 3600 * 1000).toISOString().split('T')[0];
+      const todayVisits = (analytics.dailyVisits && analytics.dailyVisits[todayKey]) || 0;
+      const mobilePercent = Math.round(((analytics.mobileVisits || 0) / (analytics.totalVisits || 1)) * 100);
+      const fbVisits = analytics.facebookVisits || ((analytics.sources && analytics.sources.Facebook) || 0);
+      const topCountryEntry = Object.entries(analytics.countries || {}).sort((a, b) => b[1] - a[1])[0];
 
       // Thống kê 7 ngày gần nhất
       const days = [];
       for (let i = 6; i >= 0; i--) {
-        const d = new Date();
-        d.setDate(d.getDate() - i);
+        const d = new Date(Date.now() + 7 * 3600 * 1000);
+        d.setUTCDate(d.getUTCDate() - i);
         const k = d.toISOString().split('T')[0];
-        const label = d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' });
-        days.push({ key: k, label: label, count: analytics.dailyVisits[k] || 0 });
+        const label = `${String(d.getUTCDate()).padStart(2, '0')}/${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+        days.push({ key: k, label: label, count: (analytics.dailyVisits && analytics.dailyVisits[k]) || 0 });
       }
 
       app.innerHTML = `
         <div class="header">
           <button class="back-btn" onclick="showScreen('home')">◀</button>
           <h1>👑 Bảng Điều Khiển Quản Trị & Thống Kê</h1>
-          <div class="subtitle">Thầy Nguyễn Đình Chinh - Theo dõi số lượt truy cập & Quản lý toàn bộ hệ thống</div>
+          <div class="subtitle">Thầy Nguyễn Đình Chinh - Theo dõi lượt bấm link Facebook, Quốc gia & Quản lý hệ thống</div>
           
           <div style="margin-top:12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
             <button class="btn btn-outline" style="padding:6px 14px;font-size:0.85em;background:white;font-weight:800;color:var(--primary)" onclick="showScreen('home')">
               🏠 Trở về Trang Học
+            </button>
+            <button class="btn btn-outline" style="padding:6px 14px;font-size:0.85em;background:#EFF6FF;font-weight:800;color:#1D4ED8;border-color:#93C5FD" onclick="syncAnalyticsFromCloud(true)">
+              🔄 Cập nhật số liệu Cloud
             </button>
             <button class="btn btn-outline" style="padding:6px 14px;font-size:0.85em;background:#FEF2F2;font-weight:800;color:#DC2626;border-color:#FCA5A5" onclick="const el=document.getElementById('adminReportsSection');if(el)el.scrollIntoView({behavior:'smooth'})">
               🚩 Cờ Báo Lỗi Câu Hỏi (${getQuestionReports().filter(r => r.status !== 'resolved').length} chờ xử lý)
@@ -3045,34 +3158,73 @@
           </div>
         </div>
 
-        <!-- THẺ KPI THỐNG KÊ LƯỢT TRUY CẬP (ANALYTICS) -->
+        <!-- THẺ KPI THỐNG KÊ LƯỢT TRUY CẬP (CLOUD ANALYTICS) -->
         <div style="margin-bottom:20px">
-          <h3 style="font-size:1.15em;font-weight:900;color:#1E293B;margin-bottom:12px;display:flex;align-items:center;gap:8px">
-            📊 THỐNG KÊ LƯỢT TRUY CẬP & TƯƠNG TÁC NGƯỜI DÙNG
+          <h3 style="font-size:1.15em;font-weight:900;color:#1E293B;margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            📊 THỐNG KÊ TRUY CẬP TOÀN WEB (CLOUD REAL-TIME)
+            <span style="font-size:0.75em;font-weight:800;padding:3px 10px;border-radius:999px;background:${window._cloudAnalytics ? '#DCFCE7' : '#FEF3C7'};color:${window._cloudAnalytics ? '#065F46' : '#92400E'}">
+              ${window._cloudAnalytics ? '🟢 Đã đồng bộ Cloud' : '🟡 Đang đọc bộ nhớ tạm'}
+            </span>
           </h3>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(170px, 1fr));gap:12px">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(165px, 1fr));gap:12px">
             <div class="card" style="padding:16px;margin-bottom:0;border-left:5px solid #2563EB;background:linear-gradient(135deg, #FFFFFF, #EFF6FF)">
-              <div style="font-size:0.85em;color:#64748B;font-weight:700">📈 Tổng lượt truy cập</div>
-              <div style="font-size:2.2em;font-weight:900;color:#1E40AF;margin-top:2px">${analytics.totalVisits}</div>
+              <div style="font-size:0.85em;color:#64748B;font-weight:700">📈 Tổng lượt mở Web</div>
+              <div style="font-size:2.1em;font-weight:900;color:#1E40AF;margin-top:2px">${analytics.totalVisits || 0}</div>
               <div style="font-size:0.8em;color:#3B82F6;margin-top:2px;font-weight:700">Hôm nay: +${todayVisits} lượt</div>
             </div>
+            <div class="card" style="padding:16px;margin-bottom:0;border-left:5px solid #1877F2;background:linear-gradient(135deg, #FFFFFF, #E0F2FE)">
+              <div style="font-size:0.85em;color:#64748B;font-weight:700">📘 Kích từ Facebook</div>
+              <div style="font-size:2.1em;font-weight:900;color:#0369A1;margin-top:2px">${fbVisits}</div>
+              <div style="font-size:0.8em;color:#0284C7;margin-top:2px;font-weight:700">${analytics.totalVisits ? Math.round((fbVisits / analytics.totalVisits) * 100) : 0}% tổng truy cập</div>
+            </div>
             <div class="card" style="padding:16px;margin-bottom:0;border-left:5px solid #10B981;background:linear-gradient(135deg, #FFFFFF, #ECFDF5)">
-              <div style="font-size:0.85em;color:#64748B;font-weight:700">👥 Khách riêng biệt (Unique)</div>
-              <div style="font-size:2.2em;font-weight:900;color:#065F46;margin-top:2px">${analytics.uniqueVisitors}</div>
-              <div style="font-size:0.8em;color:#059669;margin-top:2px;font-weight:700">Thiết bị phân biệt</div>
+              <div style="font-size:0.85em;color:#64748B;font-weight:700">👥 Khách riêng biệt</div>
+              <div style="font-size:2.1em;font-weight:900;color:#065F46;margin-top:2px">${analytics.uniqueVisitors || 0}</div>
+              <div style="font-size:0.8em;color:#059669;margin-top:2px;font-weight:700">Top: ${topCountryEntry ? getCountryLabel(topCountryEntry[0]) : 'Chưa có'}</div>
             </div>
             <div class="card" style="padding:16px;margin-bottom:0;border-left:5px solid #8B5CF6;background:linear-gradient(135deg, #FFFFFF, #F5F3FF)">
-              <div style="font-size:0.85em;color:#64748B;font-weight:700">📱 Điện thoại / 💻 Máy tính</div>
-              <div style="font-size:1.8em;font-weight:900;color:#5B21B6;margin-top:2px">
-                ${analytics.mobileVisits} <span style="font-size:0.6em;color:#9CA3AF">/</span> ${analytics.desktopVisits}
+              <div style="font-size:0.85em;color:#64748B;font-weight:700">📱 Mobile / 💻 PC</div>
+              <div style="font-size:1.7em;font-weight:900;color:#5B21B6;margin-top:2px">
+                ${analytics.mobileVisits || 0} <span style="font-size:0.6em;color:#9CA3AF">/</span> ${analytics.desktopVisits || 0}
               </div>
-              <div style="font-size:0.8em;color:#7C3AED;margin-top:2px;font-weight:700">Tỉ lệ Mobile: ${mobilePercent}%</div>
+              <div style="font-size:0.8em;color:#7C3AED;margin-top:2px;font-weight:700">Mobile: ${mobilePercent}%</div>
             </div>
             <div class="card" style="padding:16px;margin-bottom:0;border-left:5px solid #F59E0B;background:linear-gradient(135deg, #FFFFFF, #FFFBEB)">
-              <div style="font-size:0.85em;color:#64748B;font-weight:700">📝 Bài thi đã hoàn thành</div>
-              <div style="font-size:2.2em;font-weight:900;color:#92400E;margin-top:2px">${analytics.examsCompleted}</div>
-              <div style="font-size:0.8em;color:#D97706;margin-top:2px;font-weight:700">Lượt nộp bài làm</div>
+              <div style="font-size:0.85em;color:#64748B;font-weight:700">📝 Đề đã nộp</div>
+              <div style="font-size:2.1em;font-weight:900;color:#92400E;margin-top:2px">${analytics.examsCompleted || 0}</div>
+              <div style="font-size:0.8em;color:#D97706;margin-top:2px;font-weight:700">Lượt chấm điểm</div>
             </div>
+          </div>
+        </div>
+
+        <!-- NGUỒN TRUY CẬP, QUỐC GIA & CHIẾN DỊCH UTM -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:14px;margin-bottom:16px">
+          <div class="card" style="padding:14px;margin-bottom:0">
+            <div style="font-weight:800;font-size:0.92em;color:#1E293B;margin-bottom:8px">🌐 Nguồn truy cập</div>
+            ${Object.keys(analytics.sources || {}).length ? Object.entries(analytics.sources).sort((a,b) => b[1]-a[1]).slice(0, 6).map(([k,v]) => `
+              <div style="display:flex;justify-content:space-between;font-size:0.85em;padding:4px 0;border-bottom:1px solid #F1F5F9">
+                <span style="font-weight:700">${k === 'Facebook' ? '📘 Facebook' : (k === 'Zalo' ? '💬 Zalo' : k)}</span>
+                <strong style="color:#1E40AF">${v} lượt</strong>
+              </div>
+            `).join('') : '<div style="font-size:0.83em;color:#94A3B8">Chưa có dữ liệu nguồn mới</div>'}
+          </div>
+          <div class="card" style="padding:14px;margin-bottom:0">
+            <div style="font-weight:800;font-size:0.92em;color:#1E293B;margin-bottom:8px">🌍 Quốc gia người dùng</div>
+            ${Object.keys(analytics.countries || {}).length ? Object.entries(analytics.countries).sort((a,b) => b[1]-a[1]).slice(0, 6).map(([k,v]) => `
+              <div style="display:flex;justify-content:space-between;font-size:0.85em;padding:4px 0;border-bottom:1px solid #F1F5F9">
+                <span style="font-weight:700">${getCountryLabel(k)}</span>
+                <strong style="color:#059669">${v} lượt</strong>
+              </div>
+            `).join('') : '<div style="font-size:0.83em;color:#94A3B8">Chưa có dữ liệu quốc gia mới</div>'}
+          </div>
+          <div class="card" style="padding:14px;margin-bottom:0">
+            <div style="font-weight:800;font-size:0.92em;color:#1E293B;margin-bottom:8px">🎯 Chiến dịch bài đăng (UTM)</div>
+            ${Object.keys(analytics.campaigns || {}).length ? Object.entries(analytics.campaigns).sort((a,b) => b[1]-a[1]).slice(0, 6).map(([k,v]) => `
+              <div style="display:flex;justify-content:space-between;font-size:0.85em;padding:4px 0;border-bottom:1px solid #F1F5F9">
+                <span style="font-weight:700;color:#7C3AED">${k}</span>
+                <strong style="color:#5B21B6">${v} click</strong>
+              </div>
+            `).join('') : '<div style="font-size:0.83em;color:#94A3B8">Gắn ?utm_campaign=... để đo từng bài</div>'}
           </div>
         </div>
 
@@ -3097,17 +3249,19 @@
             </div>
           </div>
 
-          <div class="card" style="padding:16px;margin-bottom:0;max-height:220px;overflow-y:auto">
-            <div style="font-weight:800;font-size:0.95em;color:#1E293B;margin-bottom:8px">📋 Nhật ký truy cập mới nhất</div>
+          <div class="card" style="padding:16px;margin-bottom:0;max-height:240px;overflow-y:auto">
+            <div style="font-weight:800;font-size:0.95em;color:#1E293B;margin-bottom:8px">📋 Nhật ký truy cập mới nhất (Toàn Web)</div>
             ${analytics.recentLogs && analytics.recentLogs.length > 0 ? `
               <div style="font-size:0.82em">
-                ${analytics.recentLogs.slice(0, 15).map(log => `
-                  <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #F1F5F9">
+                ${analytics.recentLogs.slice(0, 20).map(log => `
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #F1F5F9">
                     <div>
                       <span style="font-weight:800;color:#1E293B">${log.device}</span>
-                      <span style="color:#64748B;margin-left:6px">${log.screen === 'quiz' ? 'Làm bài thi' : log.screen === 'magazine' ? 'Đọc báo' : 'Vào trang chủ'}</span>
+                      <span style="margin-left:5px;padding:1px 6px;border-radius:6px;background:#EFF6FF;color:#1D4ED8;font-weight:700">${log.source || 'Trực tiếp'}</span>
+                      ${log.country ? `<span style="margin-left:4px;font-weight:700;color:#059669">${getCountryLabel(log.country)}${log.city ? ` (${log.city})` : ''}</span>` : ''}
+                      ${log.campaign ? `<span style="margin-left:4px;color:#7C3AED;font-size:0.9em">[${log.campaign}]</span>` : ''}
                     </div>
-                    <span style="color:#94A3B8;font-size:0.88em">${log.time}</span>
+                    <span style="color:#94A3B8;font-size:0.88em;white-space:nowrap">${log.time}</span>
                   </div>
                 `).join('')}
               </div>
