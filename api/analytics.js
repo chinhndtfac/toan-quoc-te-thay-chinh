@@ -1,9 +1,10 @@
 const https = require('https');
+const zlib = require('zlib');
 
 const KV_APP_KEY = 'zmq27ulu';
 const KV_BASE = 'https://keyvalue.immanuel.co/api/KeyVal';
-const CHUNK_LEN = 160; // Safe below IIS 260-char URL segment limit, pure hex [0-9a-f]
-const MAX_LOGS = 20;
+const CHUNK_LEN = 160; // Safe below IIS 260-char URL segment limit, URL-safe base64url only
+const MAX_LOGS = 10;
 
 let _getCache = null;
 let _legacyDec21Cache = null;
@@ -12,14 +13,14 @@ function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
 }
 
-function kvGetRaw(key) {
-  const attemptGet = (attempt) =>
+function kvGetRawStrict(key) {
+  const attemptGet = () =>
     new Promise((resolve) => {
       let settled = false;
-      const done = (val, retryable) => {
+      const done = (resObj) => {
         if (settled) return;
         settled = true;
-        resolve({ val, retryable });
+        resolve(resObj);
       };
       const req = https.get(`${KV_BASE}/GetValue/${KV_APP_KEY}/${encodeURIComponent(key)}`, (res) => {
         let body = '';
@@ -28,29 +29,34 @@ function kvGetRaw(key) {
           if (res.statusCode === 200) {
             try {
               const val = JSON.parse(body);
-              return done(typeof val === 'string' && val.length > 0 ? val : null, false);
+              if (typeof val === 'string' && val.length > 0) {
+                return done({ ok: true, found: true, val, retryable: false });
+              }
+              return done({ ok: true, found: false, val: null, retryable: false });
             } catch (_) {
-              return done(null, false);
+              return done({ ok: false, found: false, val: null, retryable: true });
             }
           }
-          const retryable = res.statusCode >= 500 || res.statusCode === 429;
-          done(null, retryable);
+          if (res.statusCode === 404) {
+            return done({ ok: true, found: false, val: null, retryable: false });
+          }
+          done({ ok: false, found: false, val: null, retryable: res.statusCode >= 500 || res.statusCode === 429 });
         });
       });
-      req.setTimeout(4000, () => {
+      req.setTimeout(5000, () => {
         req.destroy();
-        done(null, true);
+        done({ ok: false, found: false, val: null, retryable: true });
       });
-      req.on('error', () => done(null, true));
+      req.on('error', () => done({ ok: false, found: false, val: null, retryable: true }));
     });
 
   return (async () => {
-    for (let attempt = 0; attempt < 4; attempt++) {
-      if (attempt > 0) await sleep(180 * attempt);
-      const { val, retryable } = await attemptGet(attempt);
-      if (val !== null || !retryable) return val;
+    for (let attempt = 0; attempt < 5; attempt++) {
+      if (attempt > 0) await sleep(260 * attempt);
+      const r = await attemptGet();
+      if (r.ok || !r.retryable) return r;
     }
-    return null;
+    return { ok: false, found: false, val: null };
   })();
 }
 
@@ -77,7 +83,7 @@ function kvSetRaw(key, valStr) {
             });
           }
         );
-        req.setTimeout(4000, () => {
+        req.setTimeout(5000, () => {
           req.destroy();
           done(false, true);
         });
@@ -89,8 +95,8 @@ function kvSetRaw(key, valStr) {
     });
 
   return (async () => {
-    for (let attempt = 0; attempt < 4; attempt++) {
-      if (attempt > 0) await sleep(200 * attempt);
+    for (let attempt = 0; attempt < 5; attempt++) {
+      if (attempt > 0) await sleep(280 * attempt);
       const { ok, retryable } = await attemptSet();
       if (ok) return true;
       if (!retryable) return false;
@@ -99,37 +105,58 @@ function kvSetRaw(key, valStr) {
   })();
 }
 
-async function kvGetObj(prefix) {
-  const nStr = await kvGetRaw(prefix + '_n');
-  const n = parseInt(nStr || '0', 10);
-  if (!n || n < 1 || n > 80) return null;
+function encodePayload(obj) {
+  return zlib.deflateRawSync(Buffer.from(JSON.stringify(obj), 'utf8')).toString('base64url');
+}
+
+function decodePayload(b64u) {
+  const buf = Buffer.from(b64u, 'base64url');
+  return JSON.parse(zlib.inflateRawSync(buf).toString('utf8'));
+}
+
+// Double-buffered atomic pointer read: NEVER reads half-written chunks, distinguishes not-found vs 503 error
+async function kvGetObjStrict(prefix) {
+  const ptr = await kvGetRawStrict(`${prefix}_p`);
+  if (!ptr.ok) return { ok: false, found: false, val: null, slot: 'a' };
+  if (!ptr.found) return { ok: true, found: false, val: null, slot: 'a' };
+
+  const m = /^([ab])_(\d+)$/.exec(ptr.val);
+  if (!m) return { ok: false, found: false, val: null, slot: 'a' };
+  const slot = m[1];
+  const n = parseInt(m[2], 10);
+  if (!n || n < 1 || n > 40) return { ok: false, found: false, val: null, slot };
+
   const parts = [];
   for (let i = 0; i < n; i++) {
-    await sleep(60);
-    const p = await kvGetRaw(`${prefix}_${i}`);
-    if (p === null) return null;
-    parts.push(p);
+    await sleep(140);
+    const part = await kvGetRawStrict(`${prefix}_${slot}${i}`);
+    if (!part.ok || !part.found) {
+      return { ok: false, found: true, val: null, slot };
+    }
+    parts.push(part.val);
   }
   try {
-    const jsonStr = Buffer.from(parts.join(''), 'hex').toString('utf8');
-    return JSON.parse(jsonStr);
+    return { ok: true, found: true, val: decodePayload(parts.join('')), slot };
   } catch (_) {
-    return null;
+    return { ok: false, found: true, val: null, slot };
   }
 }
 
-// Sequential writes avoid race conditions on keyvalue.immanuel.co's app store
-async function kvSetObj(prefix, obj) {
-  const encoded = Buffer.from(JSON.stringify(obj), 'utf8').toString('hex');
+// Writes into inactive flip-flop buffer (a <-> b) and flips _p ONLY after all chunks return 200
+async function kvSetObjAtomic(prefix, obj, currentSlot = 'a') {
+  const nextSlot = currentSlot === 'a' ? 'b' : 'a';
+  const encoded = encodePayload(obj);
   const chunks = [];
   for (let i = 0; i < encoded.length; i += CHUNK_LEN) {
     chunks.push(encoded.slice(i, i + CHUNK_LEN));
   }
   for (let i = 0; i < chunks.length; i++) {
-    const ok = await kvSetRaw(`${prefix}_${i}`, chunks[i]);
+    if (i > 0) await sleep(140);
+    const ok = await kvSetRaw(`${prefix}_${nextSlot}${i}`, chunks[i]);
     if (!ok) return false;
   }
-  return kvSetRaw(`${prefix}_n`, String(chunks.length));
+  await sleep(140);
+  return kvSetRaw(`${prefix}_p`, `${nextSlot}_${chunks.length}`);
 }
 
 function emptySummary() {
@@ -146,7 +173,7 @@ function emptySummary() {
     campaigns: {},
     countries: {},
     affItems: {},
-    logSeq: 0,
+    recent: [],
     updatedAt: Date.now()
   };
 }
@@ -213,21 +240,27 @@ module.exports = async (req, res) => {
   }
 
   if (req.method === 'GET') {
-    if (_getCache && Date.now() - _getCache.ts < 5000) {
+    if (_getCache && Date.now() - _getCache.ts < 12000) {
       return res.status(200).json(_getCache.data);
     }
 
-    const sum = Object.assign(emptySummary(), (await kvGetObj('ac3_sum')) || {});
-    await sleep(60);
-    const visList = (await kvGetObj('ac3_vis')) || [];
+    const sumRes = await kvGetObjStrict('ac4_sum');
+    if (!sumRes.ok && _getCache) {
+      return res.status(200).json(_getCache.data);
+    }
+    const sum = Object.assign(emptySummary(), (sumRes.ok && sumRes.val) || {});
+
+    await sleep(140);
+    const visRes = await kvGetObjStrict('ac4_vis');
+    const visList = (visRes.ok && Array.isArray(visRes.val)) ? visRes.val : [];
 
     let legacyDec21 = _legacyDec21Cache || 0;
     if (_legacyDec21Cache === null) {
       try {
-        await sleep(60);
-        const rawOldVis = await kvGetRaw('analytics_visitors_v1');
-        if (rawOldVis) {
-          const parsedOld = JSON.parse(Buffer.from(rawOldVis, 'base64url').toString('utf8'));
+        await sleep(140);
+        const oldVis = await kvGetRawStrict('analytics_visitors_v1');
+        if (oldVis.ok && oldVis.found && oldVis.val) {
+          const parsedOld = JSON.parse(Buffer.from(oldVis.val, 'base64url').toString('utf8'));
           if (Array.isArray(parsedOld)) {
             legacyDec21 = parsedOld.length;
             _legacyDec21Cache = legacyDec21;
@@ -236,16 +269,7 @@ module.exports = async (req, res) => {
       } catch (_) {}
     }
 
-    const seq = sum.logSeq || 0;
-    const readCount = Math.min(seq, 5);
-    const logsRaw = [];
-    for (let k = 0; k < readCount; k++) {
-      await sleep(60);
-      const slot = seq <= 5 ? k : (seq - 1 - k) % MAX_LOGS;
-      const item = await kvGetObj(`ac3_l${slot}`);
-      if (item) logsRaw.push(item);
-    }
-    const recentLogs = logsRaw
+    const recentLogs = (Array.isArray(sum.recent) ? sum.recent : [])
       .sort((a, b) => (b.ts || 0) - (a.ts || 0))
       .map((l) => ({
         time: l.t,
@@ -259,7 +283,7 @@ module.exports = async (req, res) => {
 
     const payload = {
       totalVisits: sum.totalVisits,
-      uniqueVisitors: Math.max(sum.uniqueVisitors, Array.isArray(visList) ? visList.length : 0),
+      uniqueVisitors: Math.max(sum.uniqueVisitors, visList.length),
       legacyDec21Visitors: legacyDec21,
       mobileVisits: sum.mobileVisits,
       desktopVisits: sum.desktopVisits,
@@ -274,7 +298,7 @@ module.exports = async (req, res) => {
       recentLogs,
       updatedAt: sum.updatedAt
     };
-    if (payload.totalVisits > 0 || payload.uniqueVisitors > 0 || payload.affClicks > 0) {
+    if (sumRes.ok && (payload.totalVisits > 0 || payload.uniqueVisitors > 0 || payload.affClicks > 0)) {
       _getCache = { ts: Date.now(), data: payload };
     }
     return res.status(200).json(payload);
@@ -289,24 +313,38 @@ module.exports = async (req, res) => {
     }
 
     if (payload.action === 'reset') {
+      const sumRes = await kvGetObjStrict('ac4_sum');
+      const visRes = await kvGetObjStrict('ac4_vis');
       const fresh = emptySummary();
-      await kvSetObj('ac3_sum', fresh);
-      await kvSetObj('ac3_vis', []);
+      await kvSetObjAtomic('ac4_sum', fresh, sumRes.slot || 'a');
+      await sleep(140);
+      await kvSetObjAtomic('ac4_vis', [], visRes.slot || 'a');
       return res.status(200).json({ ok: true, stats: fresh });
     }
 
-    const sum = Object.assign(emptySummary(), (await kvGetObj('ac3_sum')) || {});
+    let sumRes = await kvGetObjStrict('ac4_sum');
+    if (!sumRes.ok) {
+      await sleep(500);
+      sumRes = await kvGetObjStrict('ac4_sum');
+    }
+    // Critical guard: NEVER overwrite existing Cloud data with emptySummary on transient 503
+    if (!sumRes.ok) {
+      return res.status(503).json({ ok: false, error: 'kv_temporarily_unavailable' });
+    }
+
+    const sum = Object.assign(emptySummary(), sumRes.val || {});
     sum.dailyVisits = sum.dailyVisits || {};
     sum.sources = sum.sources || {};
     sum.campaigns = sum.campaigns || {};
     sum.countries = sum.countries || {};
     sum.affItems = sum.affItems || {};
+    sum.recent = Array.isArray(sum.recent) ? sum.recent : [];
 
     if (payload.action === 'exam_completed') {
       sum.examsCompleted = (sum.examsCompleted || 0) + 1;
       sum.updatedAt = Date.now();
-      await kvSetObj('ac3_sum', sum);
-      return res.status(200).json({ ok: true, examsCompleted: sum.examsCompleted });
+      const saved = await kvSetObjAtomic('ac4_sum', sum, sumRes.slot);
+      return res.status(200).json({ ok: saved, examsCompleted: sum.examsCompleted });
     }
 
     if (payload.action === 'aff_click') {
@@ -315,7 +353,7 @@ module.exports = async (req, res) => {
       sum.affItems[affItem] = (sum.affItems[affItem] || 0) + 1;
       sum.affItems = topEntries(sum.affItems, 12);
       sum.updatedAt = Date.now();
-      const saved = await kvSetObj('ac3_sum', sum);
+      const saved = await kvSetObjAtomic('ac4_sum', sum, sumRes.slot);
       return res.status(200).json({ ok: saved, affClicks: sum.affClicks, affItem });
     }
 
@@ -336,13 +374,17 @@ module.exports = async (req, res) => {
     }
 
     if (visitorId) {
-      let visitors = (await kvGetObj('ac3_vis')) || [];
-      if (!Array.isArray(visitors)) visitors = [];
-      if (!visitors.includes(visitorId)) {
-        visitors.unshift(visitorId);
-        if (visitors.length > 150) visitors = visitors.slice(0, 150);
-        await kvSetObj('ac3_vis', visitors);
-        sum.uniqueVisitors = (sum.uniqueVisitors || 0) + 1;
+      await sleep(140);
+      const visRes = await kvGetObjStrict('ac4_vis');
+      if (visRes.ok) {
+        let visitors = Array.isArray(visRes.val) ? visRes.val : [];
+        if (!visitors.includes(visitorId)) {
+          visitors.unshift(visitorId);
+          if (visitors.length > 80) visitors = visitors.slice(0, 80);
+          await sleep(140);
+          await kvSetObjAtomic('ac4_vis', visitors, visRes.slot);
+          sum.uniqueVisitors = (sum.uniqueVisitors || 0) + 1;
+        }
       }
     }
 
@@ -368,11 +410,7 @@ module.exports = async (req, res) => {
       sum.campaigns = topEntries(sum.campaigns, 15);
     }
 
-    const slot = (sum.logSeq || 0) % MAX_LOGS;
-    sum.logSeq = (sum.logSeq || 0) + 1;
-    sum.updatedAt = now;
-
-    await kvSetObj(`ac3_l${slot}`, {
+    sum.recent.unshift({
       ts: now,
       t: getVnTimeStr(now),
       m: isMobile ? 1 : 0,
@@ -382,8 +420,11 @@ module.exports = async (req, res) => {
       c: country,
       y: city
     });
-    const saved = await kvSetObj('ac3_sum', sum);
+    if (sum.recent.length > MAX_LOGS) sum.recent = sum.recent.slice(0, MAX_LOGS);
+    sum.updatedAt = now;
 
+    await sleep(140);
+    const saved = await kvSetObjAtomic('ac4_sum', sum, sumRes.slot);
     return res.status(200).json({ ok: saved, totalVisits: sum.totalVisits, source, country });
   }
 
