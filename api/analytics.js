@@ -2,20 +2,19 @@ const https = require('https');
 
 const KV_APP_KEY = 'zmq27ulu';
 const KV_BASE = 'https://keyvalue.immanuel.co/api/KeyVal';
-const STATS_KEY = 'analytics_cloud_v1';
-const VISITORS_KEY = 'analytics_visitors_v1';
+const CHUNK_LEN = 160; // Safe below IIS 260-char URL segment limit, pure hex [0-9a-f]
+const MAX_LOGS = 20;
 
-function kvGet(key) {
+function kvGetRaw(key) {
   return new Promise((resolve) => {
     https.get(`${KV_BASE}/GetValue/${KV_APP_KEY}/${encodeURIComponent(key)}`, (res) => {
       let body = '';
       res.on('data', (c) => (body += c));
       res.on('end', () => {
+        if (res.statusCode !== 200) return resolve(null);
         try {
           const val = JSON.parse(body);
-          if (!val) return resolve(null);
-          const jsonStr = Buffer.from(val, 'base64url').toString('utf8');
-          resolve(JSON.parse(jsonStr));
+          resolve(typeof val === 'string' && val.length > 0 ? val : null);
         } catch (_) {
           resolve(null);
         }
@@ -24,12 +23,13 @@ function kvGet(key) {
   });
 }
 
-function kvSet(key, obj) {
+function kvSetRaw(key, valStr) {
   return new Promise((resolve) => {
     try {
-      const encoded = Buffer.from(JSON.stringify(obj), 'utf8').toString('base64url');
+      const safeVal = String(valStr || '');
+      if (!safeVal) return resolve(false);
       const req = https.request(
-        `${KV_BASE}/UpdateValue/${KV_APP_KEY}/${encodeURIComponent(key)}/${encoded}`,
+        `${KV_BASE}/UpdateValue/${KV_APP_KEY}/${encodeURIComponent(key)}/${safeVal}`,
         { method: 'POST', headers: { 'Content-Length': 0 } },
         (res) => {
           res.on('data', () => {});
@@ -44,7 +44,37 @@ function kvSet(key, obj) {
   });
 }
 
-function emptyStats() {
+async function kvGetObj(prefix) {
+  const nStr = await kvGetRaw(prefix + '_n');
+  const n = parseInt(nStr || '0', 10);
+  if (!n || n < 1 || n > 80) return null;
+  const parts = await Promise.all(
+    Array.from({ length: n }, (_, i) => kvGetRaw(`${prefix}_${i}`))
+  );
+  if (parts.some((p) => p === null)) return null;
+  try {
+    const jsonStr = Buffer.from(parts.join(''), 'hex').toString('utf8');
+    return JSON.parse(jsonStr);
+  } catch (_) {
+    return null;
+  }
+}
+
+// Sequential writes avoid race conditions on keyvalue.immanuel.co's app store
+async function kvSetObj(prefix, obj) {
+  const encoded = Buffer.from(JSON.stringify(obj), 'utf8').toString('hex');
+  const chunks = [];
+  for (let i = 0; i < encoded.length; i += CHUNK_LEN) {
+    chunks.push(encoded.slice(i, i + CHUNK_LEN));
+  }
+  for (let i = 0; i < chunks.length; i++) {
+    const ok = await kvSetRaw(`${prefix}_${i}`, chunks[i]);
+    if (!ok) return false;
+  }
+  return kvSetRaw(`${prefix}_n`, String(chunks.length));
+}
+
+function emptySummary() {
   return {
     totalVisits: 0,
     uniqueVisitors: 0,
@@ -56,7 +86,7 @@ function emptyStats() {
     sources: {},
     campaigns: {},
     countries: {},
-    recentLogs: [],
+    logSeq: 0,
     updatedAt: Date.now()
   };
 }
@@ -74,12 +104,11 @@ function classifySource(payload) {
     return 'Google';
   }
   if (utmSource) {
-    return utmSource.slice(0, 32);
+    return utmSource.slice(0, 24);
   }
   if (ref) {
     try {
-      const host = new URL(ref).hostname.replace(/^www\./, '');
-      return host.slice(0, 40) || 'Khác';
+      return new URL(ref).hostname.replace(/^www\./, '').slice(0, 32) || 'Khác';
     } catch (_) {
       return 'Khác';
     }
@@ -88,8 +117,7 @@ function classifySource(payload) {
 }
 
 function getVnDateStr(ts = Date.now()) {
-  const vn = new Date(ts + 7 * 3600 * 1000);
-  return vn.toISOString().split('T')[0];
+  return new Date(ts + 7 * 3600 * 1000).toISOString().split('T')[0];
 }
 
 function getVnTimeStr(ts = Date.now()) {
@@ -100,6 +128,14 @@ function getVnTimeStr(ts = Date.now()) {
   const mo = String(vn.getUTCMonth() + 1).padStart(2, '0');
   const yy = vn.getUTCFullYear();
   return `${hh}:${mm} ${dd}/${mo}/${yy}`;
+}
+
+function topEntries(obj, limit) {
+  const next = {};
+  for (const [k, v] of Object.entries(obj || {}).sort((a, b) => b[1] - a[1]).slice(0, limit)) {
+    next[k] = v;
+  }
+  return next;
 }
 
 module.exports = async (req, res) => {
@@ -113,8 +149,49 @@ module.exports = async (req, res) => {
   }
 
   if (req.method === 'GET') {
-    const stats = (await kvGet(STATS_KEY)) || emptyStats();
-    return res.status(200).json(stats);
+    const sum = Object.assign(emptySummary(), (await kvGetObj('ac3_sum')) || {});
+    const visList = (await kvGetObj('ac3_vis')) || [];
+    let legacyDec21 = 0;
+    try {
+      const rawOldVis = await kvGetRaw('analytics_visitors_v1');
+      if (rawOldVis) {
+        const parsedOld = JSON.parse(Buffer.from(rawOldVis, 'base64url').toString('utf8'));
+        if (Array.isArray(parsedOld)) legacyDec21 = parsedOld.length;
+      }
+    } catch (_) {}
+
+    const logCount = Math.min(sum.logSeq || 0, MAX_LOGS);
+    const logsRaw = logCount > 0
+      ? await Promise.all(Array.from({ length: logCount }, (_, i) => kvGetObj(`ac3_l${i}`)))
+      : [];
+    const recentLogs = logsRaw
+      .filter(Boolean)
+      .sort((a, b) => (b.ts || 0) - (a.ts || 0))
+      .map((l) => ({
+        time: l.t,
+        device: l.m ? '📱 Mobile' : '💻 Desktop',
+        screen: l.p || 'home',
+        source: l.s || 'Trực tiếp',
+        campaign: l.k || '',
+        country: l.c || 'UNK',
+        city: l.y || ''
+      }));
+
+    return res.status(200).json({
+      totalVisits: sum.totalVisits,
+      uniqueVisitors: Math.max(sum.uniqueVisitors, Array.isArray(visList) ? visList.length : 0),
+      legacyDec21Visitors: legacyDec21,
+      mobileVisits: sum.mobileVisits,
+      desktopVisits: sum.desktopVisits,
+      examsCompleted: sum.examsCompleted,
+      facebookVisits: sum.facebookVisits,
+      dailyVisits: sum.dailyVisits,
+      sources: sum.sources,
+      campaigns: sum.campaigns,
+      countries: sum.countries,
+      recentLogs,
+      updatedAt: sum.updatedAt
+    });
   }
 
   if (req.method === 'POST') {
@@ -126,89 +203,91 @@ module.exports = async (req, res) => {
     }
 
     if (payload.action === 'reset') {
-      const fresh = emptyStats();
-      await kvSet(STATS_KEY, fresh);
-      await kvSet(VISITORS_KEY, []);
+      const fresh = emptySummary();
+      await kvSetObj('ac3_sum', fresh);
+      await kvSetObj('ac3_vis', []);
       return res.status(200).json({ ok: true, stats: fresh });
     }
 
-    const stats = Object.assign(emptyStats(), (await kvGet(STATS_KEY)) || {});
-    stats.dailyVisits = stats.dailyVisits || {};
-    stats.sources = stats.sources || {};
-    stats.campaigns = stats.campaigns || {};
-    stats.countries = stats.countries || {};
-    stats.recentLogs = Array.isArray(stats.recentLogs) ? stats.recentLogs : [];
+    const sum = Object.assign(emptySummary(), (await kvGetObj('ac3_sum')) || {});
+    sum.dailyVisits = sum.dailyVisits || {};
+    sum.sources = sum.sources || {};
+    sum.campaigns = sum.campaigns || {};
+    sum.countries = sum.countries || {};
 
     if (payload.action === 'exam_completed') {
-      stats.examsCompleted = (stats.examsCompleted || 0) + 1;
-      stats.updatedAt = Date.now();
-      await kvSet(STATS_KEY, stats);
-      return res.status(200).json({ ok: true, examsCompleted: stats.examsCompleted });
+      sum.examsCompleted = (sum.examsCompleted || 0) + 1;
+      sum.updatedAt = Date.now();
+      await kvSetObj('ac3_sum', sum);
+      return res.status(200).json({ ok: true, examsCompleted: sum.examsCompleted });
     }
 
     const now = Date.now();
     const isMobile = Boolean(payload.isMobile);
-    const visitorId = String(payload.visitorId || '').slice(0, 48);
+    const visitorId = String(payload.visitorId || '').slice(0, 32);
     const source = classifySource(payload);
-    const campaign = String(payload.utmCampaign || '').trim().slice(0, 48);
+    const campaign = String(payload.utmCampaign || '').trim().slice(0, 32);
 
     const rawCountry = String(req.headers['x-vercel-ip-country'] || '').trim().toUpperCase();
     const rawCity = String(req.headers['x-vercel-ip-city'] || '').trim();
     const country = rawCountry || (String(payload.timezone || '').includes('Ho_Chi_Minh') || String(payload.timezone || '').includes('Saigon') ? 'VN' : 'UNK');
     let city = '';
     try {
-      city = rawCity ? decodeURIComponent(rawCity) : '';
+      city = rawCity ? decodeURIComponent(rawCity).slice(0, 24) : '';
     } catch (_) {
-      city = rawCity;
+      city = rawCity.slice(0, 24);
     }
 
-    let isNewUnique = false;
     if (visitorId) {
-      let visitors = (await kvGet(VISITORS_KEY)) || [];
+      let visitors = (await kvGetObj('ac3_vis')) || [];
       if (!Array.isArray(visitors)) visitors = [];
       if (!visitors.includes(visitorId)) {
-        isNewUnique = true;
         visitors.unshift(visitorId);
-        if (visitors.length > 600) visitors = visitors.slice(0, 600);
-        await kvSet(VISITORS_KEY, visitors);
-        stats.uniqueVisitors = (stats.uniqueVisitors || 0) + 1;
+        if (visitors.length > 150) visitors = visitors.slice(0, 150);
+        await kvSetObj('ac3_vis', visitors);
+        sum.uniqueVisitors = (sum.uniqueVisitors || 0) + 1;
       }
     }
 
-    stats.totalVisits = (stats.totalVisits || 0) + 1;
-    if (isMobile) stats.mobileVisits = (stats.mobileVisits || 0) + 1;
-    else stats.desktopVisits = (stats.desktopVisits || 0) + 1;
-    if (source === 'Facebook') stats.facebookVisits = (stats.facebookVisits || 0) + 1;
+    sum.totalVisits = (sum.totalVisits || 0) + 1;
+    if (isMobile) sum.mobileVisits = (sum.mobileVisits || 0) + 1;
+    else sum.desktopVisits = (sum.desktopVisits || 0) + 1;
+    if (source === 'Facebook') sum.facebookVisits = (sum.facebookVisits || 0) + 1;
 
     const dayKey = getVnDateStr(now);
-    stats.dailyVisits[dayKey] = (stats.dailyVisits[dayKey] || 0) + 1;
-    const trimmedDays = Object.keys(stats.dailyVisits).sort().slice(-45);
-    const nextDaily = {};
-    for (const k of trimmedDays) nextDaily[k] = stats.dailyVisits[k];
-    stats.dailyVisits = nextDaily;
+    sum.dailyVisits[dayKey] = (sum.dailyVisits[dayKey] || 0) + 1;
+    const keepDays = {};
+    for (const k of Object.keys(sum.dailyVisits).sort().slice(-14)) keepDays[k] = sum.dailyVisits[k];
+    sum.dailyVisits = keepDays;
 
-    stats.sources[source] = (stats.sources[source] || 0) + 1;
-    stats.countries[country] = (stats.countries[country] || 0) + 1;
+    sum.sources[source] = (sum.sources[source] || 0) + 1;
+    sum.sources = topEntries(sum.sources, 10);
+
+    sum.countries[country] = (sum.countries[country] || 0) + 1;
+    sum.countries = topEntries(sum.countries, 12);
+
     if (campaign) {
-      stats.campaigns[campaign] = (stats.campaigns[campaign] || 0) + 1;
+      sum.campaigns[campaign] = (sum.campaigns[campaign] || 0) + 1;
+      sum.campaigns = topEntries(sum.campaigns, 15);
     }
 
-    stats.recentLogs.unshift({
-      time: getVnTimeStr(now),
-      visitorId: visitorId.slice(0, 10) || 'guest',
-      isNew: isNewUnique,
-      device: isMobile ? '📱 Mobile' : '💻 Desktop',
-      screen: String(payload.screen || 'home').slice(0, 24),
-      source,
-      campaign,
-      country,
-      city
-    });
-    if (stats.recentLogs.length > 50) stats.recentLogs = stats.recentLogs.slice(0, 50);
+    const slot = (sum.logSeq || 0) % MAX_LOGS;
+    sum.logSeq = (sum.logSeq || 0) + 1;
+    sum.updatedAt = now;
 
-    stats.updatedAt = now;
-    await kvSet(STATS_KEY, stats);
-    return res.status(200).json({ ok: true, totalVisits: stats.totalVisits, source, country });
+    await kvSetObj(`ac3_l${slot}`, {
+      ts: now,
+      t: getVnTimeStr(now),
+      m: isMobile ? 1 : 0,
+      p: String(payload.screen || 'home').slice(0, 16),
+      s: source,
+      k: campaign,
+      c: country,
+      y: city
+    });
+    const saved = await kvSetObj('ac3_sum', sum);
+
+    return res.status(200).json({ ok: saved, totalVisits: sum.totalVisits, source, country });
   }
 
   return res.status(405).json({ error: 'Method not allowed' });
