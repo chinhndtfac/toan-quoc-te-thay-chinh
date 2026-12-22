@@ -5,53 +5,111 @@ const KV_BASE = 'https://keyvalue.immanuel.co/api/KeyVal';
 const CHUNK_LEN = 160; // Safe below IIS 260-char URL segment limit, pure hex [0-9a-f]
 const MAX_LOGS = 20;
 
+let _getCache = null;
+let _legacyDec21Cache = null;
+
+function sleep(ms) {
+  return new Promise((r) => setTimeout(r, ms));
+}
+
 function kvGetRaw(key) {
-  return new Promise((resolve) => {
-    https.get(`${KV_BASE}/GetValue/${KV_APP_KEY}/${encodeURIComponent(key)}`, (res) => {
-      let body = '';
-      res.on('data', (c) => (body += c));
-      res.on('end', () => {
-        if (res.statusCode !== 200) return resolve(null);
-        try {
-          const val = JSON.parse(body);
-          resolve(typeof val === 'string' && val.length > 0 ? val : null);
-        } catch (_) {
-          resolve(null);
-        }
+  const attemptGet = (attempt) =>
+    new Promise((resolve) => {
+      let settled = false;
+      const done = (val, retryable) => {
+        if (settled) return;
+        settled = true;
+        resolve({ val, retryable });
+      };
+      const req = https.get(`${KV_BASE}/GetValue/${KV_APP_KEY}/${encodeURIComponent(key)}`, (res) => {
+        let body = '';
+        res.on('data', (c) => (body += c));
+        res.on('end', () => {
+          if (res.statusCode === 200) {
+            try {
+              const val = JSON.parse(body);
+              return done(typeof val === 'string' && val.length > 0 ? val : null, false);
+            } catch (_) {
+              return done(null, false);
+            }
+          }
+          const retryable = res.statusCode >= 500 || res.statusCode === 429;
+          done(null, retryable);
+        });
       });
-    }).on('error', () => resolve(null));
-  });
+      req.setTimeout(4000, () => {
+        req.destroy();
+        done(null, true);
+      });
+      req.on('error', () => done(null, true));
+    });
+
+  return (async () => {
+    for (let attempt = 0; attempt < 4; attempt++) {
+      if (attempt > 0) await sleep(180 * attempt);
+      const { val, retryable } = await attemptGet(attempt);
+      if (val !== null || !retryable) return val;
+    }
+    return null;
+  })();
 }
 
 function kvSetRaw(key, valStr) {
-  return new Promise((resolve) => {
-    try {
-      const safeVal = String(valStr || '');
-      if (!safeVal) return resolve(false);
-      const req = https.request(
-        `${KV_BASE}/UpdateValue/${KV_APP_KEY}/${encodeURIComponent(key)}/${safeVal}`,
-        { method: 'POST', headers: { 'Content-Length': 0 } },
-        (res) => {
-          res.on('data', () => {});
-          res.on('end', () => resolve(res.statusCode === 200));
-        }
-      );
-      req.on('error', () => resolve(false));
-      req.end();
-    } catch (_) {
-      resolve(false);
+  const attemptSet = () =>
+    new Promise((resolve) => {
+      let settled = false;
+      const done = (ok, retryable) => {
+        if (settled) return;
+        settled = true;
+        resolve({ ok, retryable });
+      };
+      try {
+        const safeVal = String(valStr || '');
+        if (!safeVal) return done(false, false);
+        const req = https.request(
+          `${KV_BASE}/UpdateValue/${KV_APP_KEY}/${encodeURIComponent(key)}/${safeVal}`,
+          { method: 'POST', headers: { 'Content-Length': 0 } },
+          (res) => {
+            res.on('data', () => {});
+            res.on('end', () => {
+              if (res.statusCode === 200) return done(true, false);
+              done(false, res.statusCode >= 500 || res.statusCode === 429);
+            });
+          }
+        );
+        req.setTimeout(4000, () => {
+          req.destroy();
+          done(false, true);
+        });
+        req.on('error', () => done(false, true));
+        req.end();
+      } catch (_) {
+        done(false, false);
+      }
+    });
+
+  return (async () => {
+    for (let attempt = 0; attempt < 4; attempt++) {
+      if (attempt > 0) await sleep(200 * attempt);
+      const { ok, retryable } = await attemptSet();
+      if (ok) return true;
+      if (!retryable) return false;
     }
-  });
+    return false;
+  })();
 }
 
 async function kvGetObj(prefix) {
   const nStr = await kvGetRaw(prefix + '_n');
   const n = parseInt(nStr || '0', 10);
   if (!n || n < 1 || n > 80) return null;
-  const parts = await Promise.all(
-    Array.from({ length: n }, (_, i) => kvGetRaw(`${prefix}_${i}`))
-  );
-  if (parts.some((p) => p === null)) return null;
+  const parts = [];
+  for (let i = 0; i < n; i++) {
+    await sleep(60);
+    const p = await kvGetRaw(`${prefix}_${i}`);
+    if (p === null) return null;
+    parts.push(p);
+  }
   try {
     const jsonStr = Buffer.from(parts.join(''), 'hex').toString('utf8');
     return JSON.parse(jsonStr);
@@ -148,24 +206,44 @@ module.exports = async (req, res) => {
     return res.status(204).end();
   }
 
-  if (req.method === 'GET') {
-    const sum = Object.assign(emptySummary(), (await kvGetObj('ac3_sum')) || {});
-    const visList = (await kvGetObj('ac3_vis')) || [];
-    let legacyDec21 = 0;
-    try {
-      const rawOldVis = await kvGetRaw('analytics_visitors_v1');
-      if (rawOldVis) {
-        const parsedOld = JSON.parse(Buffer.from(rawOldVis, 'base64url').toString('utf8'));
-        if (Array.isArray(parsedOld)) legacyDec21 = parsedOld.length;
-      }
-    } catch (_) {}
+  if (req.method !== 'GET') {
+    _getCache = null;
+  }
 
-    const logCount = Math.min(sum.logSeq || 0, MAX_LOGS);
-    const logsRaw = logCount > 0
-      ? await Promise.all(Array.from({ length: logCount }, (_, i) => kvGetObj(`ac3_l${i}`)))
-      : [];
+  if (req.method === 'GET') {
+    if (_getCache && Date.now() - _getCache.ts < 5000) {
+      return res.status(200).json(_getCache.data);
+    }
+
+    const sum = Object.assign(emptySummary(), (await kvGetObj('ac3_sum')) || {});
+    await sleep(60);
+    const visList = (await kvGetObj('ac3_vis')) || [];
+
+    let legacyDec21 = _legacyDec21Cache || 0;
+    if (_legacyDec21Cache === null) {
+      try {
+        await sleep(60);
+        const rawOldVis = await kvGetRaw('analytics_visitors_v1');
+        if (rawOldVis) {
+          const parsedOld = JSON.parse(Buffer.from(rawOldVis, 'base64url').toString('utf8'));
+          if (Array.isArray(parsedOld)) {
+            legacyDec21 = parsedOld.length;
+            _legacyDec21Cache = legacyDec21;
+          }
+        }
+      } catch (_) {}
+    }
+
+    const seq = sum.logSeq || 0;
+    const readCount = Math.min(seq, 5);
+    const logsRaw = [];
+    for (let k = 0; k < readCount; k++) {
+      await sleep(60);
+      const slot = seq <= 5 ? k : (seq - 1 - k) % MAX_LOGS;
+      const item = await kvGetObj(`ac3_l${slot}`);
+      if (item) logsRaw.push(item);
+    }
     const recentLogs = logsRaw
-      .filter(Boolean)
       .sort((a, b) => (b.ts || 0) - (a.ts || 0))
       .map((l) => ({
         time: l.t,
@@ -177,7 +255,7 @@ module.exports = async (req, res) => {
         city: l.y || ''
       }));
 
-    return res.status(200).json({
+    const payload = {
       totalVisits: sum.totalVisits,
       uniqueVisitors: Math.max(sum.uniqueVisitors, Array.isArray(visList) ? visList.length : 0),
       legacyDec21Visitors: legacyDec21,
@@ -191,7 +269,11 @@ module.exports = async (req, res) => {
       countries: sum.countries,
       recentLogs,
       updatedAt: sum.updatedAt
-    });
+    };
+    if (payload.totalVisits > 0 || payload.uniqueVisitors > 0) {
+      _getCache = { ts: Date.now(), data: payload };
+    }
+    return res.status(200).json(payload);
   }
 
   if (req.method === 'POST') {
