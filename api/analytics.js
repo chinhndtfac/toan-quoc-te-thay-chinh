@@ -140,10 +140,12 @@ function emptySummary() {
     desktopVisits: 0,
     examsCompleted: 0,
     facebookVisits: 0,
+    affClicks: 0,
     dailyVisits: {},
     sources: {},
     campaigns: {},
     countries: {},
+    affItems: {},
     logSeq: 0,
     updatedAt: Date.now()
   };
@@ -263,14 +265,16 @@ module.exports = async (req, res) => {
       desktopVisits: sum.desktopVisits,
       examsCompleted: sum.examsCompleted,
       facebookVisits: sum.facebookVisits,
+      affClicks: sum.affClicks || 0,
       dailyVisits: sum.dailyVisits,
       sources: sum.sources,
       campaigns: sum.campaigns,
       countries: sum.countries,
+      affItems: sum.affItems || {},
       recentLogs,
       updatedAt: sum.updatedAt
     };
-    if (payload.totalVisits > 0 || payload.uniqueVisitors > 0) {
+    if (payload.totalVisits > 0 || payload.uniqueVisitors > 0 || payload.affClicks > 0) {
       _getCache = { ts: Date.now(), data: payload };
     }
     return res.status(200).json(payload);
@@ -296,12 +300,23 @@ module.exports = async (req, res) => {
     sum.sources = sum.sources || {};
     sum.campaigns = sum.campaigns || {};
     sum.countries = sum.countries || {};
+    sum.affItems = sum.affItems || {};
 
     if (payload.action === 'exam_completed') {
       sum.examsCompleted = (sum.examsCompleted || 0) + 1;
       sum.updatedAt = Date.now();
       await kvSetObj('ac3_sum', sum);
       return res.status(200).json({ ok: true, examsCompleted: sum.examsCompleted });
+    }
+
+    if (payload.action === 'aff_click') {
+      const affItem = String(payload.affItem || 'unknown').trim().replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 40) || 'unknown';
+      sum.affClicks = (sum.affClicks || 0) + 1;
+      sum.affItems[affItem] = (sum.affItems[affItem] || 0) + 1;
+      sum.affItems = topEntries(sum.affItems, 12);
+      sum.updatedAt = Date.now();
+      const saved = await kvSetObj('ac3_sum', sum);
+      return res.status(200).json({ ok: saved, affClicks: sum.affClicks, affItem });
     }
 
     const now = Date.now();

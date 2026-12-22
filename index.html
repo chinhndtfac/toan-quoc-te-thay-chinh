@@ -2580,10 +2580,12 @@
           desktopVisits: 0,
           examsCompleted: 0,
           facebookVisits: 0,
+          affClicks: 0,
           dailyVisits: {},
           sources: {},
           campaigns: {},
           countries: {},
+          affItems: {},
           recentLogs: []
         }, window._cloudAnalytics);
       }
@@ -2598,16 +2600,18 @@
             desktopVisits: 0,
             examsCompleted: 0,
             facebookVisits: 0,
+            affClicks: 0,
             dailyVisits: {},
             sources: {},
             campaigns: {},
             countries: {},
+            affItems: {},
             recentLogs: []
           };
         }
         return data;
       } catch (e) {
-        return { totalVisits: 0, uniqueVisitors: 0, mobileVisits: 0, desktopVisits: 0, examsCompleted: 0, facebookVisits: 0, dailyVisits: {}, sources: {}, campaigns: {}, countries: {}, recentLogs: [] };
+        return { totalVisits: 0, uniqueVisitors: 0, mobileVisits: 0, desktopVisits: 0, examsCompleted: 0, facebookVisits: 0, affClicks: 0, dailyVisits: {}, sources: {}, campaigns: {}, countries: {}, affItems: {}, recentLogs: [] };
       }
     }
 
@@ -2644,6 +2648,174 @@
       };
       const c = String(code || 'UNK').toUpperCase();
       return map[c] || `🌐 ${c}`;
+    }
+
+    const AFFILIATE_CATALOG = [
+      {
+        id: 'sach_365_lop4',
+        icon: '📘',
+        title: 'Sách 365 Bài Toán Hay & Khó Lớp 4',
+        sub: 'Thầy Trần Hữu Hiếu (MCBooks) • 5★ (2k+ bán)',
+        price: '₫185.250',
+        badge: '🔥 Bán chạy',
+        exams: ['TOAN_365'],
+        grades: [3, 4, 5],
+        url: 'https://s.shopee.vn/20xzDN7KM8'
+      },
+      {
+        id: 'sach_danh_thuc_7q',
+        icon: '📙',
+        title: 'Bộ 7 Cuốn Đánh Thức Tài Năng Toán Học',
+        sub: 'Song ngữ Anh–Việt (Lớp 1–9) • Shopee Mall 5★ (6k+)',
+        price: '₫145.800',
+        badge: '🏅 Shopee Mall',
+        exams: ['Kangaroo', 'TIMO', 'HKIMO', 'OLYMPIAD_TOPICS', 'FMO'],
+        grades: [1, 2, 3, 4, 5, 6, 7],
+        url: 'https://s.shopee.vn/3Vmn0Z7LZl'
+      },
+      {
+        id: 'khoi_lap_phuong_3d',
+        icon: '🧱',
+        title: 'Bộ Khối Lập Phương Nam Châm STEM 3D',
+        sub: 'Thực hành không gian TIMO / IKMC • 4.9★',
+        price: '₫140.000',
+        badge: '🧊 Học cụ 3D',
+        exams: ['Kangaroo', 'OLYMPIAD_TOPICS', 'TIMO', 'HKIMO'],
+        grades: [0, 1, 2, 3, 4],
+        url: 'https://s.shopee.vn/BWL2HP2Rc'
+      },
+      {
+        id: 'dong_ho_2kim',
+        icon: '🕒',
+        title: 'Mô Hình Đồng Hồ 2 Kim Bánh Răng 30cm',
+        sub: 'Hiểu quy luật kim giờ & soi gương • 5★',
+        price: '₫72.000',
+        badge: '⭐ Trực quan',
+        exams: ['OLYMPIAD_TOPICS', 'TIMO', 'Kangaroo', 'HKIMO'],
+        grades: [0, 1, 2, 3, 4],
+        url: 'https://s.shopee.vn/4fykOWdaA7'
+      },
+      {
+        id: 'pomodoro_timer',
+        icon: '⏱️',
+        title: 'Đồng Hồ Đếm Ngược Pomodoro 55 Phút',
+        sub: 'Rèn thói quen tập trung 20p/tối • 4.9★ (1k+)',
+        price: '₫97.000',
+        badge: '⚡ Tự giác',
+        exams: ['ALL'],
+        grades: [0, 1, 2, 3, 4, 5, 6, 7],
+        url: 'https://s.shopee.vn/1BOsE8TYfr'
+      },
+      {
+        id: 'bang_tu_deli',
+        icon: '📝',
+        title: 'Bảng Từ Trắng Để Bàn Deli + Bút Xóa',
+        sub: 'Thử nháp sạch gọn • Shopee Mall 5★ (6k+)',
+        price: 'Từ ₫16.000',
+        badge: '🏅 Shopee Mall',
+        exams: ['ALL'],
+        grades: [0, 1, 2, 3, 4, 5, 6, 7],
+        url: 'https://s.shopee.vn/115S21FVyd'
+      },
+      {
+        id: 'casio_580',
+        icon: '🧮',
+        title: 'Máy Tính Casio FX-580VN X (Fahasa x Bitex)',
+        sub: 'Chính hãng cho Lớp 5–THCS • Shopee Mall 5★ (70k+)',
+        price: '₫1.050.000',
+        badge: '🏅 Chính hãng',
+        exams: ['ARCHIMEDES_MATH', 'TOAN_365', 'TIMO', 'HKIMO'],
+        grades: [5, 6, 7],
+        url: 'https://s.shopee.vn/4LLtzydmjo'
+      }
+    ];
+
+    function getAffiliateLabel(itemId) {
+      const found = AFFILIATE_CATALOG.find(x => x.id === itemId);
+      return found ? `${found.icon} ${found.title}` : itemId;
+    }
+
+    function trackAffiliateClick(itemId, context = 'home') {
+      try {
+        const data = getAnalyticsData();
+        data.affClicks = (data.affClicks || 0) + 1;
+        data.affItems = data.affItems || {};
+        data.affItems[itemId] = (data.affItems[itemId] || 0) + 1;
+        saveAnalyticsData(data);
+        fetch('/api/analytics', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          keepalive: true,
+          body: JSON.stringify({
+            action: 'aff_click',
+            affItem: itemId,
+            context
+          })
+        }).catch(() => {});
+      } catch (_) {}
+    }
+
+    function toggleAffiliateExpand() {
+      state.affExpanded = !state.affExpanded;
+      render();
+    }
+
+    function renderAffiliateCornerHtml(context = 'home', grade = 4, exam = 'TIMO') {
+      const g = Number(grade);
+      const scored = AFFILIATE_CATALOG.map((it, idx) => {
+        let score = 0;
+        if (it.exams.includes(exam)) score += 6;
+        else if (it.exams.includes('ALL')) score += 2;
+        if (!Number.isNaN(g) && it.grades.includes(g)) score += 3;
+        return { it, score, idx };
+      }).sort((a, b) => (b.score - a.score) || (a.idx - b.idx));
+
+      const showAll = context === 'home' && !!state.affExpanded;
+      const limit = context === 'results' ? 2 : (showAll ? scored.length : 4);
+      const list = scored.slice(0, limit).map(x => x.it);
+      const heading = context === 'results'
+        ? '📚 Gợi ý Sách & Học Cụ bổ trợ cho bài vừa làm'
+        : '📚 Tủ Sách & Học Cụ Khuyên Dùng Cho Bé';
+      const subtitle = context === 'results'
+        ? 'Tài liệu giấy & học cụ chính hãng trên Shopee giúp con rèn thêm ngoài giờ (hoàn toàn tùy chọn).'
+        : 'Hoàn toàn tùy chọn — mọi đề thi & bài giảng trên Web luôn miễn phí 100%. Gợi ý từ gian hàng uy tín trên Shopee:';
+
+      return `
+        <div class="card" style="margin-top:18px;border:1.5px solid #FDE68A;background:linear-gradient(160deg,#FFFDF7 0%,#FFFBEB 100%);padding:16px 18px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+            <div>
+              <div style="font-weight:900;font-size:1.05em;color:#92400E">${heading}</div>
+              <div style="font-size:0.83em;color:#78350F;line-height:1.4;margin-top:2px">${subtitle}</div>
+            </div>
+            <span style="font-size:0.72em;font-weight:800;padding:3px 9px;border-radius:999px;background:#FEF3C7;color:#B45309;border:1px solid #F59E0B;white-space:nowrap">🔗 Liên kết tiếp thị</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));gap:10px;margin-top:12px">
+            ${list.map(item => `
+              <a href="${item.url}" target="_blank" rel="noopener noreferrer sponsored" onclick="trackAffiliateClick('${item.id}','${context}')" style="text-decoration:none;background:white;border:1.5px solid #E2E8F0;border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;box-shadow:0 2px 6px rgba(15,23,42,0.04);transition:transform 0.15s">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px">
+                    <span style="font-size:0.72em;font-weight:800;padding:2px 8px;border-radius:999px;background:#FFF7ED;color:#C2410C;border:1px solid #FED7AA">${item.badge}</span>
+                    <span style="font-size:0.85em;font-weight:900;color:#DC2626">${item.price}</span>
+                  </div>
+                  <div style="font-weight:800;font-size:0.93em;color:#1E293B;line-height:1.35">${item.icon} ${item.title}</div>
+                  <div style="font-size:0.78em;color:#64748B;margin-top:3px;line-height:1.35">${item.sub}</div>
+                </div>
+                <div style="font-size:0.82em;font-weight:800;color:#EA580C;display:flex;justify-content:space-between;align-items:center;padding-top:6px;border-top:1px dashed #F1F5F9">
+                  <span>Xem trên Shopee</span>
+                  <span>↗</span>
+                </div>
+              </a>
+            `).join('')}
+          </div>
+          ${context === 'home' ? `
+            <div style="text-align:center;margin-top:10px">
+              <button type="button" onclick="toggleAffiliateExpand()" style="background:none;border:1px solid #F59E0B;color:#92400E;font-weight:800;font-size:0.8em;padding:4px 12px;border-radius:999px;cursor:pointer">
+                ${showAll ? 'Thu gọn danh sách ▲' : `Xem tất cả ${AFFILIATE_CATALOG.length} sách & học cụ khuyên dùng ▾`}
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      `;
     }
 
     function trackPageView(screenName = 'home') {
@@ -3194,10 +3366,15 @@
               <div style="font-size:2.1em;font-weight:900;color:#92400E;margin-top:2px">${analytics.examsCompleted || 0}</div>
               <div style="font-size:0.8em;color:#D97706;margin-top:2px;font-weight:700">Lượt chấm điểm</div>
             </div>
+            <div class="card" style="padding:16px;margin-bottom:0;border-left:5px solid #EA580C;background:linear-gradient(135deg, #FFFFFF, #FFF7ED)">
+              <div style="font-size:0.85em;color:#64748B;font-weight:700">🛒 Click Shopee (Web)</div>
+              <div style="font-size:2.1em;font-weight:900;color:#C2410C;margin-top:2px">${analytics.affClicks || 0}</div>
+              <div style="font-size:0.8em;color:#EA580C;margin-top:2px;font-weight:700">${Object.keys(analytics.affItems || {}).length} sản phẩm được bấm</div>
+            </div>
           </div>
         </div>
 
-        <!-- NGUỒN TRUY CẬP, QUỐC GIA & CHIẾN DỊCH UTM -->
+        <!-- NGUỒN TRUY CẬP, QUỐC GIA, CHIẾN DỊCH UTM & CLICK SHOPEE -->
         <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:14px;margin-bottom:16px">
           <div class="card" style="padding:14px;margin-bottom:0">
             <div style="font-weight:800;font-size:0.92em;color:#1E293B;margin-bottom:8px">🌐 Nguồn truy cập</div>
@@ -3225,6 +3402,15 @@
                 <strong style="color:#5B21B6">${v} click</strong>
               </div>
             `).join('') : '<div style="font-size:0.83em;color:#94A3B8">Gắn ?utm_campaign=... để đo từng bài</div>'}
+          </div>
+          <div class="card" style="padding:14px;margin-bottom:0">
+            <div style="font-weight:800;font-size:0.92em;color:#9A3412;margin-bottom:8px">🛒 Sách / Học cụ Shopee được bấm</div>
+            ${Object.keys(analytics.affItems || {}).length ? Object.entries(analytics.affItems).sort((a,b) => b[1]-a[1]).slice(0, 6).map(([k,v]) => `
+              <div style="display:flex;justify-content:space-between;gap:8px;font-size:0.83em;padding:4px 0;border-bottom:1px solid #F1F5F9">
+                <span style="font-weight:700;color:#1E293B">${getAffiliateLabel(k)}</span>
+                <strong style="color:#EA580C;white-space:nowrap">${v} click</strong>
+              </div>
+            `).join('') : '<div style="font-size:0.83em;color:#94A3B8">Chưa có lượt bấm từ Tủ Sách Web</div>'}
           </div>
         </div>
 
@@ -4745,6 +4931,8 @@
             📰 ĐỌC BÁO & TẠP CHÍ TOÁN TUỔI THƠ 1 & 2 (Trọn bộ 150+ Số) 📚
           </button>
         </div>
+
+        ${renderAffiliateCornerHtml('home', state.selectedGrade, state.selectedExam)}
       `;
 
       document.getElementById('nameInput').addEventListener('input', (e) => {
@@ -5913,6 +6101,8 @@
           <button class="btn btn-primary btn-lg" style="flex:1" onclick="startQuiz()">🔄 ${r.round === 'ikmc-mock-dynamic' ? 'Thi đề thử IKMC mới' : 'Làm đề tiếp theo'}</button>
           <button class="btn btn-outline btn-lg" style="flex:1" onclick="showScreen('home')">🏠 Về trang chủ</button>
         </div>
+
+        ${renderAffiliateCornerHtml('results', r.grade !== undefined ? r.grade : state.selectedGrade, r.exam || state.selectedExam)}
       `;
     }
 
