@@ -493,6 +493,406 @@
       "explanation": "10, 11, 12, 13, 14 → 5 số.",
       "image": null,
       "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-19-Q01",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2019 Khối 1 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Pattern",
+      "points": 3,
+      "number": 1,
+      "type": "mc",
+      "text": "Identify the number line pattern and fill in the blanks: 1, 6, 11, 16, (a), (b)\nTheo quy luật của dãy số, hãy điền số thay cho các chữ: 1, 6, 11, 16, (a), (b)",
+      "options": [
+        "A. a = 14, b = 18",
+        "B. a = 21, b = 26",
+        "C. a = 21, b = 25",
+        "D. a = 20, b = 25"
+      ],
+      "answer": "B",
+      "acceptedAnswers": [
+        "B",
+        "b"
+      ],
+      "explanation": "Mỗi số tăng thêm 5: 16 + 5 = 21 (a), 21 + 5 = 26 (b).",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-19-Q04",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2019 Khối 1 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Arithmetic",
+      "points": 3,
+      "number": 2,
+      "type": "mc",
+      "text": "Calculate: 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 = ?\nTính: 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 = ?",
+      "options": [
+        "A. 35",
+        "B. 40",
+        "C. 45",
+        "D. 50"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "C",
+        "c"
+      ],
+      "explanation": "(1+9)+(2+8)+(3+7)+(4+6)+5 = 40 + 5 = 45.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-19-Q05",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2019 Khối 1 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Age",
+      "points": 3,
+      "number": 3,
+      "type": "mc",
+      "text": "Father is 28 years older than Melvin and mother is 24 years older than Melvin. What is the age difference between father and mother?\nBố nhiều hơn Melvin 28 tuổi và mẹ nhiều hơn Melvin 24 tuổi. Hiệu số tuổi của bố và mẹ là bao nhiêu?",
+      "options": [
+        "A. 2",
+        "B. 3",
+        "C. 4",
+        "D. 5"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "C",
+        "c"
+      ],
+      "explanation": "28 − 24 = 4 tuổi.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-19-Q07",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2019 Khối 1 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Arithmetic",
+      "points": 3,
+      "number": 4,
+      "type": "mc",
+      "text": "Calculate: 8 − 7 + 6 − 5 + 4 − 3 + 2 − 1 = ?\nTính: 8 − 7 + 6 − 5 + 4 − 3 + 2 − 1 = ?",
+      "options": [
+        "A. 4",
+        "B. 6",
+        "C. 7",
+        "D. 10"
+      ],
+      "answer": "A",
+      "acceptedAnswers": [
+        "A",
+        "a"
+      ],
+      "explanation": "Ghép 4 cặp: (8−7)+(6−5)+(4−3)+(2−1) = 1+1+1+1 = 4.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-19-Q09",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2019 Khối 1 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Money",
+      "points": 3,
+      "number": 5,
+      "type": "mc",
+      "text": "Hafiz has RM15. He bought a book with RM3.20 and some food with RM4.90. How much money does he have left?\nHafiz có số tiền 15 RM. Cậu ấy mua một cuốn sách giá 3.20 RM và đồ ăn giá 4.90 RM. Hỏi cậu ấy còn bao nhiêu tiền?",
+      "options": [
+        "A. 8.10 RM",
+        "B. 5.30 RM",
+        "C. 7.20 RM",
+        "D. 6.90 RM"
+      ],
+      "answer": "D",
+      "acceptedAnswers": [
+        "D",
+        "d"
+      ],
+      "explanation": "15 − (3.20 + 4.90) = 15 − 8.10 = 6.90 RM.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-19-Q11",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2019 Khối 1 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Word Problem",
+      "points": 4,
+      "number": 6,
+      "type": "mc",
+      "text": "Cindy has 12 stamps. She uses 3 stamps, and uses another 5 stamps. Lastly she bought 6 stamps. How many stamps does she have now?\nCindy có 12 cái tem. Cô ấy dùng 3 cái tem, rồi dùng thêm 5 cái nữa. Cuối cùng mua thêm 6 cái. Hỏi hiện tại có bao nhiêu cái tem?",
+      "options": [
+        "A. 6",
+        "B. 8",
+        "C. 10",
+        "D. 12"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "C",
+        "c"
+      ],
+      "explanation": "12 − 3 − 5 + 6 = 10 cái tem.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-19-Q15",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2019 Khối 1 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Cryptarithm",
+      "points": 4,
+      "number": 7,
+      "type": "mc",
+      "text": "Find the value of X and Y in: 6X + Y7 = 94.\nTrong tổng sau, tìm giá trị của X và Y: 6X + Y7 = 94.",
+      "options": [
+        "A. X = 7, Y = 2",
+        "B. X = 3, Y = 3",
+        "C. X = 7, Y = 3",
+        "D. X = 2, Y = 2"
+      ],
+      "answer": "A",
+      "acceptedAnswers": [
+        "A",
+        "a"
+      ],
+      "explanation": "X + 7 = 14 → X = 7 (nhớ 1). 6 + Y + 1 = 9 → Y = 2. Kiểm tra: 67 + 27 = 94.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-19-Q16",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2019 Khối 1 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Intervals",
+      "points": 4,
+      "number": 8,
+      "type": "mc",
+      "text": "The clock rings 3 times, it uses 2 seconds. The clock rings 5 times, how much time is needed?\nChuông đồng hồ kêu 3 tiếng trong 2 giây. Hỏi chuông kêu 5 tiếng trong bao nhiêu giây?",
+      "options": [
+        "A. 5",
+        "B. 4",
+        "C. 8",
+        "D. 10"
+      ],
+      "answer": "B",
+      "acceptedAnswers": [
+        "B",
+        "b"
+      ],
+      "explanation": "3 tiếng có 2 khoảng nghỉ → 1 khoảng nghỉ = 1 giây. 5 tiếng có 4 khoảng nghỉ = 4 giây.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-19-Q17",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2019 Khối 1 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Transfer",
+      "points": 4,
+      "number": 9,
+      "type": "mc",
+      "text": "After big brother gave 4 books to little brother, they have the same number of books. Initially, how many books did big brother have more than little brother?\nSau khi anh trai đưa 4 quyển sách cho em trai, hai anh em bằng nhau. Ban đầu anh nhiều hơn em bao nhiêu quyển sách?",
+      "options": [
+        "A. 4",
+        "B. 8",
+        "C. 10",
+        "D. 12"
+      ],
+      "answer": "B",
+      "acceptedAnswers": [
+        "B",
+        "b"
+      ],
+      "explanation": "Chênh lệch ban đầu = 4 × 2 = 8 quyển.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-19-Q18",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2019 Khối 1 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Arithmetic",
+      "points": 4,
+      "number": 10,
+      "type": "mc",
+      "text": "Find the answer: 45 + 37 + 55 + 63 + 51 + 49 = ?\nTìm kết quả phép tính: 45 + 37 + 55 + 63 + 51 + 49 = ?",
+      "options": [
+        "A. 250",
+        "B. 355",
+        "C. 200",
+        "D. 300"
+      ],
+      "answer": "D",
+      "acceptedAnswers": [
+        "D",
+        "d"
+      ],
+      "explanation": "(45+55)+(37+63)+(51+49) = 100+100+100 = 300.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-19-Q19",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2019 Khối 1 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Counting",
+      "points": 4,
+      "number": 11,
+      "type": "mc",
+      "text": "A teacher brought her 2 sons, 12 male students and 16 female students to a theme park. How many tickets are required?\nMột cô giáo đưa 2 con trai, 12 học sinh nam và 16 học sinh nữ tới công viên. Hỏi cần bao nhiêu vé?",
+      "options": [
+        "A. 28",
+        "B. 30",
+        "C. 31",
+        "D. 32"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "C",
+        "c"
+      ],
+      "explanation": "Cô giáo (1) + 2 + 12 + 16 = 31 vé.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-19-Q20",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2019 Khối 1 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Logic",
+      "points": 4,
+      "number": 12,
+      "type": "mc",
+      "text": "Vivian used the same amount of money to buy 2 books and 3 erasers. Which statement below is correct?\nVivian dùng cùng một số tiền để mua 2 cuốn sách hoặc 3 cục tẩy. Kết luận nào đúng?",
+      "options": [
+        "A. The book is more expensive / Cuốn sách đắt hơn",
+        "B. The eraser is more expensive / Cục tẩy đắt hơn",
+        "C. Same price / Giá như nhau",
+        "D. None of the above / Không kết luận nào đúng"
+      ],
+      "answer": "A",
+      "acceptedAnswers": [
+        "A",
+        "a"
+      ],
+      "explanation": "Cùng số tiền mua được ít sách hơn (2 < 3) → cuốn sách đắt hơn.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-19-Q21",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2019 Khối 1 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Inequality",
+      "points": 6,
+      "number": 13,
+      "type": "mc",
+      "text": "( ) − 18 < 34 × 3. What is the largest whole number that can be filled in ( )?\nTrong biểu thức trên, số tự nhiên lớn nhất có thể điền vào ( ) là số nào?",
+      "options": [
+        "A. 120",
+        "B. 119",
+        "C. 84",
+        "D. 83"
+      ],
+      "answer": "B",
+      "acceptedAnswers": [
+        "B",
+        "b"
+      ],
+      "explanation": "34 × 3 = 102 → ( ) < 102 + 18 = 120 → lớn nhất là 119.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-19-Q22",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2019 Khối 1 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Equations",
+      "points": 6,
+      "number": 14,
+      "type": "mc",
+      "text": "6 + 9 = 1 + 4 + A;  4 + 4 = 10 − 6 + B. What is the product of A and B?\nTừ các biểu thức trên, tích của A và B bằng bao nhiêu?",
+      "options": [
+        "A. 20",
+        "B. 26",
+        "C. 40",
+        "D. 60"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "C",
+        "c"
+      ],
+      "explanation": "A = 15 − 5 = 10; B = 8 − 4 = 4 → A × B = 10 × 4 = 40.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-19-Q23",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2019 Khối 1 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Logic",
+      "points": 6,
+      "number": 15,
+      "type": "mc",
+      "text": "Ali, Abu and Ahmad went on a race. Abu is slower than Ali, and Ahmad is neither first nor last. Who is first?\nAli, Abu và Ahmad chạy đua. Abu chậm hơn Ali, Ahmad không nhất cũng không bét. Ai về đầu tiên?",
+      "options": [
+        "A. Ali is first / Ali về đầu tiên",
+        "B. Abu is first / Abu về đầu tiên",
+        "C. Ahmad is first / Ahmad về đầu tiên",
+        "D. None of the above / Không kết luận nào đúng"
+      ],
+      "answer": "A",
+      "acceptedAnswers": [
+        "A",
+        "a"
+      ],
+      "explanation": "Ahmad về nhì; Abu chậm hơn Ali → Ali nhất, Ahmad nhì, Abu bét.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-19-Q25",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2019 Khối 1 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Working Backwards",
+      "points": 6,
+      "number": 16,
+      "type": "mc",
+      "text": "A number subtract 2, add 4, and subtract 5 gives 5. What is the original number?\nMột số trừ đi 2, cộng với 4, rồi trừ đi 5 thì còn lại 5. Số ban đầu là số nào?",
+      "options": [
+        "A. 3",
+        "B. 4",
+        "C. 7",
+        "D. 8"
+      ],
+      "answer": "D",
+      "acceptedAnswers": [
+        "D",
+        "d"
+      ],
+      "explanation": "Tính ngược: 5 + 5 − 4 + 2 = 8. Kiểm tra: 8 − 2 + 4 − 5 = 5.",
+      "image": null,
+      "svg": null
     }
   ],
   "grade2": [
@@ -1222,6 +1622,481 @@
       "explanation": "10, 20, 21 → đúng 3 số.",
       "image": null,
       "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-19-Q01",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2019 Khối 2 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Arithmetic",
+      "points": 3,
+      "number": 1,
+      "type": "mc",
+      "text": "Calculate: 21 + 79 + 88 + 99 + 12 + 1 = ?\nTính: 21 + 79 + 88 + 99 + 12 + 1 = ?",
+      "options": [
+        "A. 200",
+        "B. 300",
+        "C. 301",
+        "D. 302"
+      ],
+      "answer": "B",
+      "acceptedAnswers": [
+        "B",
+        "b"
+      ],
+      "explanation": "(21+79)+(88+12)+(99+1) = 100+100+100 = 300.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-19-Q02",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2019 Khối 2 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Pattern",
+      "points": 3,
+      "number": 2,
+      "type": "mc",
+      "text": "A, B, B, C, D, D, D, A, B, B, C, D, D, D, ... Find the 24th letter.\nTheo quy luật trên, chữ cái thứ 24 là chữ nào?",
+      "options": [
+        "A. A",
+        "B. B",
+        "C. C",
+        "D. D"
+      ],
+      "answer": "B",
+      "acceptedAnswers": [
+        "B",
+        "b"
+      ],
+      "explanation": "Chu kỳ 7 chữ (A,B,B,C,D,D,D). 24 ÷ 7 = 3 dư 3 → chữ thứ 3 là B.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-19-Q04",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2019 Khối 2 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Fractions",
+      "points": 3,
+      "number": 3,
+      "type": "mc",
+      "text": "Albert has read 26 pages which is half of the book. How many pages does the book have?\nAlbert đã đọc 26 trang, tức một nửa cuốn sách. Hỏi cuốn sách có bao nhiêu trang?",
+      "options": [
+        "A. 26",
+        "B. 50",
+        "C. 52",
+        "D. 60"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "C",
+        "c"
+      ],
+      "explanation": "26 × 2 = 52 trang.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-19-Q05",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2019 Khối 2 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Intervals",
+      "points": 3,
+      "number": 4,
+      "type": "mc",
+      "text": "A piece of wood is cut into 4 segments using 6 minutes. How many minutes are needed to cut it into 8 segments?\nMột thanh gỗ cắt thành 4 đoạn mất 6 phút. Hỏi cắt thành 8 đoạn mất bao nhiêu phút?",
+      "options": [
+        "A. 10",
+        "B. 12",
+        "C. 14",
+        "D. 16"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "C",
+        "c"
+      ],
+      "explanation": "4 đoạn = 3 lần cắt → 1 lần cắt = 2 phút. 8 đoạn = 7 lần cắt = 14 phút.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-19-Q06",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2019 Khối 2 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Transfer",
+      "points": 3,
+      "number": 5,
+      "type": "mc",
+      "text": "Hung Hung has 28 pencils, Andy has 14 pencils. How many pencils must Hung Hung give Andy so both have the same number?\nHung Hung có 28 bút chì, Andy có 14 bút chì. Cần chuyển bao nhiêu bút từ Hung Hung sang Andy để hai bạn bằng nhau?",
+      "options": [
+        "A. 7",
+        "B. 10",
+        "C. 14",
+        "D. 28"
+      ],
+      "answer": "A",
+      "acceptedAnswers": [
+        "A",
+        "a"
+      ],
+      "explanation": "(28 − 14) ÷ 2 = 7 cái bút.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-19-Q08",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2019 Khối 2 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Logic",
+      "points": 3,
+      "number": 6,
+      "type": "mc",
+      "text": "A child needs 5 minutes to finish eating an apple. How many minutes does it take for 4 children to finish 4 same apples?\n1 đứa trẻ mất 5 phút ăn xong 1 quả táo. Hỏi 4 đứa trẻ ăn 4 quả táo giống vậy mất bao nhiêu phút?",
+      "options": [
+        "A. 5",
+        "B. 6",
+        "C. 8",
+        "D. 20"
+      ],
+      "answer": "A",
+      "acceptedAnswers": [
+        "A",
+        "a"
+      ],
+      "explanation": "Cả 4 em ăn cùng lúc nên vẫn chỉ mất 5 phút.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-19-Q09",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2019 Khối 2 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Division",
+      "points": 3,
+      "number": 7,
+      "type": "mc",
+      "text": "There are 27 trees. Every child plants 3 trees. How many children are there?\nCó 27 cái cây. Mỗi đứa trẻ trồng 3 cái cây. Hỏi có bao nhiêu đứa trẻ?",
+      "options": [
+        "A. 6",
+        "B. 7",
+        "C. 8",
+        "D. 9"
+      ],
+      "answer": "D",
+      "acceptedAnswers": [
+        "D",
+        "d"
+      ],
+      "explanation": "27 ÷ 3 = 9 đứa trẻ.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-19-Q11",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2019 Khối 2 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Working Backwards",
+      "points": 4,
+      "number": 8,
+      "type": "mc",
+      "text": "A number, if added 2, then subtracted 6, gives 10. What is the number?\nMột số cộng 2 rồi trừ 6 thì được 10. Số đó là số nào?",
+      "options": [
+        "A. 6",
+        "B. 8",
+        "C. 10",
+        "D. 14"
+      ],
+      "answer": "D",
+      "acceptedAnswers": [
+        "D",
+        "d"
+      ],
+      "explanation": "Tính ngược: 10 + 6 − 2 = 14.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-19-Q13",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2019 Khối 2 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Maximization",
+      "points": 4,
+      "number": 9,
+      "type": "mc",
+      "text": "Edmund divides 20 flags into 5 groups with different positive amounts. What is the largest number of flags a group can have?\nEdmund chia 20 lá cờ thành 5 nhóm số lượng khác nhau (mỗi nhóm ít nhất 1). Số lá cờ lớn nhất có thể trong một nhóm là bao nhiêu?",
+      "options": [
+        "A. 4",
+        "B. 5",
+        "C. 10",
+        "D. 16"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "C",
+        "c"
+      ],
+      "explanation": "4 nhóm nhỏ nhất là 1, 2, 3, 4 (tổng 10) → nhóm lớn nhất = 20 − 10 = 10.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-19-Q14",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2019 Khối 2 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Arithmetic",
+      "points": 4,
+      "number": 10,
+      "type": "mc",
+      "text": "Calculate: 200 − 11 − 22 − 47 − 39 − 28 − 3 = ?\nTính: 200 − 11 − 22 − 47 − 39 − 28 − 3 = ?",
+      "options": [
+        "A. 123",
+        "B. 50",
+        "C. 23",
+        "D. 11"
+      ],
+      "answer": "B",
+      "acceptedAnswers": [
+        "B",
+        "b"
+      ],
+      "explanation": "200 − (11+39) − (22+28) − (47+3) = 200 − 50 − 50 − 50 = 50.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-19-Q17",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2019 Khối 2 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Rate",
+      "points": 4,
+      "number": 11,
+      "type": "mc",
+      "text": "6 sheep eat 96kg of grass in 8 days. On average, how much grass does 1 sheep eat every day?\n6 con cừu ăn 96kg cỏ trong 8 ngày. Trung bình 1 con cừu ăn 1 ngày bao nhiêu kg cỏ?",
+      "options": [
+        "A. 2",
+        "B. 4",
+        "C. 6",
+        "D. 12"
+      ],
+      "answer": "A",
+      "acceptedAnswers": [
+        "A",
+        "a"
+      ],
+      "explanation": "96 ÷ 6 ÷ 8 = 2 kg/ngày.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-19-Q18",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2019 Khối 2 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Combinatorics",
+      "points": 4,
+      "number": 12,
+      "type": "mc",
+      "text": "Using the digits 7, 3, 4, 2, how many different 4-digit numbers can be made?\nTừ 4 chữ số 7, 3, 4, 2 lập được bao nhiêu số có 4 chữ số khác nhau?",
+      "options": [
+        "A. 24",
+        "B. 20",
+        "C. 16",
+        "D. 14"
+      ],
+      "answer": "A",
+      "acceptedAnswers": [
+        "A",
+        "a"
+      ],
+      "explanation": "4 × 3 × 2 × 1 = 24 số.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-19-Q19",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2019 Khối 2 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Calendar",
+      "points": 4,
+      "number": 13,
+      "type": "mc",
+      "text": "It is Tuesday on 1-3-2016. What day is it on 31-3-2016?\nNgày 1-3-2016 là thứ Ba. Hỏi ngày 31-3-2016 là thứ mấy?",
+      "options": [
+        "A. Monday / Thứ Hai",
+        "B. Tuesday / Thứ Ba",
+        "C. Wednesday / Thứ Tư",
+        "D. Thursday / Thứ Năm"
+      ],
+      "answer": "D",
+      "acceptedAnswers": [
+        "D",
+        "d"
+      ],
+      "explanation": "31 − 1 = 30 ngày = 4 tuần + 2 ngày → Thứ Ba + 2 = Thứ Năm.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-19-Q20",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2019 Khối 2 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Working Backwards",
+      "points": 4,
+      "number": 14,
+      "type": "mc",
+      "text": "A plant doubles its height every day. After 20 days, its height is 20cm. On which day is its height 5cm?\nCây tăng gấp đôi chiều cao mỗi ngày. Ngày 20 cao 20cm. Hỏi ngày thứ mấy cây cao 5cm?",
+      "options": [
+        "A. 19",
+        "B. 18",
+        "C. 10",
+        "D. 5"
+      ],
+      "answer": "B",
+      "acceptedAnswers": [
+        "B",
+        "b"
+      ],
+      "explanation": "Ngày 19 cao 10cm; ngày 18 cao 5cm.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-19-Q21",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2019 Khối 2 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Word Problem",
+      "points": 6,
+      "number": 15,
+      "type": "mc",
+      "text": "A full pail of water weighs 20kg. After half the water is used, it weighs 11kg. What is the weight of the empty pail?\nThùng đầy nước nặng 20kg. Dùng hết nửa lượng nước còn nặng 11kg. Hỏi cái thùng nặng mấy kg?",
+      "options": [
+        "A. 2",
+        "B. 9",
+        "C. 11",
+        "D. 18"
+      ],
+      "answer": "A",
+      "acceptedAnswers": [
+        "A",
+        "a"
+      ],
+      "explanation": "Nửa lượng nước = 20 − 11 = 9kg → cả lượng nước = 18kg → vỏ thùng = 20 − 18 = 2kg.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-19-Q22",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2019 Khối 2 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Division",
+      "points": 6,
+      "number": 16,
+      "type": "mc",
+      "text": "There are 31 apples. How many apples must be removed so 9 children share equally, and how many does each child get?\nCó 31 quả táo. Cần bỏ đi mấy quả để chia đều cho 9 em, và mỗi em được mấy quả?",
+      "options": [
+        "A. 4; 4",
+        "B. 4; 3",
+        "C. 3; 4",
+        "D. 3; 2"
+      ],
+      "answer": "B",
+      "acceptedAnswers": [
+        "B",
+        "b"
+      ],
+      "explanation": "31 ÷ 9 = 3 dư 4 → bỏ 4 quả, mỗi em được 3 quả.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-19-Q23",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2019 Khối 2 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Counting Digits",
+      "points": 6,
+      "number": 17,
+      "type": "mc",
+      "text": "From 0 to 100, how many times does the digit “5” appear?\nTừ 0 đến 100, chữ số “5” xuất hiện bao nhiêu lần?",
+      "options": [
+        "A. 10",
+        "B. 18",
+        "C. 20",
+        "D. 25"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "C",
+        "c"
+      ],
+      "explanation": "10 lần ở hàng đơn vị + 10 lần ở hàng chục (50–59) = 20 lần.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-19-Q24",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2019 Khối 2 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Place Value",
+      "points": 6,
+      "number": 18,
+      "type": "mc",
+      "text": "Smallest 3-digit number minus largest 2-digit number plus largest 1-digit number = ?\nSố nhỏ nhất 3 chữ số trừ số lớn nhất 2 chữ số rồi cộng số lớn nhất 1 chữ số bằng bao nhiêu?",
+      "options": [
+        "A. 10",
+        "B. 11",
+        "C. 208",
+        "D. 909"
+      ],
+      "answer": "A",
+      "acceptedAnswers": [
+        "A",
+        "a"
+      ],
+      "explanation": "100 − 99 + 9 = 10.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-19-Q25",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2019 Khối 2 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Correction",
+      "points": 6,
+      "number": 19,
+      "type": "mc",
+      "text": "In an addition, Mulan misread 1 as 7 in the ones place and 6 as 9 in the tens place, getting 175. What is the correct sum?\nKhi cộng, Mulan nhìn nhầm 1 thành 7 ở hàng đơn vị và 6 thành 9 ở hàng chục, ra kết quả 175. Kết quả đúng là bao nhiêu?",
+      "options": [
+        "A. 78",
+        "B. 114",
+        "C. 139",
+        "D. 231"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "C",
+        "c"
+      ],
+      "explanation": "Cộng thừa (7−1) + (90−60) = 6 + 30 = 36 → đáp án đúng = 175 − 36 = 139.",
+      "image": null,
+      "svg": null
     }
   ],
   "grade3": [
@@ -1839,6 +2714,366 @@
       "explanation": "1 + 1 + 2 + 3 + 4 = 11 miếng.",
       "image": null,
       "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-19-Q01",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2019 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Arithmetic",
+      "points": 3,
+      "number": 1,
+      "type": "fill",
+      "text": "Calculate: 299999 + 29999 + 2999 + 299 + 29 + 9 = ?\nTính: 299999 + 29999 + 2999 + 299 + 29 + 9 = ?",
+      "answer": "333334",
+      "acceptedAnswers": [
+        "333334"
+      ],
+      "explanation": "300000+30000+3000+300+30+10 − 6 = 333340 − 6 = 333334.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-19-Q04",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2019 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Pattern",
+      "points": 3,
+      "number": 2,
+      "type": "fill",
+      "text": "Identify the pattern and fill in the blank:\n1 × 9 + 2 = 11\n12 × 9 + 3 = 111\n123 × 9 + 4 = 1111\n1234567 × 9 + 8 = ( ? )",
+      "answer": "11111111",
+      "acceptedAnswers": [
+        "11111111"
+      ],
+      "explanation": "Quy luật cho kết quả gồm 8 chữ số 1 liên tiếp: 11111111.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-19-Q06",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2019 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Pattern",
+      "points": 3,
+      "number": 3,
+      "type": "fill",
+      "text": "240, 120, Y, 30, 15, ... Find the sum of the 1st and 3rd numbers.\nTheo quy luật dãy số trên, tính tổng số đầu tiên và số thứ ba.",
+      "answer": "300",
+      "acceptedAnswers": [
+        "300"
+      ],
+      "explanation": "Mỗi số chia 2 → Y = 60. Tổng = 240 + 60 = 300.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-19-Q07",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2019 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Divisibility",
+      "points": 3,
+      "number": 4,
+      "type": "fill",
+      "text": "Between 10 and 40, how many multiples of 3 are there?\nGiữa 10 và 40 có bao nhiêu số chia hết cho 3?",
+      "answer": "10",
+      "acceptedAnswers": [
+        "10"
+      ],
+      "explanation": "12, 15, 18, 21, 24, 27, 30, 33, 36, 39 → 10 số.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-19-Q08",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2019 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Intervals",
+      "points": 3,
+      "number": 5,
+      "type": "fill",
+      "text": "12 children line up. The distance between adjacent children is 6m. How long is the line (m)?\n12 bạn xếp hàng, hai bạn cạnh nhau cách 6m. Hàng dài bao nhiêu mét?",
+      "answer": "66",
+      "acceptedAnswers": [
+        "66"
+      ],
+      "explanation": "(12 − 1) × 6 = 66 m.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-19-Q09",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2019 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Overlap",
+      "points": 3,
+      "number": 6,
+      "type": "fill",
+      "text": "Two nailed boards have total length 160cm, overlapping by 45cm. One board is 85cm long. Length of the other board (cm)?\nHai tấm ván ghép lại dài 160cm, chồng nhau 45cm. Một tấm dài 85cm, tìm chiều dài tấm kia (cm).",
+      "answer": "120",
+      "acceptedAnswers": [
+        "120"
+      ],
+      "explanation": "160 + 45 − 85 = 120 cm.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-19-Q10",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2019 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Average",
+      "points": 4,
+      "number": 7,
+      "type": "fill",
+      "text": "Jia Xin read 27 pages on day 1 and 54 pages in the remaining 2 days. Average pages read per day?\nJia Xin đọc 27 trang ngày đầu và 54 trang trong 2 ngày sau. Trung bình mỗi ngày đọc mấy trang?",
+      "answer": "27",
+      "acceptedAnswers": [
+        "27"
+      ],
+      "explanation": "(27 + 54) ÷ 3 = 81 ÷ 3 = 27 trang.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-19-Q11",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2019 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Rate",
+      "points": 4,
+      "number": 8,
+      "type": "fill",
+      "text": "A worker makes 160 spare parts in 4 hours. How many parts in 7 hours?\nMột công nhân làm 160 phụ tùng trong 4 giờ. Trong 7 giờ làm được bao nhiêu phụ tùng?",
+      "answer": "280",
+      "acceptedAnswers": [
+        "280"
+      ],
+      "explanation": "(160 ÷ 4) × 7 = 40 × 7 = 280 phụ tùng.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-19-Q12",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2019 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Working Backwards",
+      "points": 4,
+      "number": 9,
+      "type": "fill",
+      "text": "A number added 5, multiplied by 6, and subtracted 9 gives 27. What is the number?\nMột số cộng 5, nhân 6, trừ 9 được 27. Số đó là bao nhiêu?",
+      "answer": "1",
+      "acceptedAnswers": [
+        "1"
+      ],
+      "explanation": "(27 + 9) ÷ 6 − 5 = 6 − 5 = 1.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-19-Q13",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2019 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Sum-Ratio",
+      "points": 4,
+      "number": 10,
+      "type": "fill",
+      "text": "Total of 220 chickens and ducks. Chickens are 20 less than 3 times ducks. How many chickens?\nGà và vịt tổng 220 con. Số gà ít hơn 3 lần số vịt 20 con. Hỏi có bao nhiêu con gà?",
+      "answer": "160",
+      "acceptedAnswers": [
+        "160"
+      ],
+      "explanation": "4 × vịt = 240 → vịt = 60, gà = 220 − 60 = 160 con.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-19-Q14",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2019 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Pattern",
+      "points": 4,
+      "number": 11,
+      "type": "fill",
+      "text": "Number sequence: 6, 7, 9, 8, 0, 1, 6, 7, 9, 8, 0, 1, ... What is the 126th number?\nTìm số thứ 126 trong dãy tuần hoàn trên.",
+      "answer": "1",
+      "acceptedAnswers": [
+        "1"
+      ],
+      "explanation": "Chu kỳ 6 số. 126 chia hết cho 6 → số cuối chu kỳ là 1.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-19-Q15",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2019 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Transfer",
+      "points": 4,
+      "number": 12,
+      "type": "fill",
+      "text": "If 7 students move from class 1 to class 2, class 1 has 3 fewer students than class 2. Initially, how many more students did class 1 have?\nChuyển 7 học sinh từ lớp 1 sang lớp 2 thì lớp 1 ít hơn lớp 2 là 3 em. Ban đầu lớp 1 nhiều hơn lớp 2 bao nhiêu em?",
+      "answer": "11",
+      "acceptedAnswers": [
+        "11"
+      ],
+      "explanation": "7 × 2 − 3 = 11 học sinh.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-19-Q16",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2019 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Age",
+      "points": 4,
+      "number": 13,
+      "type": "fill",
+      "text": "Mei Mei is 9 and mother is 37. After how many years will mother be 3 times as old as Mei Mei?\nMei Mei 9 tuổi, mẹ 37 tuổi. Sau bao nhiêu năm tuổi mẹ gấp 3 lần tuổi Mei Mei?",
+      "answer": "5",
+      "acceptedAnswers": [
+        "5"
+      ],
+      "explanation": "Hiệu tuổi = 28 = 2 phần → khi đó con 14 tuổi → sau 14 − 9 = 5 năm.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-19-Q18",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2019 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Intervals",
+      "points": 4,
+      "number": 14,
+      "type": "fill",
+      "text": "A wire is cut into 5m segments. After 6 cuts it is used up. Total length of the wire (m)?\nCuộn dây cắt thành đoạn 5m, cắt 6 lần thì hết. Hỏi cuộn dây dài bao nhiêu mét?",
+      "answer": "35",
+      "acceptedAnswers": [
+        "35"
+      ],
+      "explanation": "6 lần cắt = 7 đoạn → 7 × 5 = 35 m.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-19-Q19",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2019 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Geometry",
+      "points": 4,
+      "number": 15,
+      "type": "fill",
+      "text": "A rectangle has perimeter 42cm. Length is twice width. What is the length (cm)?\nHình chữ nhật chu vi 42cm, chiều dài gấp đôi chiều rộng. Chiều dài là bao nhiêu cm?",
+      "answer": "14",
+      "acceptedAnswers": [
+        "14"
+      ],
+      "explanation": "Nửa chu vi = 21 = 3 phần → rộng 7cm, dài 14cm.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-19-Q20",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2019 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Inclusion-Exclusion",
+      "points": 4,
+      "number": 16,
+      "type": "fill",
+      "text": "36 students took a 2-question test. 21 got Q1 right, 18 got Q2 right, all got at least one right. How many got both right?\n36 học sinh thi 2 câu; 21 đúng câu 1, 18 đúng câu 2, ai cũng đúng ít nhất 1 câu. Bao nhiêu bạn đúng cả hai?",
+      "answer": "3",
+      "acceptedAnswers": [
+        "3"
+      ],
+      "explanation": "21 + 18 − 36 = 3 học sinh.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-19-Q21",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2019 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Balancing",
+      "points": 6,
+      "number": 17,
+      "type": "fill",
+      "text": "Class A has 42 students, class B has 35. 25 new students arrive so both classes end up equal. How many join class A?\nLớp A có 42 HS, lớp B có 35 HS. Thêm 25 HS mới sao cho 2 lớp bằng nhau. Hỏi lớp A thêm bao nhiêu HS?",
+      "answer": "9",
+      "acceptedAnswers": [
+        "9"
+      ],
+      "explanation": "Tổng sau = 42+35+25 = 102 → mỗi lớp 51 HS → lớp A thêm 51 − 42 = 9 HS.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-19-Q22",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2019 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Arithmetic Series",
+      "points": 6,
+      "number": 18,
+      "type": "fill",
+      "text": "First term is 8, last term is 204, total 20 terms. What is the sum of all terms?\nDãy cách đều có số đầu 8, số cuối 204, gồm 20 số hạng. Tính tổng dãy.",
+      "answer": "2120",
+      "acceptedAnswers": [
+        "2120"
+      ],
+      "explanation": "(8 + 204) × 20 ÷ 2 = 212 × 10 = 2120.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-19-Q23",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2019 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Remainder",
+      "points": 6,
+      "number": 19,
+      "type": "fill",
+      "text": "A natural number > 1 leaves the same remainder 1 when divided by 2, 3, and 5. Smallest such number?\nSố tự nhiên > 1 nhỏ nhất chia 2, 3, 5 đều dư 1 là số nào?",
+      "answer": "31",
+      "acceptedAnswers": [
+        "31"
+      ],
+      "explanation": "BCNN(2,3,5) + 1 = 30 + 1 = 31.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-19-Q25",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2019 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Units",
+      "points": 6,
+      "number": 20,
+      "type": "fill",
+      "text": "Find (?): 3m + 4.5m = (?) ÷ 10 cm.\nTìm (?): 3m + 4.5m = (?) ÷ 10 cm.",
+      "answer": "7500",
+      "acceptedAnswers": [
+        "7500"
+      ],
+      "explanation": "7.5 m = 750 cm → (?) = 750 × 10 = 7500.",
+      "image": null,
+      "svg": null
     }
   ],
   "grade4": [
@@ -2144,132 +3379,6 @@
       "svg": null
     },
     {
-      "id": "ASMO-REAL-G4-19-Q03",
-      "exam": "ASMO",
-      "grade": 4,
-      "round": "ASMO 2019 Year 4 School Round (Official • English)",
-      "topic": "Speed & Distance",
-      "points": 3,
-      "number": 1,
-      "type": "fill",
-      "text": "At the same time, two cars depart from A and B respectively. One car moves at 62 km/h while the other moves at 65 km/h. After 5 hours, both cars meet together. What is the distance between A and B (in km)?",
-      "answer": "635",
-      "acceptedAnswers": [
-        "635"
-      ],
-      "explanation": "(62 + 65) × 5 = 127 × 5 = 635 km.",
-      "image": null,
-      "svg": null
-    },
-    {
-      "id": "ASMO-REAL-G4-19-Q04",
-      "exam": "ASMO",
-      "grade": 4,
-      "round": "ASMO 2019 Year 4 School Round (Official • English)",
-      "topic": "Planting Trees",
-      "points": 3,
-      "number": 2,
-      "type": "fill",
-      "text": "A pond has a perimeter of 1500m. A tree is planted every 6m around the pond. How many trees are planted?",
-      "answer": "250",
-      "acceptedAnswers": [
-        "250"
-      ],
-      "explanation": "Closed loop: 1500 ÷ 6 = 250 trees.",
-      "image": null,
-      "svg": null
-    },
-    {
-      "id": "ASMO-REAL-G4-19-Q05",
-      "exam": "ASMO",
-      "grade": 4,
-      "round": "ASMO 2019 Year 4 School Round (Official • English)",
-      "topic": "Arithmetic",
-      "points": 3,
-      "number": 3,
-      "type": "fill",
-      "text": "Calculate: 333 × 334 + 999 × 222 = ?",
-      "answer": "333000",
-      "acceptedAnswers": [
-        "333000"
-      ],
-      "explanation": "333×334 + 333×3×222 = 333×(334 + 666) = 333×1000 = 333000.",
-      "image": null,
-      "svg": null
-    },
-    {
-      "id": "ASMO-REAL-G4-19-Q06",
-      "exam": "ASMO",
-      "grade": 4,
-      "round": "ASMO 2019 Year 4 School Round (Official • English)",
-      "topic": "Inclusion-Exclusion",
-      "points": 4,
-      "number": 4,
-      "type": "fill",
-      "text": "A tourism company has 36 workers. 24 can speak English, 18 can speak French, and 4 cannot speak either language. How many workers can speak both languages?",
-      "answer": "10",
-      "acceptedAnswers": [
-        "10"
-      ],
-      "explanation": "24 + 18 − (36 − 4) = 42 − 32 = 10 workers.",
-      "image": null,
-      "svg": null
-    },
-    {
-      "id": "ASMO-REAL-G4-19-Q07",
-      "exam": "ASMO",
-      "grade": 4,
-      "round": "ASMO 2019 Year 4 School Round (Official • English)",
-      "topic": "Average",
-      "points": 4,
-      "number": 5,
-      "type": "fill",
-      "text": "A television factory produced 3300 units in the first 10 days of June, and 6300 units in the remaining 20 days. What is the average number of televisions produced per day in June?",
-      "answer": "320",
-      "acceptedAnswers": [
-        "320"
-      ],
-      "explanation": "(3300 + 6300) ÷ 30 = 9600 ÷ 30 = 320 units/day.",
-      "image": null,
-      "svg": null
-    },
-    {
-      "id": "ASMO-REAL-G4-19-Q08",
-      "exam": "ASMO",
-      "grade": 4,
-      "round": "ASMO 2019 Year 4 School Round (Official • English)",
-      "topic": "Working Backwards",
-      "points": 4,
-      "number": 6,
-      "type": "fill",
-      "text": "A computer shop sells 10 more than half of its computers in the morning. In the afternoon it sells 10 more than half of the remaining computers. At the end, 50 computers remain. How many computers were there initially?",
-      "answer": "260",
-      "acceptedAnswers": [
-        "260"
-      ],
-      "explanation": "Before afternoon: (50 + 10) × 2 = 120. Initially: (120 + 10) × 2 = 260 computers.",
-      "image": null,
-      "svg": null
-    },
-    {
-      "id": "ASMO-REAL-G4-19-Q09",
-      "exam": "ASMO",
-      "grade": 4,
-      "round": "ASMO 2019 Year 4 School Round (Official • English)",
-      "topic": "Rate",
-      "points": 4,
-      "number": 7,
-      "type": "fill",
-      "text": "3 ducks require 5250g of food for 7 days. At the same rate, how many grams of food are needed for 6 ducks for 15 days?",
-      "answer": "22500",
-      "acceptedAnswers": [
-        "22500"
-      ],
-      "explanation": "1 duck/day = 5250 ÷ 21 = 250g. 6 × 15 × 250 = 22500g.",
-      "image": null,
-      "svg": null
-    },
-    {
       "id": "ASMO-G4-Q01",
       "exam": "ASMO",
       "grade": 4,
@@ -2536,6 +3645,438 @@
         "17"
       ],
       "explanation": "(1,2)→2, 1←1, (5,10)→10, 2←2, (1,2)→2 → 2+1+10+2+2 = 17 phút.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-19-Q01",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2019 Khối 4 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Arithmetic",
+      "points": 3,
+      "number": 1,
+      "type": "fill",
+      "text": "Calculate: 125 × (63 × 8) = ?\nTính: 125 × (63 × 8) = ?",
+      "answer": "63000",
+      "acceptedAnswers": [
+        "63000"
+      ],
+      "explanation": "(125 × 8) × 63 = 1000 × 63 = 63000.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-19-Q03",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2019 Khối 4 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Speed",
+      "points": 3,
+      "number": 2,
+      "type": "fill",
+      "text": "Two cars depart A and B toward each other at 62 km/h and 65 km/h. They meet after 5 hours. Distance between A and B (km)?\nHai xe xuất phát ngược chiều từ A và B với vận tốc 62 km/h và 65 km/h, gặp nhau sau 5 giờ. Quãng đường AB dài bao nhiêu km?",
+      "answer": "635",
+      "acceptedAnswers": [
+        "635"
+      ],
+      "explanation": "(62 + 65) × 5 = 127 × 5 = 635 km.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-19-Q04",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2019 Khối 4 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Intervals",
+      "points": 3,
+      "number": 3,
+      "type": "fill",
+      "text": "A pond has perimeter 1500m. Trees are planted every 6m around it. How many trees?\nAo có chu vi 1500m, trồng cây cách đều 6m quanh bờ. Cần bao nhiêu cây?",
+      "answer": "250",
+      "acceptedAnswers": [
+        "250"
+      ],
+      "explanation": "Đường khép kín: 1500 ÷ 6 = 250 cây.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-19-Q05",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2019 Khối 4 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Arithmetic",
+      "points": 3,
+      "number": 4,
+      "type": "fill",
+      "text": "Calculate: 333 × 334 + 999 × 222 = ?\nTính: 333 × 334 + 999 × 222 = ?",
+      "answer": "333000",
+      "acceptedAnswers": [
+        "333000"
+      ],
+      "explanation": "333 × (334 + 3×222) = 333 × 1000 = 333000.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-19-Q06",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2019 Khối 4 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Inclusion-Exclusion",
+      "points": 3,
+      "number": 5,
+      "type": "fill",
+      "text": "36 workers: 24 speak English, 18 speak French, 4 speak neither. How many speak both?\n36 nhân viên: 24 nói tiếng Anh, 18 nói tiếng Pháp, 4 không nói cả hai. Mấy người nói cả hai?",
+      "answer": "10",
+      "acceptedAnswers": [
+        "10"
+      ],
+      "explanation": "24 + 18 − (36 − 4) = 42 − 32 = 10 người.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-19-Q07",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2019 Khối 4 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Average",
+      "points": 3,
+      "number": 6,
+      "type": "fill",
+      "text": "A factory made 3300 TVs in the first 10 days of June and 6300 TVs in the remaining 20 days. Daily average for June?\nNhà máy làm 3300 TV trong 10 ngày đầu tháng 6 và 6300 TV trong 20 ngày còn lại. Trung bình mỗi ngày?",
+      "answer": "320",
+      "acceptedAnswers": [
+        "320"
+      ],
+      "explanation": "(3300 + 6300) ÷ 30 = 9600 ÷ 30 = 320 TV/ngày.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-19-Q08",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2019 Khối 4 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Working Backwards",
+      "points": 3,
+      "number": 7,
+      "type": "fill",
+      "text": "A shop sells half its computers plus 10 in the morning, and half the remaining plus 10 in the afternoon. 50 remain. Initial count?\nBuổi sáng bán nửa số máy tính và 10 máy; chiều bán nửa số còn lại và 10 máy; còn 50 máy. Ban đầu có bao nhiêu máy?",
+      "answer": "260",
+      "acceptedAnswers": [
+        "260"
+      ],
+      "explanation": "Sau sáng: (50+10)×2 = 120. Ban đầu: (120+10)×2 = 260 máy.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-19-Q09",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2019 Khối 4 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Rate",
+      "points": 3,
+      "number": 8,
+      "type": "fill",
+      "text": "3 ducks need 5250g food for 7 days. How many grams for 6 ducks for 15 days?\n3 con vịt ăn 5250g thức ăn trong 7 ngày. Hỏi 6 con vịt trong 15 ngày cần bao nhiêu gam?",
+      "answer": "22500",
+      "acceptedAnswers": [
+        "22500"
+      ],
+      "explanation": "1 vịt 1 ngày = 5250÷21 = 250g → 6×15×250 = 22500g.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-19-Q10",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2019 Khối 4 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Combinatorics",
+      "points": 4,
+      "number": 9,
+      "type": "fill",
+      "text": "When 6 people each shake hands once with every other person, how many handshakes in total?\n6 người gặp nhau, mỗi người bắt tay người khác 1 lần. Tổng cộng bao nhiêu cái bắt tay?",
+      "answer": "15",
+      "acceptedAnswers": [
+        "15"
+      ],
+      "explanation": "6 × 5 ÷ 2 = 15 cái bắt tay.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-19-Q11",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2019 Khối 4 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Transfer",
+      "points": 4,
+      "number": 10,
+      "type": "fill",
+      "text": "Box A has 72 nails, Box B has 48 nails. How many nails must move from A to B to equalize?\nHộp A có 72 đinh, hộp B có 48 đinh. Chuyển mấy cái từ A sang B để bằng nhau?",
+      "answer": "12",
+      "acceptedAnswers": [
+        "12"
+      ],
+      "explanation": "(72 − 48) ÷ 2 = 12 cái.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-19-Q12",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2019 Khối 4 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Word Problem",
+      "points": 4,
+      "number": 11,
+      "type": "fill",
+      "text": "Jason and Cindy saved RM1000 total. Jason withdraws RM240, Cindy adds RM80, making Cindy 3 times Jason. Initially, how much more did Cindy have than Jason?\nTổng tiết kiệm là 1000 RM. Jason rút 240, Cindy thêm 80 thì Cindy gấp 3 lần Jason. Ban đầu Cindy hơn Jason bao nhiêu RM?",
+      "answer": "100",
+      "acceptedAnswers": [
+        "100"
+      ],
+      "explanation": "Tổng sau = 840 → Jason sau = 210, Cindy sau = 630. Ban đầu: Jason = 450, Cindy = 550 → hơn 100 RM.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-19-Q13",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2019 Khối 4 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Algebra",
+      "points": 4,
+      "number": 12,
+      "type": "fill",
+      "text": "Oil in a bucket doubled + bucket = 38kg. Oil quadrupled + bucket = 46kg. Initial weight of the oil (kg)?\n2 lần dầu + xô = 38kg; 4 lần dầu + xô = 46kg. Khối lượng dầu ban đầu (kg)?",
+      "answer": "4",
+      "acceptedAnswers": [
+        "4"
+      ],
+      "explanation": "2 lần dầu = 46 − 38 = 8kg → dầu ban đầu = 4kg.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-19-Q14",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2019 Khối 4 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Binary",
+      "points": 4,
+      "number": 13,
+      "type": "fill",
+      "text": "Convert the decimal number 45 into binary.\nĐổi số 45 từ hệ thập phân sang hệ nhị phân.",
+      "answer": "101101",
+      "acceptedAnswers": [
+        "101101"
+      ],
+      "explanation": "45 = 32 + 8 + 4 + 1 = 101101₂.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-19-Q15",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2019 Khối 4 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Counting Digits",
+      "points": 4,
+      "number": 14,
+      "type": "fill",
+      "text": "A book has 131 pages. How many digits are needed to print all page numbers?\nCuốn truyện có 131 trang. Cần bao nhiêu chữ số để đánh số trang?",
+      "answer": "285",
+      "acceptedAnswers": [
+        "285"
+      ],
+      "explanation": "9×1 + 90×2 + 32×3 = 9 + 180 + 96 = 285 chữ số.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-19-Q16",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2019 Khối 4 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Combinatorics",
+      "points": 4,
+      "number": 15,
+      "type": "fill",
+      "text": "4 distinct signal flags (yellow, blue, red, white). 3 flags arranged top, middle, bottom. How many distinct signals?\nCó 4 màu cờ, chọn 3 lá treo vào 3 vị trí khác nhau. Có bao nhiêu hiệu lệnh?",
+      "answer": "24",
+      "acceptedAnswers": [
+        "24"
+      ],
+      "explanation": "4 × 3 × 2 = 24 hiệu lệnh.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-19-Q17",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2019 Khối 4 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Order of Ops",
+      "points": 4,
+      "number": 16,
+      "type": "fill",
+      "text": "Cindy misread 8 × (□ + 10) as 8 × □ + 10. Difference between correct and mistaken answers?\nCindy nhìn nhầm 8 × (□ + 10) thành 8 × □ + 10. Hiệu giữa kết quả đúng và sai là?",
+      "answer": "70",
+      "acceptedAnswers": [
+        "70"
+      ],
+      "explanation": "80 − 10 = 70.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-19-Q18",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2019 Khối 4 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Logic",
+      "points": 4,
+      "number": 17,
+      "type": "fill",
+      "text": "20-question test: +5 for right, −3 for wrong/blank. Shafiq scored 60. How many questions did he get right?\n20 câu: đúng +5, sai/bỏ −3. Shafiq được 60 điểm. Hỏi cậu ấy đúng bao nhiêu câu?",
+      "answer": "15",
+      "acceptedAnswers": [
+        "15"
+      ],
+      "explanation": "Giả sử đúng hết = 100. Hụt 40 điểm → số câu sai = 40 ÷ (5+3) = 5 → đúng 15 câu.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-19-Q19",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2019 Khối 4 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Fractions",
+      "points": 4,
+      "number": 18,
+      "type": "fill",
+      "text": "[1/2 − (1/4 − 1/6)] × 2 = A/B (simplest form). Find A + B.\nTính [1/2 − (1/4 − 1/6)] × 2 = A/B (tối giản). Tìm A + B.",
+      "answer": "11",
+      "acceptedAnswers": [
+        "11"
+      ],
+      "explanation": "1/4−1/6 = 1/12 → 1/2−1/12 = 5/12 → ×2 = 5/6 → A+B = 5+6 = 11.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-19-Q20",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2019 Khối 4 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Rate",
+      "points": 4,
+      "number": 19,
+      "type": "fill",
+      "text": "A technician and student each make 200 parts. Technician makes 25/hour and finishes 2 hours before the student. How many parts/hour does the student make?\nCả hai mỗi người làm 200 phụ tùng. Thợ làm 25/giờ, xong trước học trò 2 giờ. Học trò làm bao nhiêu/giờ?",
+      "answer": "20",
+      "acceptedAnswers": [
+        "20"
+      ],
+      "explanation": "Thợ mất 200÷25 = 8h → học trò mất 10h → 200÷10 = 20 phụ tùng/giờ.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-19-Q21",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2019 Khối 4 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "New Operation",
+      "points": 6,
+      "number": 20,
+      "type": "fill",
+      "text": "If 2△3 = 2+3+4, 5△4 = 5+6+7+8, and 1△x = 15, find x.\nBiết 2△3 = 2+3+4, 5△4 = 5+6+7+8 và 1△x = 15. Tìm x.",
+      "answer": "5",
+      "acceptedAnswers": [
+        "5"
+      ],
+      "explanation": "1+2+3+4+5 = 15 → x = 5.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-19-Q22",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2019 Khối 4 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Geometry",
+      "points": 6,
+      "number": 21,
+      "type": "fill",
+      "text": "Cutting 6cm from one side and 10cm from the adjacent side of a square reduces its area by 260cm². Find the original side length (cm).\nHình vuông cắt 6cm một chiều và 10cm chiều kia thì diện tích giảm 260cm². Cạnh hình vuông ban đầu (cm)?",
+      "answer": "20",
+      "acceptedAnswers": [
+        "20"
+      ],
+      "explanation": "s² − (s−6)(s−10) = 16s − 60 = 260 → 16s = 320 → s = 20 cm.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-19-Q23",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2019 Khối 4 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Worst Case",
+      "points": 6,
+      "number": 22,
+      "type": "fill",
+      "text": "50 locks and their 50 keys are mixed up. At most how many tries are needed to match every key to its lock?\n50 ổ khóa và 50 chìa bị lẫn lộn. Nhiều nhất phải thử bao nhiêu lần để tìm đúng tất cả?",
+      "answer": "1225",
+      "acceptedAnswers": [
+        "1225"
+      ],
+      "explanation": "49 + 48 + ... + 1 = 49 × 50 ÷ 2 = 1225 lần.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-19-Q24",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2019 Khối 4 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Algebra",
+      "points": 6,
+      "number": 23,
+      "type": "fill",
+      "text": "12 times a number minus 324 equals 24 more than 8 times the number. Find the number.\n12 lần một số trừ 324 nhiều hơn 8 lần số đó là 24. Tìm số đó.",
+      "answer": "87",
+      "acceptedAnswers": [
+        "87"
+      ],
+      "explanation": "4x = 324 + 24 = 348 → x = 87.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-19-Q25",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2019 Khối 4 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Maximization",
+      "points": 6,
+      "number": 24,
+      "type": "fill",
+      "text": "Two natural numbers have sum 998. What is their largest possible product?\nHai số tự nhiên có tổng 998. Tích lớn nhất có thể là bao nhiêu?",
+      "answer": "249001",
+      "acceptedAnswers": [
+        "249001"
+      ],
+      "explanation": "Tích lớn nhất khi hai số bằng nhau: 499 × 499 = 249001.",
       "image": null,
       "svg": null
     }
@@ -3049,6 +4590,373 @@
         "533"
       ],
       "explanation": "Trạm 1 km 200 còn 2000 → Trạm 2 km 533 còn 1000 → đi nốt 467 km còn 533 quả.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-19-Q01",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2019 Khối 5 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Arithmetic",
+      "points": 3,
+      "number": 1,
+      "type": "fill",
+      "text": "Calculate: 83.4 ÷ 2.3 + 31.6 ÷ 2.3 = ?\nTính: 83.4 ÷ 2.3 + 31.6 ÷ 2.3 = ?",
+      "answer": "50",
+      "acceptedAnswers": [
+        "50"
+      ],
+      "explanation": "(83.4 + 31.6) ÷ 2.3 = 115 ÷ 2.3 = 50.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-19-Q03",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2019 Khối 5 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Rate",
+      "points": 3,
+      "number": 2,
+      "type": "fill",
+      "text": "A factory plans to produce 10800 tons in 25 days, then produces an extra 108 tons/day. How many days earlier does it finish?\nNhà máy dự định làm 10800 tấn trong 25 ngày, nhưng mỗi ngày tăng thêm 108 tấn. Hoàn thành sớm hơn mấy ngày?",
+      "answer": "5",
+      "acceptedAnswers": [
+        "5"
+      ],
+      "explanation": "Năng suất dự định = 432 tấn/ngày; thực tế = 540 tấn/ngày → mất 20 ngày → sớm hơn 5 ngày.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-19-Q04",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2019 Khối 5 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Repeating Decimal",
+      "points": 3,
+      "number": 3,
+      "type": "fill",
+      "text": "1/7 = 0.142857142857... What is the 2019th digit after the decimal point?\nChữ số thứ 2019 sau dấu phẩy của 1/7 là chữ số nào?",
+      "answer": "2",
+      "acceptedAnswers": [
+        "2"
+      ],
+      "explanation": "Chu kỳ 6 chữ số (142857). 2019 = 336×6 + 3 → chữ số thứ 3 của chu kỳ là 2.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-19-Q06",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2019 Khối 5 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Number Puzzle",
+      "points": 3,
+      "number": 4,
+      "type": "fill",
+      "text": "A 4-digit palindrome has digit sum 10. Tens digit is 3 more than ones digit. Find the number.\nSố đối xứng 4 chữ số có tổng chữ số bằng 10, chữ số hàng chục hơn hàng đơn vị 3. Tìm số đó.",
+      "answer": "1441",
+      "acceptedAnswers": [
+        "1441"
+      ],
+      "explanation": "Dạng abba: 2(a+b) = 10 → a+b = 5, b−a = 3 → a=1, b=4 → 1441.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-19-Q07",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2019 Khối 5 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Systems",
+      "points": 3,
+      "number": 5,
+      "type": "fill",
+      "text": "39 stamps of RM2 and RM5 total RM150. How many RM2 stamps are there?\n39 tem loại 2 RM và 5 RM có tổng giá 150 RM. Hỏi có bao nhiêu tem 2 RM?",
+      "answer": "15",
+      "acceptedAnswers": [
+        "15"
+      ],
+      "explanation": "Giả sử tất cả là 5 RM = 195 → chênh 45 → tem 2 RM = 45 ÷ 3 = 15 cái.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-19-Q08",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2019 Khối 5 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Calendar",
+      "points": 3,
+      "number": 6,
+      "type": "mc",
+      "text": "1 June 2012 is Friday. What day of the week is 1 September 2012?\nNgày 1/6/2012 là thứ Sáu. Hỏi 1/9/2012 là thứ mấy?",
+      "options": [
+        "A. Friday / Thứ Sáu",
+        "B. Saturday / Thứ Bảy",
+        "C. Sunday / Chủ Nhật",
+        "D. Monday / Thứ Hai"
+      ],
+      "answer": "B",
+      "acceptedAnswers": [
+        "B",
+        "b"
+      ],
+      "explanation": "30 + 31 + 31 = 92 ngày = 13 tuần + 1 ngày → Thứ Bảy (B).",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-19-Q09",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2019 Khối 5 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Ratio",
+      "points": 3,
+      "number": 7,
+      "type": "fill",
+      "text": "Edward has 3 times as many postcards as Siti. After each buys 5 more, Edward has twice as many. How many did Edward have initially?\nEdward gấp 3 lần Siti. Mỗi bạn mua thêm 5 thì Edward gấp 2 lần Siti. Ban đầu Edward có bao nhiêu?",
+      "answer": "15",
+      "acceptedAnswers": [
+        "15"
+      ],
+      "explanation": "3x + 5 = 2(x + 5) → x = 5 → Edward = 15 bưu thiếp.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-19-Q11",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2019 Khối 5 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Inclusion-Exclusion",
+      "points": 4,
+      "number": 8,
+      "type": "fill",
+      "text": "All 106 Year 5 students bought at least one book: 75 bought Maze Runner, 60 bought Harry Potter. How many bought both?\n106 học sinh mua sách: 75 mua Maze Runner, 60 mua Harry Potter. Bao nhiêu bạn mua cả hai?",
+      "answer": "29",
+      "acceptedAnswers": [
+        "29"
+      ],
+      "explanation": "75 + 60 − 106 = 29 học sinh.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-19-Q12",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2019 Khối 5 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Average",
+      "points": 4,
+      "number": 9,
+      "type": "fill",
+      "text": "5 friends scored 79, 82, 90, 85, 84. Xin Wei scored 5 marks above the average of all 6. Find Xin Wei’s score.\n5 bạn đạt 79, 82, 90, 85, 84. Xin Wei cao hơn trung bình cả 6 bạn 5 điểm. Hỏi điểm Xin Wei?",
+      "answer": "90",
+      "acceptedAnswers": [
+        "90"
+      ],
+      "explanation": "TB của 5 bạn = 84 → Xin Wei = 84 + 5 + 1 = 90 điểm.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-19-Q13",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2019 Khối 5 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Logic",
+      "points": 4,
+      "number": 10,
+      "type": "fill",
+      "text": "Students each hold 2 differently colored balloons (red, yellow, green). Totals: 56 red, 60 yellow, 46 green. How many hold red and green?\nMỗi HS cầm 2 bóng khác màu (đỏ, vàng, xanh). Tổng: 56 đỏ, 60 vàng, 46 xanh. Mấy HS cầm đỏ và xanh?",
+      "answer": "21",
+      "acceptedAnswers": [
+        "21"
+      ],
+      "explanation": "Tổng số HS = (56+60+46)÷2 = 81 → không cầm vàng = 81 − 60 = 21 HS.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-19-Q14",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2019 Khối 5 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Rate",
+      "points": 4,
+      "number": 11,
+      "type": "fill",
+      "text": "Sharing biscuits to classes A & B gives 6 each. To class A only gives 10 each. How many each if shared to class B only?\nChia bánh cho cả A và B mỗi em 6 cái. Chỉ chia cho A mỗi em 10 cái. Nếu chỉ chia cho B thì mỗi em mấy cái?",
+      "answer": "15",
+      "acceptedAnswers": [
+        "15"
+      ],
+      "explanation": "1/(1/6 − 1/10) = 1/(2/30) = 15 cái.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-19-Q16",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2019 Khối 5 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "LCM",
+      "points": 4,
+      "number": 12,
+      "type": "fill",
+      "text": "Largest 4-digit number divisible by 2, 3, 5, and 7?\nSố tự nhiên lớn nhất 4 chữ số chia hết cho cả 2, 3, 5 và 7 là?",
+      "answer": "9870",
+      "acceptedAnswers": [
+        "9870"
+      ],
+      "explanation": "BCNN(2,3,5,7) = 210. 9999 ÷ 210 = 47 dư 129 → 47 × 210 = 9870.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-19-Q17",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2019 Khối 5 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Place Value",
+      "points": 4,
+      "number": 13,
+      "type": "fill",
+      "text": "Inserting 0 between the two digits of a 2-digit number makes it 6 times larger. Find the number.\nChèn số 0 vào giữa 2 chữ số của một số 2 chữ số thì số đó gấp 6 lần. Tìm số đó.",
+      "answer": "18",
+      "acceptedAnswers": [
+        "18"
+      ],
+      "explanation": "100a+b = 6(10a+b) → 40a = 5b → b = 8a → a=1, b=8 → 18.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-19-Q18",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2019 Khối 5 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "GCD",
+      "points": 4,
+      "number": 14,
+      "type": "fill",
+      "text": "Dividing 200, 300, 500 by N leaves remainders 4, 6, 10 respectively. Largest possible N?\nChia 200, 300, 500 cho N dư lần lượt 4, 6, 10. Giá trị lớn nhất của N?",
+      "answer": "98",
+      "acceptedAnswers": [
+        "98"
+      ],
+      "explanation": "ƯCLN(196, 294, 490) = 98.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-19-Q19",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2019 Khối 5 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "LCM",
+      "points": 4,
+      "number": 15,
+      "type": "fill",
+      "text": "A brick measures 20cm × 12cm × 6cm. Least number of bricks to form a solid cube?\nGạch 20×12×6 cm. Cần ít nhất bao nhiêu viên xếp thành hình lập phương?",
+      "answer": "150",
+      "acceptedAnswers": [
+        "150"
+      ],
+      "explanation": "Cạnh lập phương = BCNN(20,12,6) = 60cm → 3 × 5 × 10 = 150 viên.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-19-Q20",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2019 Khối 5 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Systems",
+      "points": 4,
+      "number": 16,
+      "type": "fill",
+      "text": "5 toy cars cost the same as 3 toy airplanes. One airplane costs RM8 more than one car. Price of an airplane (RM)?\n5 xe bằng giá 3 máy bay. 1 máy bay đắt hơn 1 xe 8 RM. Giá 1 máy bay (RM)?",
+      "answer": "20",
+      "acceptedAnswers": [
+        "20"
+      ],
+      "explanation": "2 xe = 24 RM → 1 xe = 12 RM → 1 máy bay = 20 RM.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-19-Q21",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2019 Khối 5 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Speed",
+      "points": 6,
+      "number": 17,
+      "type": "fill",
+      "text": "A train crosses a 2400m tunnel in 1.7 min and a 1050m bridge in 48 s. How long is the train (m)?\nTàu qua hầm 2400m mất 1.7 phút, qua cầu 1050m mất 48 giây. Chiều dài tàu (m)?",
+      "answer": "150",
+      "acceptedAnswers": [
+        "150"
+      ],
+      "explanation": "v = (2400−1050)÷(102−48) = 25 m/s → L = 25×48 − 1050 = 150 m.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-19-Q22",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2019 Khối 5 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Combinatorics",
+      "points": 6,
+      "number": 18,
+      "type": "fill",
+      "text": "9 cards labeled 1–9. If 6 cards are drawn at once, how many distinct sums are possible?\n9 thẻ 1–9, chọn 6 thẻ bất kỳ. Tổng có thể nhận bao nhiêu giá trị khác nhau?",
+      "answer": "19",
+      "acceptedAnswers": [
+        "19"
+      ],
+      "explanation": "Nhỏ nhất = 1+..+6 = 21; lớn nhất = 4+..+9 = 39 → 39−21+1 = 19 giá trị.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-19-Q23",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2019 Khối 5 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "New Operation",
+      "points": 6,
+      "number": 19,
+      "type": "fill",
+      "text": "Given a ⊗ b = a + 2b + 1, calculate (1998 ⊗ 666) ⊗ (666 ⊗ 222).\nCho a ⊗ b = a + 2b + 1. Tính (1998 ⊗ 666) ⊗ (666 ⊗ 222).",
+      "answer": "5554",
+      "acceptedAnswers": [
+        "5554"
+      ],
+      "explanation": "1998+1332+1 = 3331; 666+444+1 = 1111 → 3331 + 2222 + 1 = 5554.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-19-Q24",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2019 Khối 5 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Inclusion-Exclusion",
+      "points": 6,
+      "number": 20,
+      "type": "fill",
+      "text": "From 1 to 100, how many whole numbers are NOT divisible by 2, 3, or 5?\nTừ 1 đến 100 có bao nhiêu số KHÔNG chia hết cho 2, 3 hoặc 5?",
+      "answer": "26",
+      "acceptedAnswers": [
+        "26"
+      ],
+      "explanation": "100 − (50+33+20 − 16−10−6 + 3) = 100 − 74 = 26 số.",
       "image": null,
       "svg": null
     }
