@@ -1,4 +1,4 @@
-// NGÂN HÀNG ĐỀ THI THẬT ASMO (2019–2020) & ĐỀ TUYỂN CHỌN MÔ PHỎNG (KHỐI 1 - 5)
+// NGÂN HÀNG ĐỀ THI THẬT ASMO (2015–2020) & ĐỀ TUYỂN CHỌN MÔ PHỎNG (KHỐI 1 - 5)
 // Tuân thủ quy chuẩn ngôn ngữ: Đề song ngữ giữ nguyên song ngữ; đề tiếng Anh giữ nguyên tiếng Anh.
 (function() {
   const ASMO_BANK = {
@@ -891,6 +891,550 @@
         "d"
       ],
       "explanation": "Tính ngược: 5 + 5 − 4 + 2 = 8. Kiểm tra: 8 − 2 + 4 − 5 = 5.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-16-Q01",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2016 Khối 1 (Đề thật • English-only)",
+      "topic": "Pattern",
+      "points": 5,
+      "number": 1,
+      "type": "mc",
+      "text": "1, 2, 2, 3, 3, 3, 4, 4, 4, a, b, ... Find a + b.",
+      "options": [
+        "A. 4",
+        "B. 5",
+        "C. 7",
+        "D. 8",
+        "E. 9"
+      ],
+      "answer": "E",
+      "acceptedAnswers": [
+        "E",
+        "e"
+      ],
+      "explanation": "Group lengths are 1, 2, 3, 4... So after three 4s comes one more 4 (a=4), then 5 (b=5). a+b = 9.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-16-Q02",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2016 Khối 1 (Đề thật • English-only)",
+      "topic": "Pattern",
+      "points": 5,
+      "number": 2,
+      "type": "mc",
+      "text": "What are the missing numbers? 1, 3, 5, ( ), ( )",
+      "options": [
+        "A. 6, 7",
+        "B. 7, 9",
+        "C. 8, 10",
+        "D. 7, 8"
+      ],
+      "answer": "B",
+      "acceptedAnswers": [
+        "B",
+        "b"
+      ],
+      "explanation": "Consecutive odd numbers: 7 and 9.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-16-Q07",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2016 Khối 1 (Đề thật • English-only)",
+      "topic": "Arithmetic",
+      "points": 5,
+      "number": 3,
+      "type": "mc",
+      "text": "( ) + 9 − 8 = 17. What is ( )?",
+      "options": [
+        "A. 16",
+        "B. 11",
+        "C. 15",
+        "D. 7",
+        "E. 17"
+      ],
+      "answer": "A",
+      "acceptedAnswers": [
+        "A",
+        "a"
+      ],
+      "explanation": "17 + 8 − 9 = 16.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-16-Q09",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2016 Khối 1 (Đề thật • English-only)",
+      "topic": "Time",
+      "points": 5,
+      "number": 4,
+      "type": "mc",
+      "text": "How many minutes are in one and a half hours?",
+      "options": [
+        "A. 60",
+        "B. 75",
+        "C. 90",
+        "D. 150",
+        "E. 180"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "C",
+        "c"
+      ],
+      "explanation": "60 + 30 = 90 minutes.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-16-Q10",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2016 Khối 1 (Đề thật • English-only)",
+      "topic": "Arithmetic",
+      "points": 5,
+      "number": 5,
+      "type": "mc",
+      "text": "1 − 2 + 3 − 4 + 5 − 6 + 7 − 8 + 9 = ?",
+      "options": [
+        "A. 5",
+        "B. 6",
+        "C. 7",
+        "D. 8",
+        "E. 9"
+      ],
+      "answer": "A",
+      "acceptedAnswers": [
+        "A",
+        "a"
+      ],
+      "explanation": "1 + (3−2) + (5−4) + (7−6) + (9−8) = 1 + 4 = 5.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-16-Q11",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2016 Khối 1 (Đề thật • English-only)",
+      "topic": "Geometry",
+      "points": 5,
+      "number": 6,
+      "type": "mc",
+      "text": "A rhombus consists of two identical ______.",
+      "options": [
+        "A. Triangle",
+        "B. Square",
+        "C. Rectangle",
+        "D. Pentagon"
+      ],
+      "answer": "A",
+      "acceptedAnswers": [
+        "A",
+        "a"
+      ],
+      "explanation": "Cutting a rhombus along a diagonal yields two identical triangles.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-16-Q16",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2016 Khối 1 (Đề thật • English-only)",
+      "topic": "Algebra",
+      "points": 5,
+      "number": 7,
+      "type": "mc",
+      "text": "△ + ○ = 6,  △ + △ + ○ = 7. Find △.",
+      "options": [
+        "A. 1",
+        "B. 2",
+        "C. 3",
+        "D. 4",
+        "E. 5"
+      ],
+      "answer": "A",
+      "acceptedAnswers": [
+        "A",
+        "a"
+      ],
+      "explanation": "Subtract the first equation from the second: △ = 7 − 6 = 1.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-16-Q17",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2016 Khối 1 (Đề thật • English-only)",
+      "topic": "Inequality",
+      "points": 5,
+      "number": 8,
+      "type": "mc",
+      "text": "What is the greatest whole number you can fill in? 8 + ___ < 64",
+      "options": [
+        "A. 48",
+        "B. 39",
+        "C. 56",
+        "D. 55",
+        "E. 60"
+      ],
+      "answer": "D",
+      "acceptedAnswers": [
+        "D",
+        "d"
+      ],
+      "explanation": "64 − 8 = 56, so the greatest integer strictly less is 55.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-16-Q18",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2016 Khối 1 (Đề thật • English-only)",
+      "topic": "Digits",
+      "points": 5,
+      "number": 9,
+      "type": "mc",
+      "text": "I am 40. What do you get after subtracting my two digits?",
+      "options": [
+        "A. 4",
+        "B. 5",
+        "C. 6",
+        "D. 7",
+        "E. 8"
+      ],
+      "answer": "A",
+      "acceptedAnswers": [
+        "A",
+        "a"
+      ],
+      "explanation": "4 − 0 = 4.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-16-Q20",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2016 Khối 1 (Đề thật • English-only)",
+      "topic": "Pattern",
+      "points": 5,
+      "number": 10,
+      "type": "mc",
+      "text": "What are the two missing numbers? 15, 10, 13, 10, 11, 10, ( ), ( )",
+      "options": [
+        "A. 9, 8",
+        "B. 9, 10",
+        "C. 9, 7",
+        "D. 11, 10",
+        "E. 9, 11"
+      ],
+      "answer": "B",
+      "acceptedAnswers": [
+        "B",
+        "b"
+      ],
+      "explanation": "Odd positions decrease by 2 (15, 13, 11, 9); even positions stay 10.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-15-Q01",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2015 Khối 1 (Đề thật • English-only)",
+      "topic": "Pattern",
+      "points": 5,
+      "number": 1,
+      "type": "mc",
+      "text": "What number does “F” represent? 12, 20, 28, 36, F, 44, 52",
+      "options": [
+        "A. 42",
+        "B. 38",
+        "C. 40",
+        "D. 37",
+        "E. 43"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "C",
+        "c"
+      ],
+      "explanation": "Midpoint between 36 and 44 is 40.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-15-Q09",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2015 Khối 1 (Đề thật • English-only)",
+      "topic": "Time",
+      "points": 5,
+      "number": 2,
+      "type": "mc",
+      "text": "How many hours are in two and a half days?",
+      "options": [
+        "A. 3",
+        "B. 12",
+        "C. 48",
+        "D. 24",
+        "E. 60"
+      ],
+      "answer": "E",
+      "acceptedAnswers": [
+        "E",
+        "e"
+      ],
+      "explanation": "2.5 × 24 = 60 hours.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-15-Q10",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2015 Khối 1 (Đề thật • English-only)",
+      "topic": "Arithmetic",
+      "points": 5,
+      "number": 3,
+      "type": "mc",
+      "text": "1 + 3 + 5 + 7 + 9 − 2 − 4 − 6 − 8 = ?",
+      "options": [
+        "A. 7",
+        "B. 25",
+        "C. 18",
+        "D. 6",
+        "E. 5"
+      ],
+      "answer": "E",
+      "acceptedAnswers": [
+        "E",
+        "e"
+      ],
+      "explanation": "25 − 20 = 5.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-15-Q11",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2015 Khối 1 (Đề thật • English-only)",
+      "topic": "Counting",
+      "points": 5,
+      "number": 4,
+      "type": "mc",
+      "text": "From 1 to 13, how many odd numbers are there?",
+      "options": [
+        "A. 9",
+        "B. 7",
+        "C. 8",
+        "D. 13",
+        "E. 6"
+      ],
+      "answer": "B",
+      "acceptedAnswers": [
+        "B",
+        "b"
+      ],
+      "explanation": "1, 3, 5, 7, 9, 11, 13 (7 numbers).",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-15-Q12",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2015 Khối 1 (Đề thật • English-only)",
+      "topic": "Multiplication",
+      "points": 5,
+      "number": 5,
+      "type": "mc",
+      "text": "A book has 12 pages. Calculate the total pages of 7 books.",
+      "options": [
+        "A. 12",
+        "B. 84",
+        "C. 70",
+        "D. 19",
+        "E. 80"
+      ],
+      "answer": "B",
+      "acceptedAnswers": [
+        "B",
+        "b"
+      ],
+      "explanation": "12 × 7 = 84 pages.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-15-Q15",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2015 Khối 1 (Đề thật • English-only)",
+      "topic": "Cryptarithm",
+      "points": 5,
+      "number": 6,
+      "type": "mc",
+      "text": "In the addition 17 + CD = 82, what do C and D represent?",
+      "options": [
+        "A. 7, 5",
+        "B. 6, 5",
+        "C. 5, 6",
+        "D. 7, 4",
+        "E. 6, 6"
+      ],
+      "answer": "B",
+      "acceptedAnswers": [
+        "B",
+        "b"
+      ],
+      "explanation": "82 − 17 = 65 → C = 6, D = 5.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-15-Q16",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2015 Khối 1 (Đề thật • English-only)",
+      "topic": "Calendar",
+      "points": 5,
+      "number": 7,
+      "type": "mc",
+      "text": "If today is Friday, what day will it be 15 days from now?",
+      "options": [
+        "A. Saturday",
+        "B. Thursday",
+        "C. Friday",
+        "D. Wednesday",
+        "E. Sunday"
+      ],
+      "answer": "A",
+      "acceptedAnswers": [
+        "A",
+        "a"
+      ],
+      "explanation": "15 = 14 + 1 → Friday + 1 day = Saturday.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-15-Q17",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2015 Khối 1 (Đề thật • English-only)",
+      "topic": "Inequality",
+      "points": 5,
+      "number": 8,
+      "type": "mc",
+      "text": "What is the greatest whole number you can fill in? 8 + ___ < 64",
+      "options": [
+        "A. 48",
+        "B. 39",
+        "C. 56",
+        "D. 55",
+        "E. 60"
+      ],
+      "answer": "D",
+      "acceptedAnswers": [
+        "D",
+        "d"
+      ],
+      "explanation": "64 − 8 − 1 = 55.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-15-Q18",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2015 Khối 1 (Đề thật • English-only)",
+      "topic": "Digits",
+      "points": 5,
+      "number": 9,
+      "type": "mc",
+      "text": "I am 39. What do you get after subtracting my two digits?",
+      "options": [
+        "A. 6",
+        "B. 8",
+        "C. 12",
+        "D. 7",
+        "E. 5"
+      ],
+      "answer": "A",
+      "acceptedAnswers": [
+        "A",
+        "a"
+      ],
+      "explanation": "9 − 3 = 6.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-15-Q19",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2015 Khối 1 (Đề thật • English-only)",
+      "topic": "Counting",
+      "points": 5,
+      "number": 10,
+      "type": "mc",
+      "text": "Sammy has 2 turtles, 1 spider, 2 cats, and 3 parrots. Total number of legs?",
+      "options": [
+        "A. 28",
+        "B. 30",
+        "C. 32",
+        "D. 25",
+        "E. 26"
+      ],
+      "answer": "B",
+      "acceptedAnswers": [
+        "B",
+        "b"
+      ],
+      "explanation": "2×4 + 1×8 + 2×4 + 3×2 = 8 + 8 + 8 + 6 = 30 legs.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G1-15-Q20",
+      "exam": "ASMO",
+      "grade": 1,
+      "round": "ASMO 2015 Khối 1 (Đề thật • English-only)",
+      "topic": "Pattern",
+      "points": 5,
+      "number": 11,
+      "type": "mc",
+      "text": "What is the missing number? 2, 5, 9, ___, 20, 27",
+      "options": [
+        "A. 16",
+        "B. 12",
+        "C. 14",
+        "D. 13",
+        "E. 17"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "C",
+        "c"
+      ],
+      "explanation": "Differences: +3, +4, +5, +6, +7 → 9 + 5 = 14.",
       "image": null,
       "svg": null
     }
@@ -2097,6 +2641,682 @@
       "explanation": "Cộng thừa (7−1) + (90−60) = 6 + 30 = 36 → đáp án đúng = 175 − 36 = 139.",
       "image": null,
       "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-16-Q01",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2016 Khối 2 (Đề thật • English-only)",
+      "topic": "Counting",
+      "points": 5,
+      "number": 1,
+      "type": "mc",
+      "text": "How many odd numbers are there from 12 to 42?",
+      "options": [
+        "A. 30",
+        "B. 31",
+        "C. 15",
+        "D. 16",
+        "E. 17"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "C",
+        "c"
+      ],
+      "explanation": "13, 15, ..., 41 → (41 − 13)/2 + 1 = 15 odd numbers.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-16-Q03",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2016 Khối 2 (Đề thật • English-only)",
+      "topic": "Arithmetic",
+      "points": 5,
+      "number": 2,
+      "type": "mc",
+      "text": "25 − ( ) = 7 + 9. Find ( ).",
+      "options": [
+        "A. 9",
+        "B. 10",
+        "C. 18",
+        "D. 16",
+        "E. 20"
+      ],
+      "answer": "A",
+      "acceptedAnswers": [
+        "A",
+        "a"
+      ],
+      "explanation": "7 + 9 = 16 → 25 − 16 = 9.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-16-Q05",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2016 Khối 2 (Đề thật • English-only)",
+      "topic": "Place Value",
+      "points": 5,
+      "number": 3,
+      "type": "mc",
+      "text": "What is the sum of the smallest 3-digit number and the largest 2-digit number?",
+      "options": [
+        "A. 1",
+        "B. 199",
+        "C. 111",
+        "D. 19",
+        "E. 10"
+      ],
+      "answer": "B",
+      "acceptedAnswers": [
+        "B",
+        "b"
+      ],
+      "explanation": "100 + 99 = 199.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-16-Q08",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2016 Khối 2 (Đề thật • English-only)",
+      "topic": "Pattern",
+      "points": 5,
+      "number": 4,
+      "type": "mc",
+      "text": "What is the missing number? 1, 4, 9, 16, ( ), 36",
+      "options": [
+        "A. 25",
+        "B. 28",
+        "C. 30",
+        "D. 32",
+        "E. 35"
+      ],
+      "answer": "A",
+      "acceptedAnswers": [
+        "A",
+        "a"
+      ],
+      "explanation": "Perfect squares: 5² = 25.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-16-Q10",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2016 Khối 2 (Đề thật • English-only)",
+      "topic": "Inequality",
+      "points": 5,
+      "number": 5,
+      "type": "mc",
+      "text": "What is the greatest whole number you can fill in? 8 + ___ < 2016",
+      "options": [
+        "A. 2000",
+        "B. 2004",
+        "C. 2006",
+        "D. 2007",
+        "E. 2015"
+      ],
+      "answer": "D",
+      "acceptedAnswers": [
+        "D",
+        "d"
+      ],
+      "explanation": "2016 − 8 − 1 = 2007.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-16-Q11",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2016 Khối 2 (Đề thật • English-only)",
+      "topic": "Combinatorics",
+      "points": 5,
+      "number": 6,
+      "type": "mc",
+      "text": "With digits 0, 1, 3, how many 3-digit numbers can be made without repeating digits?",
+      "options": [
+        "A. 4",
+        "B. 5",
+        "C. 6",
+        "D. 7",
+        "E. 8"
+      ],
+      "answer": "A",
+      "acceptedAnswers": [
+        "A",
+        "a"
+      ],
+      "explanation": "Hundreds digit cannot be 0: 103, 130, 301, 310 (4 numbers).",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-16-Q13",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2016 Khối 2 (Đề thật • English-only)",
+      "topic": "Units",
+      "points": 5,
+      "number": 7,
+      "type": "mc",
+      "text": "1 kg = 1000 g. 1 kg 10 g = ___ g.",
+      "options": [
+        "A. 1100",
+        "B. 110",
+        "C. 1010",
+        "D. 101",
+        "E. 1001"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "C",
+        "c"
+      ],
+      "explanation": "1000 + 10 = 1010 g.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-16-Q15",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2016 Khối 2 (Đề thật • English-only)",
+      "topic": "Pattern",
+      "points": 5,
+      "number": 8,
+      "type": "mc",
+      "text": "What is the missing number? 7, 8, 10, 13, 17, ___, 28",
+      "options": [
+        "A. 18",
+        "B. 19",
+        "C. 22",
+        "D. 23",
+        "E. 25"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "C",
+        "c"
+      ],
+      "explanation": "Differences are +1, +2, +3, +4, +5, +6 → 17 + 5 = 22.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-16-Q17",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2016 Khối 2 (Đề thật • English-only)",
+      "topic": "Arithmetic",
+      "points": 5,
+      "number": 9,
+      "type": "mc",
+      "text": "9 + 99 + 999 + 9999 + 4 = ?",
+      "options": [
+        "A. 19999",
+        "B. 11106",
+        "C. 11110",
+        "D. 11114",
+        "E. 11999"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "C",
+        "c"
+      ],
+      "explanation": "10 + 100 + 1000 + 10000 = 11110.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-16-Q19",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2016 Khối 2 (Đề thật • English-only)",
+      "topic": "Algebra",
+      "points": 5,
+      "number": 10,
+      "type": "mc",
+      "text": "○ + □ = 15,  ○ − □ = 1. Find ○.",
+      "options": [
+        "A. 14",
+        "B. 16",
+        "C. 7",
+        "D. 8",
+        "E. 15"
+      ],
+      "answer": "D",
+      "acceptedAnswers": [
+        "D",
+        "d"
+      ],
+      "explanation": "(15 + 1) ÷ 2 = 8.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-15-Q01",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2015 Khối 2 (Đề thật • English-only)",
+      "topic": "Arithmetic",
+      "points": 5,
+      "number": 1,
+      "type": "mc",
+      "text": "What is the middle number between 21 and 47?",
+      "options": [
+        "A. 31",
+        "B. 32",
+        "C. 34",
+        "D. 33",
+        "E. 35"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "C",
+        "c"
+      ],
+      "explanation": "(21 + 47) ÷ 2 = 34.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-15-Q02",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2015 Khối 2 (Đề thật • English-only)",
+      "topic": "Cryptarithm",
+      "points": 5,
+      "number": 2,
+      "type": "mc",
+      "text": "In the addition 17 + CD = 82, what do C and D represent?",
+      "options": [
+        "A. 7, 5",
+        "B. 6, 5",
+        "C. 5, 6",
+        "D. 7, 4",
+        "E. 6, 6"
+      ],
+      "answer": "B",
+      "acceptedAnswers": [
+        "B",
+        "b"
+      ],
+      "explanation": "82 − 17 = 65 → C = 6, D = 5.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-15-Q03",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2015 Khối 2 (Đề thật • English-only)",
+      "topic": "Time",
+      "points": 5,
+      "number": 3,
+      "type": "mc",
+      "text": "Sandra was 16 minutes early for school which starts at 7:25 am. What time did she arrive?",
+      "options": [
+        "A. 7:11am",
+        "B. 7:41am",
+        "C. 7:10am",
+        "D. 7:09am",
+        "E. 7:12am"
+      ],
+      "answer": "D",
+      "acceptedAnswers": [
+        "D",
+        "d"
+      ],
+      "explanation": "7:25 − 0:16 = 7:09 am.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-15-Q05",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2015 Khối 2 (Đề thật • English-only)",
+      "topic": "Place Value",
+      "points": 5,
+      "number": 4,
+      "type": "mc",
+      "text": "Difference between the smallest 3-digit number and the largest 2-digit number?",
+      "options": [
+        "A. 1",
+        "B. 199",
+        "C. 90",
+        "D. 9",
+        "E. 10"
+      ],
+      "answer": "A",
+      "acceptedAnswers": [
+        "A",
+        "a"
+      ],
+      "explanation": "100 − 99 = 1.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-15-Q07",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2015 Khối 2 (Đề thật • English-only)",
+      "topic": "Arithmetic",
+      "points": 5,
+      "number": 5,
+      "type": "mc",
+      "text": "( ) + 26 = 95 − 39. Find ( ).",
+      "options": [
+        "A. 69",
+        "B. 56",
+        "C. 30",
+        "D. 29",
+        "E. 40"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "C",
+        "c"
+      ],
+      "explanation": "56 − 26 = 30.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-15-Q08",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2015 Khối 2 (Đề thật • English-only)",
+      "topic": "Pattern",
+      "points": 5,
+      "number": 6,
+      "type": "mc",
+      "text": "What is the missing number? 2, 6, 14, ___, 62, 126",
+      "options": [
+        "A. 32",
+        "B. 28",
+        "C. 30",
+        "D. 40",
+        "E. 36"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "C",
+        "c"
+      ],
+      "explanation": "Differences double: +4, +8, +16, +32, +64 → 14 + 16 = 30.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-15-Q09",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2015 Khối 2 (Đề thật • English-only)",
+      "topic": "Time",
+      "points": 5,
+      "number": 7,
+      "type": "mc",
+      "text": "How many hours are in two and a half days?",
+      "options": [
+        "A. 3",
+        "B. 12",
+        "C. 48",
+        "D. 24",
+        "E. 60"
+      ],
+      "answer": "E",
+      "acceptedAnswers": [
+        "E",
+        "e"
+      ],
+      "explanation": "2.5 × 24 = 60 hours.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-15-Q10",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2015 Khối 2 (Đề thật • English-only)",
+      "topic": "Inequality",
+      "points": 5,
+      "number": 8,
+      "type": "mc",
+      "text": "What is the greatest whole number? 8 + ___ < 64",
+      "options": [
+        "A. 48",
+        "B. 39",
+        "C. 56",
+        "D. 55",
+        "E. 60"
+      ],
+      "answer": "D",
+      "acceptedAnswers": [
+        "D",
+        "d"
+      ],
+      "explanation": "64 − 8 − 1 = 55.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-15-Q11",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2015 Khối 2 (Đề thật • English-only)",
+      "topic": "Digits",
+      "points": 5,
+      "number": 9,
+      "type": "mc",
+      "text": "I am 39. What do you get after subtracting my two digits?",
+      "options": [
+        "A. 6",
+        "B. 8",
+        "C. 12",
+        "D. 7",
+        "E. 5"
+      ],
+      "answer": "A",
+      "acceptedAnswers": [
+        "A",
+        "a"
+      ],
+      "explanation": "9 − 3 = 6.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-15-Q12",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2015 Khối 2 (Đề thật • English-only)",
+      "topic": "Multiplication",
+      "points": 5,
+      "number": 10,
+      "type": "mc",
+      "text": "A book has 12 pages. How many pages do 7 books have?",
+      "options": [
+        "A. 12",
+        "B. 84",
+        "C. 70",
+        "D. 19",
+        "E. 80"
+      ],
+      "answer": "B",
+      "acceptedAnswers": [
+        "B",
+        "b"
+      ],
+      "explanation": "12 × 7 = 84.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-15-Q13",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2015 Khối 2 (Đề thật • English-only)",
+      "topic": "Counting",
+      "points": 5,
+      "number": 11,
+      "type": "mc",
+      "text": "Sammy has 2 turtles, 1 spider, 2 cats, and 3 parrots. Total legs?",
+      "options": [
+        "A. 28",
+        "B. 30",
+        "C. 32",
+        "D. 25",
+        "E. 26"
+      ],
+      "answer": "B",
+      "acceptedAnswers": [
+        "B",
+        "b"
+      ],
+      "explanation": "8 + 8 + 8 + 6 = 30.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-15-Q15",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2015 Khối 2 (Đề thật • English-only)",
+      "topic": "Logic",
+      "points": 5,
+      "number": 12,
+      "type": "mc",
+      "text": "Abdullah > Samuel; Samuel < Elliot < Abdullah; Elliot & Abdullah < Bryan < Faymen. Who is heaviest?",
+      "options": [
+        "A. Faymen",
+        "B. Bryan",
+        "C. Abdullah",
+        "D. Elliot",
+        "E. Samuel"
+      ],
+      "answer": "A",
+      "acceptedAnswers": [
+        "A",
+        "a"
+      ],
+      "explanation": "Order: Faymen > Bryan > Abdullah > Elliot > Samuel.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-15-Q16",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2015 Khối 2 (Đề thật • English-only)",
+      "topic": "Working Backwards",
+      "points": 5,
+      "number": 13,
+      "type": "mc",
+      "text": "Start with ?, ADD 10, SUBTRACT 8, MULTIPLY by 3 → RESULT 33. Find ?.",
+      "options": [
+        "A. 8",
+        "B. 12",
+        "C. 10",
+        "D. 9",
+        "E. 11"
+      ],
+      "answer": "D",
+      "acceptedAnswers": [
+        "D",
+        "d"
+      ],
+      "explanation": "(33 ÷ 3) + 8 − 10 = 9.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-15-Q17",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2015 Khối 2 (Đề thật • English-only)",
+      "topic": "Time",
+      "points": 5,
+      "number": 14,
+      "type": "mc",
+      "text": "Suppose it is 10 pm now. What time will it be 21 hours from now?",
+      "options": [
+        "A. 7am",
+        "B. 6pm",
+        "C. 7pm",
+        "D. 8pm",
+        "E. 6am"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "C",
+        "c"
+      ],
+      "explanation": "21 hours = 24 hours − 3 hours → 7 pm.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-15-Q19",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2015 Khối 2 (Đề thật • English-only)",
+      "topic": "Substitution",
+      "points": 5,
+      "number": 15,
+      "type": "mc",
+      "text": "10 apples = 1 watermelon + 2 pears. 1 pear = 2 apples. How many apples = 1 watermelon?",
+      "options": [
+        "A. 6",
+        "B. 4",
+        "C. 8",
+        "D. 5",
+        "E. 2"
+      ],
+      "answer": "A",
+      "acceptedAnswers": [
+        "A",
+        "a"
+      ],
+      "explanation": "2 pears = 4 apples → 1 watermelon = 10 − 4 = 6 apples.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G2-15-Q20",
+      "exam": "ASMO",
+      "grade": 2,
+      "round": "ASMO 2015 Khối 2 (Đề thật • English-only)",
+      "topic": "Number Sense",
+      "points": 5,
+      "number": 16,
+      "type": "mc",
+      "text": "The product of two consecutive open book pages is 110. What is their sum?",
+      "options": [
+        "A. 10",
+        "B. 21",
+        "C. 11",
+        "D. 27",
+        "E. 20"
+      ],
+      "answer": "B",
+      "acceptedAnswers": [
+        "B",
+        "b"
+      ],
+      "explanation": "10 × 11 = 110 → 10 + 11 = 21.",
+      "image": null,
+      "svg": null
     }
   ],
   "grade3": [
@@ -3072,6 +4292,607 @@
         "7500"
       ],
       "explanation": "7.5 m = 750 cm → (?) = 750 × 10 = 7500.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-16-Q01",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2016 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Arithmetic",
+      "points": 3,
+      "number": 1,
+      "type": "fill",
+      "text": "Calculate: 900 − 1 − 99 − 2 − 98 − 3 − 97 − 4 − 96 = ?\nTính: 900 − 1 − 99 − 2 − 98 − 3 − 97 − 4 − 96 = ?",
+      "answer": "500",
+      "acceptedAnswers": [
+        "500"
+      ],
+      "explanation": "900 − (1+99) − (2+98) − (3+97) − (4+96) = 900 − 400 = 500.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-16-Q02",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2016 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Pattern",
+      "points": 3,
+      "number": 2,
+      "type": "fill",
+      "text": "What is the missing number? 7, 8, 10, 13, 17, ___, 28\nSố còn thiếu là số nào? 7, 8, 10, 13, 17, ___, 28",
+      "answer": "22",
+      "acceptedAnswers": [
+        "22"
+      ],
+      "explanation": "Hiệu tăng dần +1,+2,+3,+4,+5 → 17 + 5 = 22.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-16-Q06",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2016 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Order of Ops",
+      "points": 3,
+      "number": 3,
+      "type": "fill",
+      "text": "Calculate: 6 + 6 ÷ 6 + 6 × 6 − 6 = ?\nTính: 6 + 6 ÷ 6 + 6 × 6 − 6 = ?",
+      "answer": "37",
+      "acceptedAnswers": [
+        "37"
+      ],
+      "explanation": "6 + 1 + 36 − 6 = 37.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-16-Q08",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2016 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Arithmetic",
+      "points": 3,
+      "number": 4,
+      "type": "fill",
+      "text": "5 × 3 = □ ÷ 3. Fill the number in the box.\n5 × 3 = □ ÷ 3. Điền số thích hợp vào ô trống.",
+      "answer": "45",
+      "acceptedAnswers": [
+        "45"
+      ],
+      "explanation": "15 = □ ÷ 3 → □ = 45.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-16-Q09",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2016 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Algebra",
+      "points": 3,
+      "number": 5,
+      "type": "fill",
+      "text": "○ + □ = 15,  ○ − □ = 1. Find ○.\nBiết ○ + □ = 15, ○ − □ = 1. Tìm ○.",
+      "answer": "8",
+      "acceptedAnswers": [
+        "8"
+      ],
+      "explanation": "(15 + 1) ÷ 2 = 8.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-16-Q11",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2016 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Divisibility",
+      "points": 4,
+      "number": 6,
+      "type": "fill",
+      "text": "How many numbers between 10 and 40 are multiples of 3?\nCó bao nhiêu số từ 10 đến 40 là bội của 3?",
+      "answer": "10",
+      "acceptedAnswers": [
+        "10"
+      ],
+      "explanation": "12, 15, 18, 21, 24, 27, 30, 33, 36, 39 (10 số).",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-16-Q12",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2016 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Arithmetic",
+      "points": 4,
+      "number": 7,
+      "type": "fill",
+      "text": "Calculate: 25 × 4 × 13.\nTính: 25 × 4 × 13.",
+      "answer": "1300",
+      "acceptedAnswers": [
+        "1300"
+      ],
+      "explanation": "100 × 13 = 1300.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-16-Q13",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2016 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Cryptarithm",
+      "points": 4,
+      "number": 8,
+      "type": "fill",
+      "text": "ABC + ABC + ABC = 2016. Find A + B + C.\nBiết ABC + ABC + ABC = 2016. Tính A + B + C.",
+      "answer": "15",
+      "acceptedAnswers": [
+        "15"
+      ],
+      "explanation": "ABC = 2016 ÷ 3 = 672 → 6 + 7 + 2 = 15.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-16-Q14",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2016 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Pattern",
+      "points": 4,
+      "number": 9,
+      "type": "fill",
+      "text": "In 5, 8, 11, 14, ..., each term is 3 more than the previous. What is the first term greater than 100?\nTrong dãy 5, 8, 11, 14, ..., số đầu tiên lớn hơn 100 là số nào?",
+      "answer": "101",
+      "acceptedAnswers": [
+        "101"
+      ],
+      "explanation": "Các số có dạng 3k + 2 → số đầu tiên > 100 là 101 (3×33 + 2).",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-16-Q16",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2016 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Algebra",
+      "points": 4,
+      "number": 10,
+      "type": "fill",
+      "text": "What number does N represent? 4 × 25 = 20 × N\nN tượng trưng cho số nào? 4 × 25 = 20 × N",
+      "answer": "5",
+      "acceptedAnswers": [
+        "5"
+      ],
+      "explanation": "100 = 20 × N → N = 5.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-16-Q17",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2016 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Arithmetic",
+      "points": 4,
+      "number": 11,
+      "type": "fill",
+      "text": "800 − 10 − 20 − 30 − 40 − 50 − 60 − 70 − 80 − 90 = ?",
+      "answer": "350",
+      "acceptedAnswers": [
+        "350"
+      ],
+      "explanation": "800 − 450 = 350.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-16-Q18",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2016 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Sum-Ratio",
+      "points": 4,
+      "number": 12,
+      "type": "fill",
+      "text": "There are 350 chickens and rabbits. Chickens are 4 times rabbits. Find the number of chickens.\nCó 350 con gà và thỏ. Số gà gấp 4 lần số thỏ. Tìm số con gà.",
+      "answer": "280",
+      "acceptedAnswers": [
+        "280"
+      ],
+      "explanation": "Số thỏ = 350 ÷ 5 = 70 → số gà = 280 con.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-16-Q19",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2016 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Decimals",
+      "points": 4,
+      "number": 13,
+      "type": "fill",
+      "text": "3.15 + 18.99 + 2.85 − 7.99 = ?",
+      "answer": "17",
+      "acceptedAnswers": [
+        "17"
+      ],
+      "explanation": "(3.15 + 2.85) + (18.99 − 7.99) = 6 + 11 = 17.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-16-Q21",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2016 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Age",
+      "points": 6,
+      "number": 14,
+      "type": "fill",
+      "text": "The product of the ages of three boys is 210 and their sum is 18. Find the age of the eldest boy.\nTích số tuổi của 3 bạn nam là 210, tổng là 18. Tìm tuổi người lớn nhất.",
+      "answer": "7",
+      "acceptedAnswers": [
+        "7"
+      ],
+      "explanation": "210 = 5 × 6 × 7 và 5 + 6 + 7 = 18 → lớn nhất là 7 tuổi.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-16-Q22",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2016 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Inclusion-Exclusion",
+      "points": 6,
+      "number": 15,
+      "type": "fill",
+      "text": "90 students: 20 passed Science, 84 passed Math, 2 failed both. How many passed both?\n90 HS: 20 đậu Khoa học, 84 đậu Toán, 2 trượt cả hai. Bao nhiêu HS đậu cả hai?",
+      "answer": "16",
+      "acceptedAnswers": [
+        "16"
+      ],
+      "explanation": "20 + 84 − (90 − 2) = 104 − 88 = 16 HS.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-16-Q23",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2016 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Rate",
+      "points": 6,
+      "number": 16,
+      "type": "fill",
+      "text": "20 rats ate 20 kg of food in 20 days. How many kg can 2 rats eat in 10 days?\n20 con chuột ăn 20 kg thức ăn trong 20 ngày. Hỏi 2 con ăn mấy kg trong 10 ngày?",
+      "answer": "1",
+      "acceptedAnswers": [
+        "1"
+      ],
+      "explanation": "20 chuột 1 ngày = 1 kg → 2 chuột 1 ngày = 0.1 kg → 10 ngày = 1 kg.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-16-Q25",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2016 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Palindrome",
+      "points": 6,
+      "number": 17,
+      "type": "fill",
+      "text": "A car speedometer shows 39093 km. What is the next palindrome number?\nĐồng hồ tốc độ hiển thị 39093 km. Số palindrome tiếp theo là bao nhiêu?",
+      "answer": "39193",
+      "acceptedAnswers": [
+        "39193"
+      ],
+      "explanation": "Tăng chữ số giữa từ 0 lên 1 → 39193.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-15-Q01",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2015 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Decimals",
+      "points": 3,
+      "number": 1,
+      "type": "fill",
+      "text": "Calculate: 20.5 − 6.4 + 2.5 − 3.6 = ?\nTính: 20.5 − 6.4 + 2.5 − 3.6 = ?",
+      "answer": "13",
+      "acceptedAnswers": [
+        "13"
+      ],
+      "explanation": "(20.5 + 2.5) − (6.4 + 3.6) = 23 − 10 = 13.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-15-Q04",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2015 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Place Value",
+      "points": 3,
+      "number": 2,
+      "type": "fill",
+      "text": "Sum of the largest 2-digit number and smallest 4-digit number?\nTổng của số lớn nhất có 2 chữ số và số nhỏ nhất có 4 chữ số?",
+      "answer": "1099",
+      "acceptedAnswers": [
+        "1099"
+      ],
+      "explanation": "99 + 1000 = 1099.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-15-Q05",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2015 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Order of Ops",
+      "points": 3,
+      "number": 3,
+      "type": "fill",
+      "text": "61 + 6 × 0 − 12 + 16 − 8 = ?",
+      "answer": "57",
+      "acceptedAnswers": [
+        "57"
+      ],
+      "explanation": "61 + 0 − 12 + 16 − 8 = 57.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-15-Q06",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2015 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Order of Ops",
+      "points": 3,
+      "number": 4,
+      "type": "fill",
+      "text": "85 + 34 − 25 × 2 + 51 = ?",
+      "answer": "120",
+      "acceptedAnswers": [
+        "120"
+      ],
+      "explanation": "85 + 34 − 50 + 51 = 120.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-15-Q10",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2015 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Calendar",
+      "points": 3,
+      "number": 5,
+      "type": "mc",
+      "text": "1st July 2014 is Tuesday. What day is 30th July 2014?\nNgày 1/7/2014 là thứ Ba, hỏi 30/7/2014 là thứ mấy?",
+      "options": [
+        "A. Tuesday / Thứ Ba",
+        "B. Wednesday / Thứ Tư",
+        "C. Thursday / Thứ Năm",
+        "D. Friday / Thứ Sáu"
+      ],
+      "answer": "B",
+      "acceptedAnswers": [
+        "B",
+        "b"
+      ],
+      "explanation": "30 − 1 = 29 ngày = 4 tuần + 1 ngày → Thứ Tư (B).",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-15-Q11",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2015 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Pattern",
+      "points": 4,
+      "number": 6,
+      "type": "fill",
+      "text": "1, 4, 9, A, 25, 36, B. What is the difference between B and A?\nTìm hiệu B − A trong dãy trên.",
+      "answer": "33",
+      "acceptedAnswers": [
+        "33"
+      ],
+      "explanation": "A = 16, B = 49 → 49 − 16 = 33.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-15-Q12",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2015 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Number Sense",
+      "points": 4,
+      "number": 7,
+      "type": "fill",
+      "text": "The product of two open book pages is 110. What is their sum?\nTích hai trang sách mở là 110. Tổng hai trang là bao nhiêu?",
+      "answer": "21",
+      "acceptedAnswers": [
+        "21"
+      ],
+      "explanation": "10 × 11 = 110 → 10 + 11 = 21.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-15-Q13",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2015 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Money",
+      "points": 4,
+      "number": 8,
+      "type": "fill",
+      "text": "124 cookies packed into boxes of 10 sold at RM4/box; leftovers sold at RM0.50 each. Total selling price (RM)?\n124 bánh quy đóng hộp 10 cái giá 4 RM/hộp, bánh lẻ bán 0.50 RM/cái. Tổng tiền (RM)?",
+      "answer": "50",
+      "acceptedAnswers": [
+        "50"
+      ],
+      "explanation": "12 hộp × 4 + 4 lẻ × 0.5 = 48 + 2 = 50 RM.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-15-Q14",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2015 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Palindrome",
+      "points": 4,
+      "number": 9,
+      "type": "fill",
+      "text": "Largest palindrome between 200 and 300?\nSố đối xứng lớn nhất từ 200 đến 300?",
+      "answer": "292",
+      "acceptedAnswers": [
+        "292"
+      ],
+      "explanation": "292 đọc xuôi ngược đều là 292.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-15-Q16",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2015 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Ratio",
+      "points": 4,
+      "number": 10,
+      "type": "fill",
+      "text": "Matthew, Phoebe, Olivia share RM360 in ratio 2 : 3 : 1. How much does Phoebe get (RM)?\nBa bạn chia 360 RM theo tỉ lệ 2:3:1. Phoebe nhận bao nhiêu RM?",
+      "answer": "180",
+      "acceptedAnswers": [
+        "180"
+      ],
+      "explanation": "360 ÷ 6 × 3 = 180 RM.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-15-Q19",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2015 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Inclusion-Exclusion",
+      "points": 4,
+      "number": 11,
+      "type": "fill",
+      "text": "40 students: 12 swim, 16 sing, 5 do both. How many do neither?\n40 HS: 12 học bơi, 16 học hát, 5 học cả hai. Bao nhiêu HS không học môn nào?",
+      "answer": "17",
+      "acceptedAnswers": [
+        "17"
+      ],
+      "explanation": "40 − (12 + 16 − 5) = 40 − 23 = 17 HS.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-15-Q21",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2015 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Systems",
+      "points": 6,
+      "number": 12,
+      "type": "fill",
+      "text": "2 fruit teas + 1 cake = RM9.50. 3 fruit teas + 2 cakes = RM16.00. Price of 1 cake (RM)?\n2 trà + 1 bánh = 9.50 RM; 3 trà + 2 bánh = 16 RM. Giá 1 bánh (RM)?",
+      "answer": "3.5",
+      "acceptedAnswers": [
+        "3.5"
+      ],
+      "explanation": "1 trà + 1 bánh = 6.50 → 1 trà = 3.00 → 1 bánh = 3.50 RM.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-15-Q22",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2015 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Substitution",
+      "points": 6,
+      "number": 13,
+      "type": "fill",
+      "text": "10 apples = 1 watermelon + 2 pears. 1 pear = 2 apples. How many apples = 1 watermelon?\n10 táo = 1 dưa hấu + 2 lê; 1 lê = 2 táo. 1 dưa hấu bằng mấy táo?",
+      "answer": "6",
+      "acceptedAnswers": [
+        "6"
+      ],
+      "explanation": "10 − 4 = 6 quả táo.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-15-Q23",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2015 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Intervals",
+      "points": 6,
+      "number": 14,
+      "type": "fill",
+      "text": "24 lamp posts equally spaced 2m apart along each side of Taft Bridge. How long is the bridge (m)?\n24 cột đèn đặt cách đều 2m dọc mỗi bên cầu. Cầu dài bao nhiêu m?",
+      "answer": "46",
+      "acceptedAnswers": [
+        "46"
+      ],
+      "explanation": "(24 − 1) × 2 = 46 m.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-15-Q24",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2015 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Number Puzzle",
+      "points": 6,
+      "number": 15,
+      "type": "fill",
+      "text": "ABC is a 3-digit number whose digits have product 24. Smallest possible ABC?\nSố 3 chữ số ABC có tích chữ số là 24. Số nhỏ nhất có thể?",
+      "answer": "138",
+      "acceptedAnswers": [
+        "138"
+      ],
+      "explanation": "Chữ số hàng trăm nhỏ nhất là 1; 24 = 3 × 8 → 138.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G3-15-Q25",
+      "exam": "ASMO",
+      "grade": 3,
+      "round": "ASMO 2015 Khối 3 (Đề thật • Song ngữ Anh–Việt)",
+      "topic": "Optimization",
+      "points": 6,
+      "number": 16,
+      "type": "fill",
+      "text": "Cards “3”, “4”, “5” (10 each). Pick 8 cards summing to 31. Maximum number of “3” cards?\nThẻ 3, 4, 5 (mỗi loại 10). Chọn 8 thẻ có tổng 31. Tối đa mấy thẻ số 3?",
+      "answer": "4",
+      "acceptedAnswers": [
+        "4"
+      ],
+      "explanation": "4×3 + 1×4 + 3×5 = 31 (nhiều nhất 4 thẻ 3).",
       "image": null,
       "svg": null
     }
@@ -4079,6 +5900,327 @@
       "explanation": "Tích lớn nhất khi hai số bằng nhau: 499 × 499 = 249001.",
       "image": null,
       "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-15-Q01",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2015 Khối 4 (Đề thật • English-only)",
+      "topic": "Decimals",
+      "points": 3,
+      "number": 1,
+      "type": "fill",
+      "text": "Calculate: 20.5 − 6.4 + 2.5 − 3.6 = ?",
+      "answer": "13",
+      "acceptedAnswers": [
+        "13"
+      ],
+      "explanation": "(20.5 + 2.5) − (6.4 + 3.6) = 13.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-15-Q04",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2015 Khối 4 (Đề thật • English-only)",
+      "topic": "Systems",
+      "points": 3,
+      "number": 2,
+      "type": "fill",
+      "text": "28 roosters and rabbits altogether have 80 legs. Find the number of roosters.",
+      "answer": "16",
+      "acceptedAnswers": [
+        "16"
+      ],
+      "explanation": "If all rabbits: 112 legs. Diff = 32 → roosters = 32 ÷ 2 = 16.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-15-Q05",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2015 Khối 4 (Đề thật • English-only)",
+      "topic": "Decimals",
+      "points": 3,
+      "number": 3,
+      "type": "fill",
+      "text": "Ali is 1.47 m, 0.22 m shorter than Benjamin. Calvin is 0.03 m taller than Benjamin. Height of Calvin (m)?",
+      "answer": "1.72",
+      "acceptedAnswers": [
+        "1.72"
+      ],
+      "explanation": "Benjamin = 1.69 m → Calvin = 1.72 m.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-15-Q06",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2015 Khối 4 (Đề thật • English-only)",
+      "topic": "Area",
+      "points": 3,
+      "number": 4,
+      "type": "fill",
+      "text": "A rectangular land is 27 m × 5 m. One mango tree needs 3 m². How many mango trees can be planted?",
+      "answer": "45",
+      "acceptedAnswers": [
+        "45"
+      ],
+      "explanation": "Area = 135 m² → 135 ÷ 3 = 45 trees.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-15-Q08",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2015 Khối 4 (Đề thật • English-only)",
+      "topic": "Percentages",
+      "points": 3,
+      "number": 5,
+      "type": "mc",
+      "text": "Which of the following equations is CORRECT?",
+      "options": [
+        "A. 7/100 = 70%",
+        "B. 15/20 = 0.75%",
+        "C. 2/5 = 40%",
+        "D. 5/20 = 55%",
+        "E. 1/5 = 0.2%"
+      ],
+      "answer": "C",
+      "acceptedAnswers": [
+        "C",
+        "c"
+      ],
+      "explanation": "2/5 = 0.4 = 40%.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-15-Q10",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2015 Khối 4 (Đề thật • English-only)",
+      "topic": "Calendar",
+      "points": 3,
+      "number": 6,
+      "type": "mc",
+      "text": "1st July 2014 is Tuesday. What day is 30th July 2014?",
+      "options": [
+        "A. Tuesday",
+        "B. Wednesday",
+        "C. Thursday",
+        "D. Friday"
+      ],
+      "answer": "B",
+      "acceptedAnswers": [
+        "B",
+        "b"
+      ],
+      "explanation": "29 days = 4 weeks + 1 day → Wednesday.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-15-Q11",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2015 Khối 4 (Đề thật • English-only)",
+      "topic": "Decimals",
+      "points": 4,
+      "number": 7,
+      "type": "fill",
+      "text": "Calculate: 1.25 × 2.5 × 0.5 × 64 = ?",
+      "answer": "100",
+      "acceptedAnswers": [
+        "100"
+      ],
+      "explanation": "(1.25×8) × (2.5×4) × (0.5×2) = 10 × 10 × 1 = 100.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-15-Q12",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2015 Khối 4 (Đề thật • English-only)",
+      "topic": "Repeating Decimal",
+      "points": 4,
+      "number": 8,
+      "type": "fill",
+      "text": "5.3168931689... What is the 93rd digit after the decimal point?",
+      "answer": "6",
+      "acceptedAnswers": [
+        "6"
+      ],
+      "explanation": "Cycle of 5 digits (31689). 93 mod 5 = 3 → 6.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-15-Q14",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2015 Khối 4 (Đề thật • English-only)",
+      "topic": "Ratio",
+      "points": 4,
+      "number": 9,
+      "type": "fill",
+      "text": "Spiders (8 legs) and dragonflies (6 legs) have 420 legs. Spiders are 3 times dragonflies. Number of spiders?",
+      "answer": "42",
+      "acceptedAnswers": [
+        "42"
+      ],
+      "explanation": "Per group (3 spiders + 1 dragonfly) = 30 legs → 14 groups → 42 spiders.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-15-Q15",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2015 Khối 4 (Đề thật • English-only)",
+      "topic": "Money",
+      "points": 4,
+      "number": 10,
+      "type": "fill",
+      "text": "Circus ticket is RM60. A school buys 96 group tickets for RM4320. Amount saved per student (RM)?",
+      "answer": "15",
+      "acceptedAnswers": [
+        "15"
+      ],
+      "explanation": "4320 ÷ 96 = 45 → saved 60 − 45 = RM15.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-15-Q16",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2015 Khối 4 (Đề thật • English-only)",
+      "topic": "Rate",
+      "points": 4,
+      "number": 11,
+      "type": "fill",
+      "text": "A team plans 9000 m in 20 days, then builds an extra 300 m/day. How many days earlier do they finish?",
+      "answer": "8",
+      "acceptedAnswers": [
+        "8"
+      ],
+      "explanation": "450 + 300 = 750 m/day → 9000 ÷ 750 = 12 days → 20 − 12 = 8 days earlier.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-15-Q17",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2015 Khối 4 (Đề thật • English-only)",
+      "topic": "Work Rate",
+      "points": 4,
+      "number": 12,
+      "type": "fill",
+      "text": "Asna alone needs 30 min; Bakry alone needs 45 min. Minutes needed together?",
+      "answer": "18",
+      "acceptedAnswers": [
+        "18"
+      ],
+      "explanation": "1/(1/30 + 1/45) = 1/(5/90) = 18 minutes.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-15-Q18",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2015 Khối 4 (Đề thật • English-only)",
+      "topic": "Pattern",
+      "points": 4,
+      "number": 13,
+      "type": "fill",
+      "text": "House #1 uses 5 stones, #2 uses 11, #3 uses 17... Stones needed for house #30?",
+      "answer": "179",
+      "acceptedAnswers": [
+        "179"
+      ],
+      "explanation": "Arithmetic sequence: 5 + (30 − 1) × 6 = 179.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-15-Q19",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2015 Khối 4 (Đề thật • English-only)",
+      "topic": "Optimization",
+      "points": 4,
+      "number": 14,
+      "type": "fill",
+      "text": "10 boxes with distinct counts ≥ 11, ≠ 17, not multiples of 6. Minimum total balls?",
+      "answer": "174",
+      "acceptedAnswers": [
+        "174"
+      ],
+      "explanation": "11+13+14+15+16+19+20+21+22+23 = 174.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-15-Q20",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2015 Khối 4 (Đề thật • English-only)",
+      "topic": "Pigeonhole",
+      "points": 4,
+      "number": 15,
+      "type": "fill",
+      "text": "30 balls of 4 colors in a bag. Minimum draws (eyes closed) to guarantee 5 of the same color?",
+      "answer": "17",
+      "acceptedAnswers": [
+        "17"
+      ],
+      "explanation": "4 × 4 + 1 = 17 balls.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-15-Q21",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2015 Khối 4 (Đề thật • English-only)",
+      "topic": "Optimization",
+      "points": 6,
+      "number": 16,
+      "type": "fill",
+      "text": "Cards “3”, “4”, “5” (10 each). Pick 8 summing to 31. Maximum number of “3” cards?",
+      "answer": "4",
+      "acceptedAnswers": [
+        "4"
+      ],
+      "explanation": "4×3 + 1×4 + 3×5 = 31 → max 4 cards.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G4-15-Q24",
+      "exam": "ASMO",
+      "grade": 4,
+      "round": "ASMO 2015 Khối 4 (Đề thật • English-only)",
+      "topic": "Geometry",
+      "points": 6,
+      "number": 17,
+      "type": "fill",
+      "text": "A 50 m × 30 m field expands: length +20%, new area 2340 m². How many meters did width increase?",
+      "answer": "9",
+      "acceptedAnswers": [
+        "9"
+      ],
+      "explanation": "New length = 60 m → new width = 39 m → increase = 9 m.",
+      "image": null,
+      "svg": null
     }
   ],
   "grade5": [
@@ -4957,6 +7099,301 @@
         "26"
       ],
       "explanation": "100 − (50+33+20 − 16−10−6 + 3) = 100 − 74 = 26 số.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-15-Q01",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2015 Khối 5 (Đề thật • English-only)",
+      "topic": "Algebra",
+      "points": 3,
+      "number": 1,
+      "type": "fill",
+      "text": "A number times 7 minus 3 equals 4 times the number plus 6. Find the number.",
+      "answer": "3",
+      "acceptedAnswers": [
+        "3"
+      ],
+      "explanation": "7x − 3 = 4x + 6 → 3x = 9 → x = 3.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-15-Q02",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2015 Khối 5 (Đề thật • English-only)",
+      "topic": "Division",
+      "points": 3,
+      "number": 2,
+      "type": "fill",
+      "text": "123 teachers and 723 students travel by buses holding 45 each. Minimum number of buses?",
+      "answer": "19",
+      "acceptedAnswers": [
+        "19"
+      ],
+      "explanation": "846 ÷ 45 = 18.8 → 19 buses.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-15-Q04",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2015 Khối 5 (Đề thật • English-only)",
+      "topic": "Arithmetic Series",
+      "points": 3,
+      "number": 3,
+      "type": "fill",
+      "text": "Calculate: 2 + 4 + 6 + 8 + ... + 200 = ?",
+      "answer": "10100",
+      "acceptedAnswers": [
+        "10100"
+      ],
+      "explanation": "100 terms: (2 + 200) × 100 ÷ 2 = 10100.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-15-Q06",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2015 Khối 5 (Đề thật • English-only)",
+      "topic": "Arithmetic",
+      "points": 3,
+      "number": 4,
+      "type": "fill",
+      "text": "111 ÷ 3 + 222 ÷ 6 + 333 ÷ 9 + 444 ÷ 12 = ?",
+      "answer": "148",
+      "acceptedAnswers": [
+        "148"
+      ],
+      "explanation": "37 + 37 + 37 + 37 = 148.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-15-Q08",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2015 Khối 5 (Đề thật • English-only)",
+      "topic": "Age",
+      "points": 3,
+      "number": 5,
+      "type": "fill",
+      "text": "George is 5 and his dad is 35. After how many years will dad be 4 times older than George?",
+      "answer": "5",
+      "acceptedAnswers": [
+        "5"
+      ],
+      "explanation": "Age diff = 30 = 3 parts → George = 10 → in 5 years.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-15-Q09",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2015 Khối 5 (Đề thật • English-only)",
+      "topic": "Calendar",
+      "points": 3,
+      "number": 6,
+      "type": "mc",
+      "text": "1st July 2014 is Tuesday. What day is 30th July 2014?",
+      "options": [
+        "A. Tuesday",
+        "B. Wednesday",
+        "C. Thursday",
+        "D. Friday"
+      ],
+      "answer": "B",
+      "acceptedAnswers": [
+        "B",
+        "b"
+      ],
+      "explanation": "29 mod 7 = 1 → Wednesday.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-15-Q10",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2015 Khối 5 (Đề thật • English-only)",
+      "topic": "Systems",
+      "points": 3,
+      "number": 7,
+      "type": "fill",
+      "text": "28 roosters and rabbits altogether have 80 legs. Number of roosters?",
+      "answer": "16",
+      "acceptedAnswers": [
+        "16"
+      ],
+      "explanation": "(112 − 80) ÷ 2 = 16 roosters.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-15-Q11",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2015 Khối 5 (Đề thật • English-only)",
+      "topic": "Arithmetic",
+      "points": 4,
+      "number": 8,
+      "type": "fill",
+      "text": "Calculate: 9999 × 0.7 + 1111 × 2.7 = ?",
+      "answer": "9999",
+      "acceptedAnswers": [
+        "9999"
+      ],
+      "explanation": "1111 × (6.3 + 2.7) = 1111 × 9 = 9999.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-15-Q13",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2015 Khối 5 (Đề thật • English-only)",
+      "topic": "Decimals",
+      "points": 4,
+      "number": 9,
+      "type": "fill",
+      "text": "13.8 × 4.6 × 5.4 ÷ 1.38 ÷ 2.3 ÷ 2.7 = ?",
+      "answer": "40",
+      "acceptedAnswers": [
+        "40"
+      ],
+      "explanation": "10 × 2 × 2 = 40.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-15-Q14",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2015 Khối 5 (Đề thật • English-only)",
+      "topic": "Optimization",
+      "points": 4,
+      "number": 10,
+      "type": "fill",
+      "text": "11 boxes with distinct counts ≥ 10, ≠ 13, not multiples of 5. Minimum total balls?",
+      "answer": "197",
+      "acceptedAnswers": [
+        "197"
+      ],
+      "explanation": "11+12+14+16+17+18+19+21+22+23+24 = 197.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-15-Q15",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2015 Khối 5 (Đề thật • English-only)",
+      "topic": "Geometry",
+      "points": 4,
+      "number": 11,
+      "type": "fill",
+      "text": "A robot walks from A: 1.2m S, 1m E, 1.8m S, 2m E, 1m S to B. Straight-line distance AB (m)?",
+      "answer": "5",
+      "acceptedAnswers": [
+        "5"
+      ],
+      "explanation": "Total South = 4m, Total East = 3m → √(3² + 4²) = 5 m.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-15-Q16",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2015 Khối 5 (Đề thật • English-only)",
+      "topic": "Sum-Ratio",
+      "points": 4,
+      "number": 12,
+      "type": "fill",
+      "text": "340 durian and rambutan trees. Durian is 10 less than 4 times rambutan. Number of durian trees?",
+      "answer": "270",
+      "acceptedAnswers": [
+        "270"
+      ],
+      "explanation": "5r = 350 → r = 70 → d = 270.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-15-Q17",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2015 Khối 5 (Đề thật • English-only)",
+      "topic": "Inclusion-Exclusion",
+      "points": 4,
+      "number": 13,
+      "type": "fill",
+      "text": "50 students, 2 questions: 30 right on Q1, 25 right on Q2, 7 wrong on both. How many right on both?",
+      "answer": "12",
+      "acceptedAnswers": [
+        "12"
+      ],
+      "explanation": "30 + 25 − (50 − 7) = 55 − 43 = 12.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-15-Q18",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2015 Khối 5 (Đề thật • English-only)",
+      "topic": "Remainder",
+      "points": 4,
+      "number": 14,
+      "type": "fill",
+      "text": "Remainder when the 50-digit number 888...8 is divided by 7?",
+      "answer": "4",
+      "acceptedAnswers": [
+        "4"
+      ],
+      "explanation": "888888 is divisible by 7. 50 mod 6 = 2 → 88 mod 7 = 4.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-15-Q19",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2015 Khối 5 (Đề thật • English-only)",
+      "topic": "Rate",
+      "points": 4,
+      "number": 15,
+      "type": "fill",
+      "text": "4 days before school, Tom has done 0 hw, Vera has done 60. By reopening both finish; Tom did 4× Vera in those 4 days. Tom’s daily average?",
+      "answer": "20",
+      "acceptedAnswers": [
+        "20"
+      ],
+      "explanation": "4x = x + 60 → x = 20 → Tom did 80 in 4 days = 20/day.",
+      "image": null,
+      "svg": null
+    },
+    {
+      "id": "ASMO-REAL-G5-15-Q20",
+      "exam": "ASMO",
+      "grade": 5,
+      "round": "ASMO 2015 Khối 5 (Đề thật • English-only)",
+      "topic": "Maximization",
+      "points": 4,
+      "number": 16,
+      "type": "fill",
+      "text": "40 balls in 6 groups of distinct sizes (non-negative). Max balls in the largest group?",
+      "answer": "30",
+      "acceptedAnswers": [
+        "30"
+      ],
+      "explanation": "40 − (0+1+2+3+4) = 30.",
       "image": null,
       "svg": null
     }
