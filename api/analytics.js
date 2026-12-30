@@ -138,11 +138,24 @@ async function kvGetObjStrict(prefix) {
   try {
     return { ok: true, found: true, val: decodePayload(parts.join('')), slot };
   } catch (_) {
+    // Fallback: try reading the opposite healthy backup slot so concurrent writes never drop dashboard to 0
+    const altSlot = slot === 'a' ? 'b' : 'a';
+    const altParts = [];
+    for (let i = 0; i < 20; i++) {
+      await sleep(100);
+      const ap = await kvGetRawStrict(`${prefix}_${altSlot}${i}`);
+      if (!ap.ok || !ap.found) break;
+      altParts.push(ap.val);
+      try {
+        const decoded = decodePayload(altParts.join(''));
+        return { ok: true, found: true, val: decoded, slot: altSlot };
+      } catch (__) {}
+    }
     return { ok: false, found: true, val: null, slot };
   }
 }
 
-// Writes into inactive flip-flop buffer (a <-> b) and flips _p ONLY after all chunks return 200
+// Writes into inactive flip-flop buffer (a <-> b) and flips _p ONLY after all chunks return 200 AND last chunk verifies
 async function kvSetObjAtomic(prefix, obj, currentSlot = 'a') {
   const nextSlot = currentSlot === 'a' ? 'b' : 'a';
   const encoded = encodePayload(obj);
@@ -156,6 +169,12 @@ async function kvSetObjAtomic(prefix, obj, currentSlot = 'a') {
     if (!ok) return false;
   }
   await sleep(140);
+  // Read-back integrity check on the final chunk before flipping pointer
+  const verify = await kvGetRawStrict(`${prefix}_${nextSlot}${chunks.length - 1}`);
+  if (!verify.ok || !verify.found || verify.val !== chunks[chunks.length - 1]) {
+    return false;
+  }
+  await sleep(100);
   return kvSetRaw(`${prefix}_p`, `${nextSlot}_${chunks.length}`);
 }
 
